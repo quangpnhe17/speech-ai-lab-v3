@@ -1,0 +1,21 @@
+{
+  "id": "11",
+  "slug": "faq",
+  "category": "help",
+  "level": "basic+technical",
+  "title": { "vi": "Câu hỏi thường gặp", "en": "Frequently asked questions" },
+  "description": { "vi": "Câu trả lời ngắn, trực tiếp cho những thắc mắc phổ biến về mô hình, chi phí, dữ liệu và benchmark.", "en": "Short, direct answers to common questions about models, cost, data and benchmarks." },
+  "related": ["getting-started", "troubleshooting", "benchmark", "models-settings"],
+  "features": [
+    { "to": "/models", "label": { "vi": "Quản lý mô hình AI", "en": "Model Management" } },
+    { "to": "/history", "label": { "vi": "Lịch sử thử nghiệm", "en": "Benchmark History" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese"],
+  "sources": [
+    { "id": "readme", "title": "README.md", "url": "README.md", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "bench-report", "title": "docs/BENCHMARK_REPORT.md", "url": "docs/BENCHMARK_REPORT.md", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "config", "title": "backend/app/core/config.py", "url": "backend/app/core/config.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "transcriptions-api", "title": "backend/app/api/transcriptions.py — cloud confirmation", "url": "backend/app/api/transcriptions.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "02",
+  "slug": "live-transcription",
+  "category": "features",
+  "level": "basic+technical",
+  "title": { "vi": "Nhận diện trực tiếp", "en": "Live transcription" },
+  "description": { "vi": "Ghi âm từ micro, xem transcript xuất hiện theo từng đoạn, lưu bản ghi và xử lý sự cố micro, độ trễ, mất kết nối.", "en": "Record from your microphone, watch the transcript appear chunk by chunk, save the recording and fix microphone, delay and connection problems." },
+  "related": ["getting-started", "file-transcription", "benchmark", "troubleshooting"],
+  "features": [
+    { "to": "/live", "label": { "vi": "Mở Nhận diện trực tiếp", "en": "Open Live Transcription" } },
+    { "to": "/knowledge/realtime-speech", "label": { "vi": "Vì sao nhận diện trực tiếp có độ trễ", "en": "Why live transcription has a delay" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese"],
+  "sources": [
+    { "id": "live-view", "title": "frontend/src/views/LiveView.vue — live screen behaviour", "url": "frontend/src/views/LiveView.vue", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "recorder", "title": "frontend/src/composables/useRecorder.ts — capture, buffering, reconnect", "url": "frontend/src/composables/useRecorder.ts", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "session", "title": "backend/app/recording/session.py — live session, queue, reconnect grace period", "url": "backend/app/recording/session.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "config", "title": "backend/app/core/config.py — LIVE_CHUNK_SECONDS and related defaults", "url": "backend/app/core/config.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "bench-report", "title": "docs/BENCHMARK_REPORT.md — section B6 live transcription", "url": "docs/BENCHMARK_REPORT.md", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "mdn-gum", "title": "MediaDevices: getUserMedia() method", "publisher": "MDN Web Docs (Mozilla)", "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia", "type": "official", "verified": "2026-12-09" },
+    { "id": "chrome-mic", "title": "Use your camera and microphone in Chrome", "publisher": "Google Chrome Help", "url": "https://support.google.com/chrome/answer/2693767?hl=en", "type": "official", "verified": "2026-12-09" }
+  ]
+}

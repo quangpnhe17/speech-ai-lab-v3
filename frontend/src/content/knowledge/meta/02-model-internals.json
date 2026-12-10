@@ -1,0 +1,149 @@
+{
+  "id": "02",
+  "slug": "model-internals",
+  "category": "foundations",
+  "level": "basic+technical",
+  "title": { "vi": "Bản chất và cơ chế hoạt động của AI Model", "en": "AI Model Internals" },
+  "description": {
+    "vi": "Tham số, trọng số, tensor, lớp, phép nhân ma trận, huấn luyện, checkpoint, forward pass, nạp model, cold start, batch size, FP32/FP16/BF16/INT8/INT4 và quantization — minh họa bằng số liệu đo được của Parakeet.",
+    "en": "Parameters, weights, tensors, layers, matrix multiplication, training, checkpoints, forward pass, model loading, cold start, batch size, FP32/FP16/BF16/INT8/INT4 and quantization — illustrated with Parakeet measurements."
+  },
+  "related": ["ai-fundamentals", "hardware-infrastructure", "nvidia-parakeet", "speech-recognition", "benchmark-evaluation"],
+  "features": [
+    { "to": "/knowledge/tools", "label": { "vi": "Mở công cụ tính bộ nhớ model", "en": "Open the model memory calculator" } },
+    { "to": "/models", "label": { "vi": "Nạp và giải phóng mô hình", "en": "Load and unload models" } },
+    { "to": "/benchmark", "label": { "vi": "Đo cold start và so sánh precision", "en": "Measure cold start and compare precision" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese"],
+  "sources": [
+    {
+      "id": "pytorch-tensors",
+      "title": "torch.Tensor",
+      "publisher": "PyTorch Foundation",
+      "url": "https://docs.pytorch.org/docs/2.15/tensors.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "pytorch-dtypes",
+      "title": "Tensor Attributes — torch.dtype",
+      "publisher": "PyTorch Foundation",
+      "url": "https://docs.pytorch.org/docs/2.15/tensor_attributes.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "pytorch-linear",
+      "title": "torch.nn.Linear",
+      "publisher": "PyTorch Foundation",
+      "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.Linear.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "pytorch-amp",
+      "title": "Automatic Mixed Precision package — torch.amp",
+      "publisher": "PyTorch Foundation",
+      "url": "https://docs.pytorch.org/docs/2.15/amp.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "pytorch-no-grad",
+      "title": "torch.no_grad",
+      "publisher": "PyTorch Foundation",
+      "url": "https://docs.pytorch.org/docs/2.15/generated/torch.no_grad.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nvidia-mixed-precision",
+      "title": "Train With Mixed Precision — NVIDIA Deep Learning Performance Guide",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/deeplearning/performance/mixed-precision-training/index.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "hf-quantization-overview",
+      "title": "Quantization — Overview (Transformers documentation)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/docs/transformers/main/en/quantization/overview",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "hf-quantization-concepts",
+      "title": "Quantization concepts (Transformers documentation)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/docs/transformers/main/en/quantization/concept_guide",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "hf-parakeet-vi",
+      "title": "nvidia/parakeet-ctc-0.6b-Vietnamese — model card",
+      "publisher": "NVIDIA / Hugging Face",
+      "url": "https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nemo-checkpoints",
+      "title": "NeMo Framework — Checkpoints",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/nemo-framework/user-guide/latest/nemotoolkit/checkpoints/intro.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "fastconformer-paper",
+      "title": "Fast Conformer with Linearly Scalable Attention for Efficient Speech Recognition (Rekesh et al., 2023)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2305.05084",
+      "type": "paper",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "sentencepiece",
+      "title": "SentencePiece — GitHub repository",
+      "publisher": "Google",
+      "url": "https://github.com/google/sentencepiece",
+      "type": "repo",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "google-ml-glossary",
+      "title": "Machine Learning Glossary",
+      "publisher": "Google for Developers",
+      "url": "https://developers.google.com/machine-learning/glossary",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "oracle-hotspot",
+      "title": "Java Virtual Machine Technology Overview (Java SE 21)",
+      "publisher": "Oracle",
+      "url": "https://docs.oracle.com/en/java/javase/21/vm/java-virtual-machine-technology-overview.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-benchmark-report",
+      "title": "Benchmark Report (docs/BENCHMARK_REPORT.md)",
+      "publisher": "Speech AI Benchmark Lab",
+      "url": "docs/BENCHMARK_REPORT.md",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-parakeet-provider",
+      "title": "Parakeet provider (backend/app/providers/stt/parakeet.py)",
+      "publisher": "Speech AI Benchmark Lab",
+      "url": "backend/app/providers/stt/parakeet.py",
+      "type": "project",
+      "verified": "2026-12-09"
+    }
+  ]
+}

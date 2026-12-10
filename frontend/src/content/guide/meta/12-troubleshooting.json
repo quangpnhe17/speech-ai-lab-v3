@@ -1,0 +1,23 @@
+{
+  "id": "12",
+  "slug": "troubleshooting",
+  "category": "help",
+  "level": "basic+technical",
+  "title": { "vi": "Khắc phục sự cố", "en": "Troubleshooting" },
+  "description": { "vi": "Triệu chứng, nguyên nhân và cách xử lý cho các lỗi thường gặp, kèm lệnh khởi động backend và frontend.", "en": "Symptoms, causes and fixes for common problems, with the commands to start the backend and frontend." },
+  "related": ["faq", "models-settings", "setup-parakeet", "live-transcription"],
+  "features": [
+    { "to": "/models", "label": { "vi": "Kiểm tra mô hình", "en": "Check models" } },
+    { "to": "/settings", "label": { "vi": "Xem cấu hình backend", "en": "View backend configuration" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": [],
+  "sources": [
+    { "id": "readme", "title": "README.md — run commands and troubleshooting table", "url": "README.md", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "errors", "title": "backend/app/api/*.py and backend/app/audio/ffmpeg.py — error codes", "url": "backend/app/api/media.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "config", "title": "backend/app/core/config.py — limits and defaults", "url": "backend/app/core/config.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "recorder", "title": "frontend/src/composables/useRecorder.ts — reconnect and resend", "url": "frontend/src/composables/useRecorder.ts", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "bench-report", "title": "docs/BENCHMARK_REPORT.md — GPU memory findings", "url": "docs/BENCHMARK_REPORT.md", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "mdn-gum", "title": "MediaDevices: getUserMedia() method", "publisher": "MDN Web Docs (Mozilla)", "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia", "type": "official", "verified": "2026-12-09" }
+  ]
+}

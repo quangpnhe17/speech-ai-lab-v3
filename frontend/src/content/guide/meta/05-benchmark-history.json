@@ -1,0 +1,21 @@
+{
+  "id": "05",
+  "slug": "benchmark-history",
+  "category": "features",
+  "level": "basic+technical",
+  "title": { "vi": "Lịch sử thử nghiệm", "en": "Benchmark history" },
+  "description": { "vi": "Tìm, mở, chạy lại, so sánh, xuất và xóa các lần chạy benchmark đã lưu.", "en": "Find, open, re-run, compare, export and delete saved benchmark runs." },
+  "related": ["benchmark", "models-settings", "faq"],
+  "features": [
+    { "to": "/history", "label": { "vi": "Mở Lịch sử thử nghiệm", "en": "Open Benchmark History" } },
+    { "to": "/settings", "label": { "vi": "Dung lượng lưu trữ", "en": "Storage usage" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": [],
+  "sources": [
+    { "id": "history-view", "title": "frontend/src/views/HistoryView.vue — history list and actions", "url": "frontend/src/views/HistoryView.vue", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "bench-detail", "title": "frontend/src/views/BenchmarkDetailView.vue — results and comparison", "url": "frontend/src/views/BenchmarkDetailView.vue", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "bench-api", "title": "backend/app/api/benchmarks.py — re-run, report, delete", "url": "backend/app/api/benchmarks.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "system-api", "title": "backend/app/api/system.py — storage cleanup", "url": "backend/app/api/system.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" }
+  ]
+}

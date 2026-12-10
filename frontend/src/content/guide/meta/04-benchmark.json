@@ -1,0 +1,23 @@
+{
+  "id": "04",
+  "slug": "benchmark",
+  "category": "features",
+  "level": "basic+technical",
+  "title": { "vi": "So sánh hiệu năng (Benchmark)", "en": "Benchmark" },
+  "description": { "vi": "Chạy nhiều công nghệ trên cùng một audio, đọc bảng kết quả, cân nhắc chất lượng và tốc độ, xuất báo cáo và hiểu giới hạn của kết quả.", "en": "Run several technologies on the same audio, read the results table, weigh quality against speed, export reports and understand the limits of the results." },
+  "related": ["benchmark-history", "file-transcription", "faq"],
+  "features": [
+    { "to": "/benchmark", "label": { "vi": "Mở So sánh hiệu năng", "en": "Open Benchmark" } },
+    { "to": "/knowledge/benchmark-evaluation", "label": { "vi": "Công thức và phương pháp đánh giá", "en": "Formulas and evaluation method" } },
+    { "to": "/knowledge/tools", "label": { "vi": "Máy tính WER/CER, RTF, chi phí", "en": "WER/CER, RTF and cost calculators" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese", "vinai/PhoWhisper-small"],
+  "sources": [
+    { "id": "bench-view", "title": "frontend/src/views/BenchmarkView.vue — benchmark setup and run", "url": "frontend/src/views/BenchmarkView.vue", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "bench-detail", "title": "frontend/src/views/BenchmarkDetailView.vue — results page", "url": "frontend/src/views/BenchmarkDetailView.vue", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "bench-api", "title": "backend/app/api/benchmarks.py — start, re-run, report formats", "url": "backend/app/api/benchmarks.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "bench-report", "title": "docs/BENCHMARK_REPORT.md — measured runs and caveats", "url": "docs/BENCHMARK_REPORT.md", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "readme", "title": "README.md — preparing benchmark datasets", "url": "README.md", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" }
+  ]
+}

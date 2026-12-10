@@ -1,0 +1,38 @@
+[project]
+name = "speech-ai-benchmark-lab"
+version = "0.1.0"
+description = "Speech AI Benchmark Lab - Vietnamese Speech-to-Text research, benchmark and demo backend"
+requires-python = ">=3.10,<3.13"
+readme = "../README.md"
+# Versions below are the ones verified together on 2026-12-09 (Windows 11, Python 3.11.17).
+# torch/torchaudio MUST be installed from the PyTorch CUDA index first (see README), because
+# installing nemo_toolkit from PyPI alone pulls a CPU-only, much newer torch build.
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7,<3",
+    "pydantic-settings>=2.3",
+    "python-multipart>=0.0.9",
+    "numpy>=1.26",
+    "soundfile>=0.12",
+    "psutil>=5.9",
+    "jiwer>=3.0,<4",
+    "nvidia-ml-py>=12",
+    "huggingface-hub>=0.23",
+]
+
+[project.optional-dependencies]
+# Local Parakeet (NVIDIA NeMo). Verified: nemo_toolkit 2.6.2 + torch 2.8.0+cu126.
+parakeet = ["nemo_toolkit[asr]==2.6.*", "torch==2.8.0", "torchaudio==2.8.0"]
+cloud = ["google-genai>=1.0", "boto3>=1.34", "amazon-transcribe>=0.6.2"]
+extras = ["faster-whisper>=1.0", "silero-vad>=5.1"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "httpx>=0.27"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "integration: needs real model/credentials (skipped automatically when unavailable)",
+    "cloud: calls a paid cloud API; only runs when LAB_ALLOW_CLOUD_TESTS=1",
+]
+filterwarnings = ["ignore::DeprecationWarning"]

@@ -1,0 +1,25 @@
+{
+  "id": "07",
+  "slug": "models-settings",
+  "category": "features",
+  "level": "basic+technical",
+  "title": { "vi": "Quản lý mô hình và Cài đặt", "en": "Model management and settings" },
+  "description": { "vi": "Ý nghĩa các trạng thái mô hình, tải/nạp/giải phóng, chọn CPU hay GPU, các nhóm cài đặt, ngôn ngữ giao diện và dọn dẹp dữ liệu.", "en": "What model statuses mean, download/load/unload, choosing CPU or GPU, settings groups, interface language and data cleanup." },
+  "related": ["getting-started", "setup-parakeet", "setup-gemini", "setup-aws", "troubleshooting"],
+  "features": [
+    { "to": "/models", "label": { "vi": "Mở Quản lý mô hình AI", "en": "Open Model Management" } },
+    { "to": "/settings", "label": { "vi": "Mở Cài đặt", "en": "Open Settings" } },
+    { "to": "/knowledge/hardware-infrastructure", "label": { "vi": "CPU, GPU và VRAM", "en": "CPU, GPU and VRAM" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese", "vinai/PhoWhisper-small"],
+  "sources": [
+    { "id": "models-view", "title": "frontend/src/views/ModelsView.vue — model table and actions", "url": "frontend/src/views/ModelsView.vue", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "models-api", "title": "backend/app/api/models.py — download, load, unload, health check", "url": "backend/app/api/models.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "registry", "title": "backend/app/providers/registry.py — one local model on the GPU at a time", "url": "backend/app/providers/registry.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "settings-view", "title": "frontend/src/views/SettingsView.vue — settings and storage cleanup", "url": "frontend/src/views/SettingsView.vue", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "system-api", "title": "backend/app/api/system.py — settings, storage, cleanup", "url": "backend/app/api/system.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "config", "title": "backend/app/core/config.py — STORAGE_LIMIT_GB, LOCAL_GPU_EXCLUSIVE", "url": "backend/app/core/config.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "bench-report", "title": "docs/BENCHMARK_REPORT.md — load times, CPU vs GPU", "url": "docs/BENCHMARK_REPORT.md", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" }
+  ]
+}

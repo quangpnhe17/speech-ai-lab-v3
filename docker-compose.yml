@@ -1,0 +1,30 @@
+# Status: NOT VERIFIED on the development machine (Docker Desktop was stopped). See docs/DEPLOYMENT_GUIDE.md.
+services:
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      DATA_DIR: /data
+      MODELS_DIR: /models
+      HF_HOME: /cache/hf
+      CORS_ORIGINS: http://localhost:8080
+    volumes:
+      - ./data:/data
+      - ./backend/models:/models
+      - hf-cache:/cache/hf
+      - ${HOME:-~}/.aws:/root/.aws:ro   # optional: AWS shared config/credentials (read-only)
+    ports: ["8000:8000"]
+    # GPU (requires NVIDIA Container Toolkit). Remove this block for CPU-only hosts.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["8080:80"]
+volumes:
+  hf-cache:

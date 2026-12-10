@@ -1,0 +1,40 @@
+{
+  "id": "12",
+  "slug": "system-design",
+  "category": "engineering",
+  "level": "basic+technical",
+  "title": { "vi": "Thiết kế và triển khai hệ thống AI thực tế", "en": "Applied AI System Design" },
+  "description": {
+    "vi": "Từ mô hình đến hệ thống chạy thật: self-host, cloud, hybrid, model serving, provider abstraction, tích hợp Java Spring Boot với Python AI service, độ tin cậy, quyền riêng tư, chi phí — và phân tích các lựa chọn Speech-to-Text cho Trí Đức.",
+    "en": "From a model to a production system: self-hosted, cloud and hybrid AI, model serving, provider abstraction, Java Spring Boot integration with a Python AI service, reliability, privacy, cost — and an analysis of Speech-to-Text options for Trí Đức."
+  },
+  "related": ["benchmark-evaluation", "realtime-speech", "hardware-infrastructure", "nvidia-parakeet", "gemini-multimodal", "aws-speech-genai"],
+  "features": [
+    { "to": "/models", "label": { "vi": "Quản lý mô hình AI", "en": "Model Management" } },
+    { "to": "/benchmark", "label": { "vi": "So sánh các công nghệ trên cùng audio", "en": "Compare technologies on the same audio" } },
+    { "to": "/settings", "label": { "vi": "Cài đặt hệ thống", "en": "Settings" } },
+    { "to": "/knowledge/tools", "label": { "vi": "Công cụ tính concurrency và chi phí", "en": "Concurrency and cost calculators" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese", "gemini-3.5-flash-lite", "apac.amazon.nova-lite-v1:0"],
+  "sources": [
+    { "id": "fastapi-background", "title": "FastAPI — Background Tasks (and when to use bigger tools such as Celery)", "publisher": "FastAPI", "url": "https://fastapi.tiangolo.com/tutorial/background-tasks/", "type": "official", "verified": "2026-12-09" },
+    { "id": "fastapi-websockets", "title": "FastAPI — WebSockets", "publisher": "FastAPI", "url": "https://fastapi.tiangolo.com/advanced/websockets/", "type": "official", "verified": "2026-12-09" },
+    { "id": "spring-webclient", "title": "Spring Framework reference — WebClient", "publisher": "Spring / Broadcom", "url": "https://docs.spring.io/spring-framework/reference/web/webflux-webclient.html", "type": "official", "verified": "2026-12-09" },
+    { "id": "spring-webclient-config", "title": "Spring Framework reference — WebClient configuration: timeouts", "publisher": "Spring / Broadcom", "url": "https://docs.spring.io/spring-framework/reference/web/webflux-webclient/client-builder.html", "type": "official", "verified": "2026-12-09" },
+    { "id": "ietf-idempotency-key", "title": "The Idempotency-Key HTTP Header Field (Internet-Draft draft-ietf-httpapi-idempotency-key-header-09)", "publisher": "IETF HTTPAPI Working Group", "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/", "type": "standard", "verified": "2026-12-09" },
+    { "id": "triton-model-config", "title": "NVIDIA Triton Inference Server — Model configuration: dynamic batching, instance groups", "publisher": "NVIDIA", "url": "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/model_configuration.html", "type": "official", "verified": "2026-12-09" },
+    { "id": "sre-monitoring", "title": "Site Reliability Engineering — Chapter 6: Monitoring Distributed Systems (four golden signals)", "publisher": "Google", "url": "https://sre.google/sre-book/monitoring-distributed-systems/", "type": "other", "verified": "2026-12-09" },
+    { "id": "aws-transcribe-languages", "title": "Amazon Transcribe — supported languages and language-specific features", "publisher": "Amazon Web Services", "url": "https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html", "type": "official", "verified": "2026-12-09" },
+    { "id": "aws-transcribe-pricing", "title": "Amazon Transcribe pricing", "publisher": "Amazon Web Services", "url": "https://aws.amazon.com/transcribe/pricing/", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-pricing", "title": "Gemini API pricing", "publisher": "Google", "url": "https://aistudio.google.com/docs/pricing", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-audio", "title": "Gemini API — audio understanding (32 tokens per second)", "publisher": "Google", "url": "https://aistudio.google.com/docs/audio", "type": "official", "verified": "2026-12-09" },
+    { "id": "project-stt-base", "title": "backend/app/providers/stt/base.py — STTProvider contract", "publisher": "Speech AI Benchmark Lab", "url": "backend/app/providers/stt/base.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-registry", "title": "backend/app/providers/registry.py — provider registry and exclusive-GPU policy", "publisher": "Speech AI Benchmark Lab", "url": "backend/app/providers/registry.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-jobs", "title": "backend/app/jobs/manager.py — job manager with bounded worker pools", "publisher": "Speech AI Benchmark Lab", "url": "backend/app/jobs/manager.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-gemini", "title": "backend/app/providers/stt/gemini.py — bounded retry with exponential backoff", "publisher": "Speech AI Benchmark Lab", "url": "backend/app/providers/stt/gemini.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-design", "title": "docs/TECHNICAL_DESIGN.md — architecture decisions (ADR)", "publisher": "Speech AI Benchmark Lab", "url": "docs/TECHNICAL_DESIGN.md", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-report", "title": "docs/BENCHMARK_REPORT.md — measured results of this lab", "publisher": "Speech AI Benchmark Lab", "url": "docs/BENCHMARK_REPORT.md", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-pricing", "title": "backend/configs/pricing.json — verified unit prices (2026-12-09)", "publisher": "Speech AI Benchmark Lab", "url": "backend/configs/pricing.json", "type": "project", "verified": "2026-12-09" }
+  ]
+}

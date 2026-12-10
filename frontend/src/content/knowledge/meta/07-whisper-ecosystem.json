@@ -1,0 +1,36 @@
+{
+  "id": "07",
+  "slug": "whisper-ecosystem",
+  "category": "models",
+  "level": "basic+technical",
+  "title": { "vi": "Whisper, Faster Whisper và PhoWhisper", "en": "Whisper Ecosystem" },
+  "description": {
+    "vi": "Kiến trúc encoder-decoder của Whisper, faster-whisper/CTranslate2, PhoWhisper cho tiếng Việt, so sánh với Parakeet CTC và vì sao kết quả 0,64% WER không được dùng để xếp hạng.",
+    "en": "Whisper's encoder-decoder architecture, faster-whisper/CTranslate2, PhoWhisper for Vietnamese, a comparison with Parakeet CTC, and why the 0.64% WER result must not be used for ranking."
+  },
+  "related": ["speech-recognition", "nvidia-parakeet", "model-internals", "hardware-infrastructure", "benchmark-evaluation", "gemini-multimodal"],
+  "features": [
+    { "to": "/models", "label": { "vi": "Xem trạng thái PhoWhisper và faster-whisper", "en": "Check PhoWhisper and faster-whisper status" } },
+    { "to": "/benchmark", "label": { "vi": "So sánh Parakeet với PhoWhisper", "en": "Compare Parakeet with PhoWhisper" } },
+    { "to": "/knowledge/tools", "label": { "vi": "Máy tính bộ nhớ mô hình và RTF", "en": "Model memory and RTF calculators" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["openai/whisper", "vinai/PhoWhisper-small", "nvidia/parakeet-ctc-0.6b-Vietnamese"],
+  "sources": [
+    { "id": "whisper-repo", "title": "openai/whisper — README (approach, model sizes, usage, license)", "publisher": "OpenAI / GitHub", "url": "https://github.com/openai/whisper", "type": "repo", "verified": "2026-12-09" },
+    { "id": "whisper-paper", "title": "Robust Speech Recognition via Large-Scale Weak Supervision (arXiv:2212.04356)", "publisher": "Radford et al., OpenAI", "url": "https://arxiv.org/abs/2212.04356", "type": "paper", "verified": "2026-12-09" },
+    { "id": "whisper-paper-html", "title": "Whisper paper, HTML rendering (architecture, multitask format, long-form decoding, Table 1)", "publisher": "ar5iv / arXiv", "url": "https://ar5iv.labs.arxiv.org/html/2212.04356", "type": "paper", "verified": "2026-12-09" },
+    { "id": "whisper-audio-py", "title": "whisper/audio.py — SAMPLE_RATE, HOP_LENGTH, CHUNK_LENGTH, N_FRAMES constants", "publisher": "OpenAI / GitHub", "url": "https://github.com/openai/whisper/blob/main/whisper/audio.py", "type": "repo", "verified": "2026-12-09" },
+    { "id": "whisper-transcribe-py", "title": "whisper/transcribe.py — decoding fallbacks and hallucination-related options", "publisher": "OpenAI / GitHub", "url": "https://github.com/openai/whisper/blob/main/whisper/transcribe.py", "type": "repo", "verified": "2026-12-09" },
+    { "id": "whisper-large-v3", "title": "openai/whisper-large-v3 — model card", "publisher": "OpenAI / Hugging Face", "url": "https://huggingface.co/openai/whisper-large-v3", "type": "official", "verified": "2026-12-09" },
+    { "id": "faster-whisper", "title": "SYSTRAN/faster-whisper — README (benchmarks, requirements, VAD, conversion)", "publisher": "SYSTRAN / GitHub", "url": "https://github.com/SYSTRAN/faster-whisper", "type": "repo", "verified": "2026-12-09" },
+    { "id": "ct2-repo", "title": "OpenNMT/CTranslate2 — README", "publisher": "OpenNMT / GitHub", "url": "https://github.com/OpenNMT/CTranslate2", "type": "repo", "verified": "2026-12-09" },
+    { "id": "ct2-quant", "title": "CTranslate2 documentation — Quantization", "publisher": "OpenNMT", "url": "https://opennmt.net/CTranslate2/quantization.html", "type": "official", "verified": "2026-12-09" },
+    { "id": "phowhisper-repo", "title": "VinAIResearch/PhoWhisper — README (sizes, WER table, license)", "publisher": "VinAI Research / GitHub", "url": "https://github.com/VinAIResearch/PhoWhisper", "type": "repo", "verified": "2026-12-09" },
+    { "id": "phowhisper-paper", "title": "PhoWhisper: Automatic Speech Recognition for Vietnamese (arXiv:2406.02555, ICLR 2024 Tiny Papers)", "publisher": "Le, Nguyen, Nguyen — VinAI Research", "url": "https://ar5iv.labs.arxiv.org/html/2406.02555", "type": "paper", "verified": "2026-12-09" },
+    { "id": "hf-parakeet-vi", "title": "nvidia/parakeet-ctc-0.6b-Vietnamese — model card", "publisher": "NVIDIA / Hugging Face", "url": "https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese", "type": "official", "verified": "2026-12-09" },
+    { "id": "whisper-provider", "title": "backend/app/providers/stt/whisper.py — PhoWhisper and faster-whisper providers", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "backend/app/providers/stt/whisper.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "bench-report", "title": "docs/BENCHMARK_REPORT.md — run fd902f58 (B2) and section 6", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "docs/BENCHMARK_REPORT.md", "type": "project", "verified": "2026-12-09" },
+    { "id": "model-research", "title": "docs/AI_MODEL_RESEARCH.md — section 8 Whisper family", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "docs/AI_MODEL_RESEARCH.md", "type": "project", "verified": "2026-12-09" }
+  ]
+}

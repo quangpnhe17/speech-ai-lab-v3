@@ -1,0 +1,19 @@
+{
+  "id": "13",
+  "slug": "datasets",
+  "category": "features",
+  "level": "basic+technical",
+  "title": { "vi": "Bộ dữ liệu kiểm thử và văn bản chuẩn", "en": "Test datasets and reference transcripts" },
+  "description": { "vi": "Tạo bộ dữ liệu, thêm audio từ file hoặc bản ghi, nhập và xác minh văn bản chuẩn có phiên bản, dùng trong benchmark.", "en": "Create datasets, add audio from files or recordings, enter and verify versioned reference transcripts, use them in benchmarks." },
+  "related": ["benchmark", "benchmark-history", "faq"],
+  "features": [
+    { "to": "/datasets", "label": { "vi": "Mở Bộ dữ liệu kiểm thử", "en": "Open Test Datasets" } },
+    { "to": "/benchmark", "label": { "vi": "Mở Benchmark chất lượng", "en": "Open Quality Benchmark" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": [],
+  "sources": [
+    { "id": "ds-service", "title": "backend/app/services/datasets.py — storage, reference versions, verification", "url": "backend/app/services/datasets.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "ds-view", "title": "frontend/src/views/DatasetsView.vue — Test Datasets screen", "url": "frontend/src/views/DatasetsView.vue", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" }
+  ]
+}

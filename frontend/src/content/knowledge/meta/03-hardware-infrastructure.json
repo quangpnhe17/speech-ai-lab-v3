@@ -1,0 +1,158 @@
+{
+  "id": "03",
+  "slug": "hardware-infrastructure",
+  "category": "foundations",
+  "level": "basic+technical",
+  "title": { "vi": "Phần cứng và hạ tầng AI", "en": "AI Hardware & Infrastructure" },
+  "description": {
+    "vi": "CPU, GPU, RAM, VRAM, PCIe và CUDA phối hợp thế nào khi chạy một mô hình nhận diện giọng nói, áp dụng cụ thể cho Ryzen 7 5800H và RTX 3050 Ti Laptop 4 GB.",
+    "en": "How CPU, GPU, RAM, VRAM, PCIe and CUDA work together when running a speech recognition model, applied to a Ryzen 7 5800H and an RTX 3050 Ti Laptop 4 GB."
+  },
+  "related": ["ai-fundamentals", "model-internals", "nvidia-parakeet", "realtime-speech", "benchmark-evaluation", "system-design"],
+  "features": [
+    { "to": "/models", "label": { "vi": "Xem trạng thái mô hình và thiết bị", "en": "See model status and device" } },
+    { "to": "/benchmark", "label": { "vi": "So sánh CPU và GPU bằng benchmark", "en": "Compare CPU and GPU with a benchmark" } },
+    { "to": "/settings", "label": { "vi": "Mở Cài đặt nâng cao", "en": "Open advanced settings" } },
+    { "to": "/guide/setup-parakeet", "label": { "vi": "Hướng dẫn cài đặt Parakeet", "en": "Parakeet setup guide" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese"],
+  "sources": [
+    {
+      "id": "pytorch-cuda-notes",
+      "title": "CUDA semantics (memory management, caching allocator, asynchronous execution)",
+      "publisher": "PyTorch",
+      "url": "https://docs.pytorch.org/docs/stable/notes/cuda.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "cuda-guide-intro",
+      "title": "CUDA Programming Guide — Introduction (GPU vs CPU design)",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/introduction.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "cuda-guide-model",
+      "title": "CUDA Programming Guide — Programming model (SM, warps, host and device memory, kernels)",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nvidia-rtx30-laptops",
+      "title": "GeForce RTX 30 Series Laptops — compare specs (RTX 3050 Ti Laptop GPU)",
+      "publisher": "NVIDIA",
+      "url": "https://www.nvidia.com/en-us/geforce/laptops/compare/30-series/",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nvidia-pro-laptops-tgp",
+      "title": "Compare Professional Laptop GPUs — TGP footnote (consult your OEM for system-specific TGP)",
+      "publisher": "NVIDIA",
+      "url": "https://www.nvidia.com/en-us/products/workstations/professional-laptops/compare/",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nvidia-cuda-gpus",
+      "title": "CUDA GPUs — compute capability table",
+      "publisher": "NVIDIA Developer",
+      "url": "https://developer.nvidia.com/cuda-gpus",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nvidia-ampere",
+      "title": "NVIDIA Ampere Architecture — third-generation Tensor Cores",
+      "publisher": "NVIDIA",
+      "url": "https://www.nvidia.com/en-us/data-center/ampere-architecture/",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "notebookcheck-5800h",
+      "title": "AMD Ryzen 7 5800H Processor — Benchmarks and Specs",
+      "publisher": "Notebookcheck",
+      "url": "https://www.notebookcheck.net/AMD-Ryzen-7-5800H-Processor-Benchmarks-and-Specs.512759.0.html",
+      "type": "other",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nvidia-forum-wddm",
+      "title": "cudaMalloc with sysmem fallback — reply on WDDM memory management",
+      "publisher": "NVIDIA Developer Forums",
+      "url": "https://forums.developer.nvidia.com/t/cudamalloc-with-sysmem-fallback/347791/2",
+      "type": "other",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "wiki-pcie",
+      "title": "PCI Express — bandwidth table per generation",
+      "publisher": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/PCI_Express",
+      "type": "other",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "hf-parakeet-vi",
+      "title": "nvidia/parakeet-ctc-0.6b-Vietnamese — model card",
+      "publisher": "NVIDIA / Hugging Face",
+      "url": "https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-benchmark-report",
+      "title": "Benchmark Report (runs 984090bf, 200595e8, b5605240, 92b1074b; section 6 fixed bugs)",
+      "publisher": "Speech AI Benchmark Lab",
+      "url": "docs/BENCHMARK_REPORT.md",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-run-984090bf",
+      "title": "Run 984090bf — raw results.json (resource metrics in bytes)",
+      "publisher": "Speech AI Benchmark Lab",
+      "url": "data/benchmarks/984090bf-35e9-4e52-90e4-74165002e8d5/results.json",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-run-200595e8",
+      "title": "Run 200595e8 (B4, 30-minute audio) — raw results.json (GPU utilization, memory in bytes)",
+      "publisher": "Speech AI Benchmark Lab",
+      "url": "data/benchmarks/200595e8-4e60-4610-b031-3d8a6f320bf5/results.json",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-parakeet-provider",
+      "title": "Parakeet provider: load, CUDA warm-up, empty_cache, unload",
+      "publisher": "Speech AI Benchmark Lab",
+      "url": "backend/app/providers/stt/parakeet.py",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-registry",
+      "title": "Provider registry: make_room_on_gpu (one local model per GPU)",
+      "publisher": "Speech AI Benchmark Lab",
+      "url": "backend/app/providers/registry.py",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-config",
+      "title": "Backend settings (MAX_INFERENCE_WORKERS, LOCAL_GPU_EXCLUSIVE, TORCH_NUM_THREADS, LIVE_QUEUE_MAX)",
+      "publisher": "Speech AI Benchmark Lab",
+      "url": "backend/app/core/config.py",
+      "type": "project",
+      "verified": "2026-12-09"
+    }
+  ]
+}

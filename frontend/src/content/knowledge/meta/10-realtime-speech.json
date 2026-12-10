@@ -1,0 +1,38 @@
+{
+  "id": "10",
+  "slug": "realtime-speech",
+  "category": "engineering",
+  "level": "basic+technical",
+  "title": { "vi": "Xử lý giọng nói thời gian thực", "en": "Real-time Speech Processing" },
+  "description": {
+    "vi": "Batch, streaming, buffered streaming và chunk-based; frame, chia chunk, VAD, endpointing, partial/final, ghép transcript, WebSocket, hàng đợi, backpressure, lưu audio bền vững, người nói — và vì sao chunk cứng 10 giây làm tăng WER trong dự án.",
+    "en": "Batch, streaming, buffered streaming and chunk-based inference; frames, chunking, VAD, endpointing, partial/final results, transcript merging, WebSocket, queues, backpressure, audio persistence, speakers — and why fixed 10-second chunks raised WER in this project."
+  },
+  "related": ["digital-audio", "speech-recognition", "nvidia-parakeet", "aws-speech-genai", "benchmark-evaluation", "system-design"],
+  "features": [
+    { "to": "/live", "label": { "vi": "Thử nhận diện trực tiếp", "en": "Try live transcription" } },
+    { "to": "/file", "label": { "vi": "So sánh các cách chia chunk khi nhận diện file", "en": "Compare chunking strategies on a file" } },
+    { "to": "/diarization", "label": { "vi": "Phân đoạn người nói", "en": "Speaker diarization" } },
+    { "to": "/knowledge/tools", "label": { "vi": "Mở công cụ tính toán", "en": "Open the calculators" } },
+    { "to": "/guide/live-transcription", "label": { "vi": "Hướng dẫn màn hình Nhận diện trực tiếp", "en": "Live Transcription guide" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese", "nvidia/diar_streaming_sortformer_4spk-v2", "amazon-transcribe-streaming (managed service)"],
+  "sources": [
+    { "id": "nemo-inference", "title": "NeMo Speech — ASR Inference (long audio chunking, buffered vs cache-aware streaming pipelines)", "publisher": "NVIDIA", "url": "https://docs.nvidia.com/nemo/speech/latest/asr/inference.html", "type": "official", "verified": "2026-12-09" },
+    { "id": "nemo-models", "title": "NeMo Framework 26.02 — ASR Models (cache-aware streaming, buffered streaming accuracy gap)", "publisher": "NVIDIA", "url": "https://docs.nvidia.com/nemo-framework/user-guide/26.02/nemotoolkit/asr/models.html", "type": "official", "verified": "2026-12-09" },
+    { "id": "silero-vad", "title": "snakers4/silero-vad — repository README", "publisher": "Silero", "url": "https://github.com/snakers4/silero-vad", "type": "repo", "verified": "2026-12-09" },
+    { "id": "mdn-websocket", "title": "WebSocket — Web APIs (incl. note on missing backpressure)", "publisher": "MDN Web Docs", "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSocket", "type": "standard", "verified": "2026-12-09" },
+    { "id": "aws-tr-streaming", "title": "Amazon Transcribe — Transcribing streaming audio (chunk size 50–200 ms, PCM, silence)", "publisher": "Amazon Web Services", "url": "https://docs.aws.amazon.com/transcribe/latest/dg/streaming.html", "type": "official", "verified": "2026-12-09" },
+    { "id": "aws-tr-partial", "title": "Amazon Transcribe — Streaming and partial results, partial-result stabilization", "publisher": "Amazon Web Services", "url": "https://docs.aws.amazon.com/transcribe/latest/dg/streaming-partial-results.html", "type": "official", "verified": "2026-12-09" },
+    { "id": "aws-tr-stream-api", "title": "Amazon Transcribe API Reference — StartStreamTranscription (SessionId reconnect window)", "publisher": "Amazon Web Services", "url": "https://docs.aws.amazon.com/transcribe/latest/APIReference/API_streaming_StartStreamTranscription.html", "type": "official", "verified": "2026-12-09" },
+    { "id": "project-report", "title": "docs/BENCHMARK_REPORT.md — B5 chunking, B6 live, B7 diarization, B8 concurrency", "publisher": "Speech AI Benchmark Lab", "url": "docs/BENCHMARK_REPORT.md", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-session", "title": "backend/app/recording/session.py — live recording session (queue, backpressure, persistence, reconnect)", "publisher": "Speech AI Benchmark Lab", "url": "backend/app/recording/session.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-chunking", "title": "backend/app/audio/chunking.py — fixed/overlap/VAD chunking, energy VAD, transcript merging", "publisher": "Speech AI Benchmark Lab", "url": "backend/app/audio/chunking.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-recorder", "title": "frontend/src/composables/useRecorder.ts — capture, sequence numbers, ACK and resend", "publisher": "Speech AI Benchmark Lab", "url": "frontend/src/composables/useRecorder.ts", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-worklet", "title": "frontend/src/audio/pcm-worklet.ts — AudioWorklet resampling to 16 kHz, 100 ms frames", "publisher": "Speech AI Benchmark Lab", "url": "frontend/src/audio/pcm-worklet.ts", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-align", "title": "backend/app/providers/diarization/align.py — VAD vs speaker change vs diarization vs identification; word-to-speaker alignment", "publisher": "Speech AI Benchmark Lab", "url": "backend/app/providers/diarization/align.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-sortformer", "title": "backend/app/providers/diarization/sortformer.py — Streaming Sortformer presets", "publisher": "Speech AI Benchmark Lab", "url": "backend/app/providers/diarization/sortformer.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-config", "title": "backend/app/core/config.py — LIVE_CHUNK_SECONDS, LIVE_QUEUE_MAX and live settings", "publisher": "Speech AI Benchmark Lab", "url": "backend/app/core/config.py", "type": "project", "verified": "2026-12-09" }
+  ]
+}

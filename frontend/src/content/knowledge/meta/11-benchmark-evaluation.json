@@ -1,0 +1,38 @@
+{
+  "id": "11",
+  "slug": "benchmark-evaluation",
+  "category": "engineering",
+  "level": "basic+technical",
+  "title": { "vi": "Đánh giá và so sánh AI Model", "en": "AI Benchmark & Evaluation" },
+  "description": {
+    "vi": "Cách đo chất lượng, tốc độ, tài nguyên và chi phí của mô hình nhận diện giọng nói một cách công bằng, có thể tái lập — WER, CER, DER, RTF, percentile, chi phí mỗi giờ audio và phân tích số liệu thật của dự án.",
+    "en": "How to measure the quality, speed, resource use and cost of speech recognition models fairly and reproducibly — WER, CER, DER, RTF, percentiles, cost per audio hour and an analysis of this project's real data."
+  },
+  "related": ["speech-recognition", "realtime-speech", "system-design", "nvidia-parakeet", "hardware-infrastructure"],
+  "features": [
+    { "to": "/benchmark", "label": { "vi": "Chạy so sánh hiệu năng", "en": "Run a benchmark" } },
+    { "to": "/history", "label": { "vi": "Xem lịch sử thử nghiệm", "en": "Open benchmark history" } },
+    { "to": "/knowledge/tools", "label": { "vi": "Mở công cụ tính toán", "en": "Open the calculators" } },
+    { "to": "/guide/benchmark", "label": { "vi": "Hướng dẫn màn hình So sánh hiệu năng", "en": "Benchmark screen guide" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese", "vinai/PhoWhisper-small", "nvidia/diar_streaming_sortformer_4spk-v2"],
+  "sources": [
+    { "id": "jiwer-docs", "title": "JiWER — documentation (measures, empty reference behaviour since 4.0)", "publisher": "Jitsi", "url": "https://jitsi.github.io/jiwer/", "type": "official", "verified": "2026-12-09" },
+    { "id": "jiwer-process", "title": "JiWER API reference — process_words / process_characters, WordOutput, AlignmentChunk", "publisher": "Jitsi", "url": "https://jitsi.github.io/jiwer/reference/process/", "type": "official", "verified": "2026-12-09" },
+    { "id": "jiwer-transformations", "title": "JiWER API reference — default transformations (wer_default, cer_default)", "publisher": "Jitsi", "url": "https://jitsi.github.io/jiwer/reference/transformations/", "type": "official", "verified": "2026-12-09" },
+    { "id": "jiwer-alignment", "title": "JiWER API reference — visualize_alignment, collect_error_counts", "publisher": "Jitsi", "url": "https://jitsi.github.io/jiwer/reference/alignment/", "type": "official", "verified": "2026-12-09" },
+    { "id": "pyannote-metrics", "title": "pyannote.metrics — reference: DiarizationErrorRate, collar, skip_overlap", "publisher": "pyannote", "url": "https://pyannote.github.io/pyannote-metrics/reference.html", "type": "official", "verified": "2026-12-09" },
+    { "id": "sre-monitoring", "title": "Site Reliability Engineering — Chapter 6: Monitoring Distributed Systems", "publisher": "Google", "url": "https://sre.google/sre-book/monitoring-distributed-systems/", "type": "other", "verified": "2026-12-09" },
+    { "id": "sklearn-pitfalls", "title": "scikit-learn — Common pitfalls and recommended practices: data leakage", "publisher": "scikit-learn", "url": "https://scikit-learn.org/stable/common_pitfalls.html", "type": "official", "verified": "2026-12-09" },
+    { "id": "aws-transcribe-pricing", "title": "Amazon Transcribe pricing (billing in one-second increments, free tier)", "publisher": "Amazon Web Services", "url": "https://aws.amazon.com/transcribe/pricing/", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-pricing", "title": "Gemini API pricing (Gemini 3.5 Flash-Lite, paid tier)", "publisher": "Google", "url": "https://aistudio.google.com/docs/pricing", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-audio", "title": "Gemini API — audio understanding (32 tokens per second of audio)", "publisher": "Google", "url": "https://aistudio.google.com/docs/audio", "type": "official", "verified": "2026-12-09" },
+    { "id": "project-report", "title": "docs/BENCHMARK_REPORT.md — measured results of this lab", "publisher": "Speech AI Benchmark Lab", "url": "docs/BENCHMARK_REPORT.md", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-plan", "title": "docs/BENCHMARK_PLAN.md — benchmark principles and metric definitions", "publisher": "Speech AI Benchmark Lab", "url": "docs/BENCHMARK_PLAN.md", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-accuracy", "title": "backend/app/benchmark/accuracy.py — WER/CER normalization and scoring", "publisher": "Speech AI Benchmark Lab", "url": "backend/app/benchmark/accuracy.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-runner", "title": "backend/app/benchmark/runner.py — benchmark engine and aggregation", "publisher": "Speech AI Benchmark Lab", "url": "backend/app/benchmark/runner.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-latency", "title": "backend/app/services/transcription.py — latency_stats (percentile thresholds)", "publisher": "Speech AI Benchmark Lab", "url": "backend/app/services/transcription.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "project-cost", "title": "backend/app/services/cost.py and backend/configs/pricing.json — cost model and verified unit prices", "publisher": "Speech AI Benchmark Lab", "url": "backend/configs/pricing.json", "type": "project", "verified": "2026-12-09" }
+  ]
+}

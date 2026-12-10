@@ -1,0 +1,28 @@
+{
+  "id": "13",
+  "slug": "segmentation-quality",
+  "category": "audio",
+  "level": "basic+technical",
+  "title": { "vi": "Phân đoạn audio, phân đoạn văn bản và chất lượng transcript", "en": "Audio segmentation, text segmentation and transcript quality" },
+  "description": {
+    "vi": "Vì sao một đoạn audio gửi cho AI không phải là một câu, VAD làm được và không làm được gì, endpointing, kết quả tạm thời và chính thức, ghép transcript, đánh giá dấu câu và phân tích lỗi — kèm số liệu đo thật của lab.",
+    "en": "Why an audio chunk sent to the AI is not a sentence, what VAD can and cannot do, endpointing, partial vs final results, transcript merging, punctuation evaluation and error analysis — with the lab's measured results."
+  },
+  "related": ["realtime-speech", "benchmark-evaluation", "digital-audio", "nvidia-parakeet"],
+  "features": [
+    { "to": "/benchmark", "label": { "vi": "Chạy thí nghiệm chia audio", "en": "Run a segmentation experiment" } },
+    { "to": "/live", "label": { "vi": "Thử cắt theo khoảng nghỉ khi nói", "en": "Try pause-driven live recognition" } },
+    { "to": "/guide/benchmark", "label": { "vi": "Hướng dẫn Benchmark chất lượng", "en": "Quality Benchmark guide" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese", "snakers4/silero-vad"],
+  "sources": [
+    { "id": "silero", "title": "Silero VAD — README and get_speech_timestamps parameters (v6.3)", "url": "https://github.com/snakers4/silero-vad", "publisher": "Silero Team", "type": "official", "verified": "2026-12-09" },
+    { "id": "parakeet-card", "title": "nvidia/parakeet-ctc-0.6b-Vietnamese — model card", "url": "https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese", "publisher": "NVIDIA", "type": "official", "verified": "2026-12-09" },
+    { "id": "nemo-inference", "title": "NeMo ASR inference — buffered and cache-aware streaming pipelines", "url": "https://docs.nvidia.com/nemo/speech/latest/asr/inference.html", "publisher": "NVIDIA", "type": "official", "verified": "2026-12-09" },
+    { "id": "aws-partial", "title": "Amazon Transcribe — partial-result stabilization", "url": "https://docs.aws.amazon.com/transcribe/latest/dg/streaming-partial-results.html", "publisher": "Amazon Web Services", "type": "official", "verified": "2026-12-09" },
+    { "id": "jiwer", "title": "JiWER — usage, alignment and transformations", "url": "https://jitsi.github.io/jiwer/usage/", "publisher": "Jitsi", "type": "official", "verified": "2026-12-09" },
+    { "id": "whisper-paper", "title": "Robust Speech Recognition via Large-Scale Weak Supervision (Whisper), long-form transcription", "url": "https://arxiv.org/html/2212.04356v1", "publisher": "OpenAI (arXiv 2212.04356)", "type": "paper", "verified": "2026-12-09" },
+    { "id": "lab-results", "title": "docs/BENCHMARK_REPORT.md — V3 experiments (runs b5d8e2c3, f1af76ef, 7d96329e, 7585dd89)", "url": "docs/BENCHMARK_REPORT.md", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" }
+  ]
+}

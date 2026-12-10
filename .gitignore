@@ -1,0 +1,27 @@
+# secrets
+.env
+backend/.env
+# runtime data, model weights, caches
+data/
+backend/models/
+*.nemo
+*.ckpt
+*.bin
+*.safetensors
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+backend/.tmp/
+# extra safety
+.env.*
+!.env.example
+!backend/.env.example
+*.key
+*.log
+.claude/
+frontend/.vite/

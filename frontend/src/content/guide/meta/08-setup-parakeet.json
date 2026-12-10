@@ -1,0 +1,31 @@
+{
+  "id": "08",
+  "slug": "setup-parakeet",
+  "category": "setup",
+  "level": "basic+technical",
+  "title": { "vi": "Cài đặt NVIDIA Parakeet", "en": "Setting up NVIDIA Parakeet" },
+  "description": {
+    "vi": "Tải mô hình Parakeet, chọn CPU hoặc GPU, nạp và giải phóng mô hình, kiểm tra trạng thái sẵn sàng và xử lý các lỗi thường gặp.",
+    "en": "Download the Parakeet model, choose CPU or GPU, load and unload it, check readiness and fix the most common problems."
+  },
+  "related": ["models-settings", "getting-started", "troubleshooting", "setup-gemini", "setup-aws"],
+  "features": [
+    { "to": "/models", "label": { "vi": "Mở Quản lý mô hình AI", "en": "Open Model Management" } },
+    { "to": "/live", "label": { "vi": "Thử nhận diện trực tiếp", "en": "Try live transcription" } },
+    { "to": "/knowledge/nvidia-parakeet", "label": { "vi": "Kiến thức: NVIDIA Parakeet", "en": "Knowledge: NVIDIA Parakeet" } },
+    { "to": "/knowledge/hardware-infrastructure", "label": { "vi": "Kiến thức: CPU, GPU và VRAM", "en": "Knowledge: CPU, GPU and VRAM" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese"],
+  "sources": [
+    { "id": "hf-parakeet", "title": "nvidia/parakeet-ctc-0.6b-Vietnamese — model card", "publisher": "NVIDIA / Hugging Face", "url": "https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese", "type": "official", "verified": "2026-12-09" },
+    { "id": "hf-download", "title": "huggingface_hub — Download files from the Hub", "publisher": "Hugging Face", "url": "https://huggingface.co/docs/huggingface_hub/guides/download", "type": "official", "verified": "2026-12-09" },
+    { "id": "torch-cuda-available", "title": "torch.cuda.is_available", "publisher": "PyTorch", "url": "https://docs.pytorch.org/docs/2.15/generated/torch.cuda.is_available.html", "type": "official", "verified": "2026-12-09" },
+    { "id": "torch-cuda-notes", "title": "CUDA semantics — memory management (caching allocator)", "publisher": "PyTorch", "url": "https://docs.pytorch.org/docs/2.15/notes/cuda.html", "type": "official", "verified": "2026-12-09" },
+    { "id": "readme", "title": "README.md — installation (PyTorch CUDA, NeMo, model download)", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "README.md", "type": "project", "verified": "2026-12-09" },
+    { "id": "config", "title": "backend/app/core/config.py — MODELS_DIR, HF_HOME, HF_TOKEN, LOCAL_GPU_EXCLUSIVE", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "backend/app/core/config.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "parakeet-code", "title": "backend/app/providers/stt/parakeet.py — download, load, unload, health check", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "backend/app/providers/stt/parakeet.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "models-api", "title": "backend/app/api/models.py — download / load / unload / reload / health-check endpoints", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "backend/app/api/models.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "bench-report", "title": "docs/BENCHMARK_REPORT.md — run 984090bf (cold load, RTF, VRAM) and fixed issues", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "docs/BENCHMARK_REPORT.md", "type": "project", "verified": "2026-12-09" }
+  ]
+}

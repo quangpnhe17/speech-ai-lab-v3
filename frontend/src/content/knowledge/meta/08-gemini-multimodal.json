@@ -1,0 +1,39 @@
+{
+  "id": "08",
+  "slug": "gemini-multimodal",
+  "category": "models",
+  "level": "basic+technical",
+  "title": { "vi": "Google Gemini và AI đa phương thức", "en": "Gemini & Multimodal AI" },
+  "description": {
+    "vi": "Gemini xử lý audio thế nào, nhận diện bằng prompt khác ASR chuyên dụng ra sao, token audio, structured output, tóm tắt, ảo giác, rate limit, chi phí, vòng đời model và quyền riêng tư — kèm trạng thái chưa kiểm thử trong dự án.",
+    "en": "How Gemini handles audio, how prompt-based transcription differs from dedicated ASR, audio tokens, structured output, summarization, hallucination, rate limits, cost, model lifecycle and privacy — with the project's untested status."
+  },
+  "related": ["model-internals", "speech-recognition", "aws-speech-genai", "whisper-ecosystem", "benchmark-evaluation", "system-design"],
+  "features": [
+    { "to": "/guide/setup-gemini", "label": { "vi": "Cấu hình Gemini API key", "en": "Set up the Gemini API key" } },
+    { "to": "/summary", "label": { "vi": "Mở Tóm tắt nội dung", "en": "Open Summarization" } },
+    { "to": "/benchmark", "label": { "vi": "Ước tính chi phí trong So sánh hiệu năng", "en": "Cost estimate in Benchmark" } },
+    { "to": "/knowledge/tools", "label": { "vi": "Máy tính chi phí", "en": "Cost calculator" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["gemini-3.5-flash-lite"],
+  "sources": [
+    { "id": "gemini-audio", "title": "Gemini API — Audio understanding (formats, 32 tokens/s, 9.5 h, 20 MB inline, tasks)", "publisher": "Google AI for Developers", "url": "https://aistudio.google.com/docs/audio", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-models", "title": "Gemini API — Models overview and version naming (stable, preview, latest, experimental)", "publisher": "Google AI for Developers", "url": "https://aistudio.google.com/docs/models", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-flash-lite", "title": "Gemini API — gemini-3.5-flash-lite model page (token limits, capabilities)", "publisher": "Google AI for Developers", "url": "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-pricing", "title": "Gemini API — Pricing", "publisher": "Google AI for Developers", "url": "https://aistudio.google.com/docs/pricing", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-deprecations", "title": "Gemini API — Deprecations", "publisher": "Google AI for Developers", "url": "https://aistudio.google.com/docs/deprecations", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-rate-limits", "title": "Gemini API — Rate limits", "publisher": "Google AI for Developers", "url": "https://aistudio.google.com/docs/rate-limits", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-structured", "title": "Gemini API — Structured output", "publisher": "Google AI for Developers", "url": "https://aistudio.google.com/docs/structured-output", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-tokens", "title": "Gemini API — Understand and count tokens", "publisher": "Google AI for Developers", "url": "https://aistudio.google.com/docs/tokens", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-terms", "title": "Gemini API Additional Terms of Service (effective 2026-03-23)", "publisher": "Google", "url": "https://aistudio.google.com/docs/terms", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-provider", "title": "backend/app/providers/stt/gemini.py — prompt, retries, parsing, usage", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "backend/app/providers/stt/gemini.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "summarizers", "title": "backend/app/providers/summarization/summarizers.py — MeetingSummary schema, map-reduce", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "backend/app/providers/summarization/summarizers.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "cost-service", "title": "backend/app/services/cost.py — Gemini cost estimation", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "backend/app/services/cost.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "pricing-json", "title": "backend/configs/pricing.json — pricing catalog (verified_at 2026-12-09)", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "backend/configs/pricing.json", "type": "project", "verified": "2026-12-09" },
+    { "id": "transcription-service", "title": "backend/app/services/transcription.py — inline vs Files API decision", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "backend/app/services/transcription.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "config", "title": "backend/app/core/config.py — GEMINI_* settings", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "backend/app/core/config.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "bench-report", "title": "docs/BENCHMARK_REPORT.md — sections 4 (cost) and 5 (blocked items)", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "docs/BENCHMARK_REPORT.md", "type": "project", "verified": "2026-12-09" },
+    { "id": "model-research", "title": "docs/AI_MODEL_RESEARCH.md — section 2 Google Gemini", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "docs/AI_MODEL_RESEARCH.md", "type": "project", "verified": "2026-12-09" }
+  ]
+}

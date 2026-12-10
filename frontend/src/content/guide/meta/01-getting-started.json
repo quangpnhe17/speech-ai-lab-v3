@@ -1,0 +1,23 @@
+{
+  "id": "01",
+  "slug": "getting-started",
+  "category": "start",
+  "level": "basic+technical",
+  "title": { "vi": "Bắt đầu sử dụng", "en": "Getting started" },
+  "description": { "vi": "Ứng dụng làm được gì, công nghệ nào dùng được ngay, khi nào audio được gửi ra ngoài và một vòng làm quen trong 5 phút.", "en": "What the app does, which technologies work right away, when audio leaves your computer, and a 5-minute first tour." },
+  "related": ["live-transcription", "file-transcription", "benchmark", "models-settings", "faq"],
+  "features": [
+    { "to": "/", "label": { "vi": "Mở Tổng quan", "en": "Open Overview" } },
+    { "to": "/live", "label": { "vi": "Thử nhận diện trực tiếp", "en": "Try live transcription" } },
+    { "to": "/models", "label": { "vi": "Xem trạng thái mô hình", "en": "See model status" } },
+    { "to": "/knowledge/ai-fundamentals", "label": { "vi": "Kiến thức AI nền tảng", "en": "AI fundamentals" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese", "vinai/PhoWhisper-small"],
+  "sources": [
+    { "id": "readme", "title": "README.md — installation, configuration, cloud setup", "url": "README.md", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "bench-report", "title": "docs/BENCHMARK_REPORT.md — measured results and costs", "url": "docs/BENCHMARK_REPORT.md", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "config", "title": "backend/app/core/config.py — configuration defaults", "url": "backend/app/core/config.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "models-api", "title": "backend/app/api/models.py — model list, load/unload, health check", "url": "backend/app/api/models.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" }
+  ]
+}

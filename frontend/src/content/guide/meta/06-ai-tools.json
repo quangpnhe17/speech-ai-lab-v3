@@ -1,0 +1,27 @@
+{
+  "id": "06",
+  "slug": "ai-tools",
+  "category": "features",
+  "level": "basic+technical",
+  "title": { "vi": "Công cụ AI — phân đoạn người nói, tóm tắt, chuyển văn bản thành giọng nói", "en": "AI tools — speaker diarization, summarization, text to speech" },
+  "description": { "vi": "Cách dùng ba công cụ AI bổ trợ và những điều cần biết về độ tin cậy, dữ liệu gửi ra cloud và chi phí.", "en": "How to use the three supporting AI tools and what to know about reliability, data sent to the cloud and cost." },
+  "related": ["file-transcription", "live-transcription", "setup-aws", "setup-gemini"],
+  "features": [
+    { "to": "/diarization", "label": { "vi": "Mở Phân đoạn người nói", "en": "Open Speaker Diarization" } },
+    { "to": "/summary", "label": { "vi": "Mở Tóm tắt nội dung", "en": "Open Summarization" } },
+    { "to": "/tts", "label": { "vi": "Mở Chuyển văn bản thành giọng nói", "en": "Open Text to Speech" } },
+    { "to": "/knowledge/aws-speech-genai", "label": { "vi": "Kiến thức về AWS Speech và GenAI", "en": "AWS speech and GenAI knowledge" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/diar_streaming_sortformer_4spk-v2"],
+  "sources": [
+    { "id": "diar-view", "title": "frontend/src/views/DiarizationView.vue — diarization screen", "url": "frontend/src/views/DiarizationView.vue", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "summary-view", "title": "frontend/src/views/SummaryView.vue — summarization screen", "url": "frontend/src/views/SummaryView.vue", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "tts-view", "title": "frontend/src/views/TtsView.vue — text to speech screen", "url": "frontend/src/views/TtsView.vue", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "ai-api", "title": "backend/app/api/ai.py — diarization, summaries, TTS endpoints", "url": "backend/app/api/ai.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "summarizers", "title": "backend/app/providers/summarization/summarizers.py — summary schema and prompt", "url": "backend/app/providers/summarization/summarizers.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "polly-code", "title": "backend/app/providers/tts/polly.py — 3,000 character limit", "url": "backend/app/providers/tts/polly.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "bench-report", "title": "docs/BENCHMARK_REPORT.md — section B7 speaker diarization", "url": "docs/BENCHMARK_REPORT.md", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "polly-langs", "title": "Languages in Amazon Polly", "publisher": "Amazon Web Services", "url": "https://docs.aws.amazon.com/polly/latest/dg/supported-languages.html", "type": "official", "verified": "2026-12-09" }
+  ]
+}

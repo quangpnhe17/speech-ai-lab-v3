@@ -1,0 +1,150 @@
+{
+  "id": "06",
+  "slug": "nvidia-parakeet",
+  "category": "models",
+  "level": "basic+technical",
+  "title": { "vi": "Phân tích chuyên sâu NVIDIA Parakeet", "en": "NVIDIA Parakeet Deep Dive" },
+  "description": {
+    "vi": "Parakeet CTC 0.6B tiếng Việt từ trong ra ngoài: FastConformer, CTC, model card, NeMo/PyTorch, vòng đời nạp mô hình, CPU/GPU và số liệu đo thực tế trong lab.",
+    "en": "Parakeet CTC 0.6B Vietnamese inside out: FastConformer, CTC, the model card, NeMo/PyTorch, the model loading lifecycle, CPU/GPU inference and measured numbers from this lab."
+  },
+  "related": ["speech-recognition", "hardware-infrastructure", "model-internals", "whisper-ecosystem", "realtime-speech", "benchmark-evaluation"],
+  "features": [
+    { "to": "/models", "label": { "vi": "Tải và nạp Parakeet", "en": "Download and load Parakeet" } },
+    { "to": "/live", "label": { "vi": "Thử nhận diện trực tiếp", "en": "Try live transcription" } },
+    { "to": "/file", "label": { "vi": "Nhận diện file ghi âm bằng Parakeet", "en": "Transcribe a file with Parakeet" } },
+    { "to": "/guide/setup-parakeet", "label": { "vi": "Hướng dẫn cài đặt Parakeet", "en": "Parakeet setup guide" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese"],
+  "sources": [
+    {
+      "id": "hf-parakeet-vi",
+      "title": "nvidia/parakeet-ctc-0.6b-Vietnamese — model card",
+      "publisher": "NVIDIA / Hugging Face",
+      "url": "https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "hf-parakeet-vi-files",
+      "title": "nvidia/parakeet-ctc-0.6b-Vietnamese — files (checkpoint, KenLM, lexicon sizes)",
+      "publisher": "NVIDIA / Hugging Face",
+      "url": "https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese/tree/main",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nvidia-open-model-license",
+      "title": "NVIDIA Open Model License Agreement (last modified 2025-10-24)",
+      "publisher": "NVIDIA",
+      "url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nemo-asr-models",
+      "title": "NeMo ASR — Models (Parakeet family, FastConformer, cache-aware streaming)",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/nemo-framework/user-guide/latest/nemotoolkit/asr/models.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nemo-asr-inference",
+      "title": "NeMo Speech — ASR inference (transcribe, timestamps, long audio, streaming)",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/nemo/speech/latest/asr/inference.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nemo-ngram-lm",
+      "title": "NeMo Speech — N-gram Language Model Fusion",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/nemo/speech/latest/asr/asr_customization/legacy_language_modeling_and_customization.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "fastconformer-2023",
+      "title": "Fast Conformer with Linearly Scalable Attention for Efficient Speech Recognition (Rekesh et al., ASRU 2023)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2305.05084",
+      "type": "paper",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "graves-ctc-2006",
+      "title": "Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks (Graves et al., ICML 2006)",
+      "publisher": "ICML 2006 / IDSIA",
+      "url": "https://www.cs.toronto.edu/~graves/icml_2006.pdf",
+      "type": "paper",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "tdt-2023",
+      "title": "Efficient Sequence Transduction by Jointly Predicting Tokens and Durations (Xu et al., 2023)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2304.06795",
+      "type": "paper",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "hf-parakeet-tdt-v3",
+      "title": "nvidia/parakeet-tdt-0.6b-v3 — model card",
+      "publisher": "NVIDIA / Hugging Face",
+      "url": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "hf-parakeet-ctc-1.1b",
+      "title": "nvidia/parakeet-ctc-1.1b — model card",
+      "publisher": "NVIDIA / Hugging Face",
+      "url": "https://huggingface.co/nvidia/parakeet-ctc-1.1b",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-parakeet-provider",
+      "title": "ParakeetProvider — download, restore_from, CUDA warm-up, chunked decoding",
+      "publisher": "This project",
+      "url": "backend/app/providers/stt/parakeet.py",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-registry",
+      "title": "Provider registry — lazy loading and one-model-per-GPU policy (make_room_on_gpu)",
+      "publisher": "This project",
+      "url": "backend/app/providers/registry.py",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-live-session",
+      "title": "Live recording session — chunk scheduler, queue, partial results",
+      "publisher": "This project",
+      "url": "backend/app/recording/session.py",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-benchmark-report",
+      "title": "Speech AI Benchmark Lab — Benchmark Report (B1, B2, B4, B5, B6, B8)",
+      "publisher": "This project",
+      "url": "docs/BENCHMARK_REPORT.md",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-model-research",
+      "title": "AI Model Research — Parakeet section (preprocessor sample_rate, verified API behaviour)",
+      "publisher": "This project",
+      "url": "docs/AI_MODEL_RESEARCH.md",
+      "type": "project",
+      "verified": "2026-12-09"
+    }
+  ]
+}

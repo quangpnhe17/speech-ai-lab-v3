@@ -1,0 +1,133 @@
+{
+  "id": "01",
+  "slug": "ai-fundamentals",
+  "category": "foundations",
+  "level": "basic+technical",
+  "title": { "vi": "Nền tảng trí tuệ nhân tạo", "en": "AI Fundamentals" },
+  "description": {
+    "vi": "AI, Machine Learning, Deep Learning, Generative AI, LLM, foundation model và sự khác nhau giữa model, engine, framework, runtime, service, managed service và self-hosted — đối chiếu với Parakeet, Gemini, Amazon Transcribe, NeMo và PyTorch.",
+    "en": "AI, machine learning, deep learning, generative AI, LLMs, foundation models and the difference between model, engine, framework, runtime, service, managed service and self-hosted — mapped to Parakeet, Gemini, Amazon Transcribe, NeMo and PyTorch."
+  },
+  "related": ["model-internals", "hardware-infrastructure", "speech-recognition", "nvidia-parakeet", "gemini-multimodal", "aws-speech-genai", "system-design"],
+  "features": [
+    { "to": "/models", "label": { "vi": "Xem các mô hình AI trong Quản lý mô hình AI", "en": "See the AI models in Model Management" } },
+    { "to": "/file", "label": { "vi": "Thử nhận diện file ghi âm", "en": "Try file transcription" } },
+    { "to": "/benchmark", "label": { "vi": "So sánh các công nghệ nhận diện", "en": "Compare recognition technologies" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese", "gemini-3.5-flash-lite"],
+  "sources": [
+    {
+      "id": "hf-parakeet-vi",
+      "title": "nvidia/parakeet-ctc-0.6b-Vietnamese — model card",
+      "publisher": "NVIDIA / Hugging Face",
+      "url": "https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "bommasani-foundation",
+      "title": "On the Opportunities and Risks of Foundation Models (Bommasani et al., 2021)",
+      "publisher": "arXiv / Stanford CRFM",
+      "url": "https://arxiv.org/abs/2108.07258",
+      "type": "paper",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "google-ml-glossary",
+      "title": "Machine Learning Glossary",
+      "publisher": "Google for Developers",
+      "url": "https://developers.google.com/machine-learning/glossary",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "pytorch-docs",
+      "title": "PyTorch documentation (2.15)",
+      "publisher": "PyTorch Foundation",
+      "url": "https://docs.pytorch.org/docs/2.15/index.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nemo-github",
+      "title": "NVIDIA NeMo — GitHub repository",
+      "publisher": "NVIDIA",
+      "url": "https://github.com/NVIDIA/NeMo",
+      "type": "repo",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nemo-asr-docs",
+      "title": "NeMo Framework — Automatic Speech Recognition (ASR)",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/nemo-framework/user-guide/latest/nemotoolkit/asr/intro.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nemo-checkpoints",
+      "title": "NeMo Framework — Checkpoints",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/nemo-framework/user-guide/latest/nemotoolkit/checkpoints/intro.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "gemini-audio",
+      "title": "Gemini API — Audio understanding",
+      "publisher": "Google",
+      "url": "https://aistudio.google.com/docs/audio",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "gemini-models",
+      "title": "Gemini API — Models",
+      "publisher": "Google",
+      "url": "https://aistudio.google.com/docs/models",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "aws-transcribe-what-is",
+      "title": "What is Amazon Transcribe? — Developer Guide",
+      "publisher": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "aws-transcribe-product",
+      "title": "Amazon Transcribe — product page",
+      "publisher": "Amazon Web Services",
+      "url": "https://aws.amazon.com/transcribe/",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "aws-bedrock-product",
+      "title": "Amazon Bedrock — product page",
+      "publisher": "Amazon Web Services",
+      "url": "https://aws.amazon.com/bedrock/",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-benchmark-report",
+      "title": "Benchmark Report (docs/BENCHMARK_REPORT.md)",
+      "publisher": "Speech AI Benchmark Lab",
+      "url": "docs/BENCHMARK_REPORT.md",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-parakeet-provider",
+      "title": "Parakeet provider (backend/app/providers/stt/parakeet.py)",
+      "publisher": "Speech AI Benchmark Lab",
+      "url": "backend/app/providers/stt/parakeet.py",
+      "type": "project",
+      "verified": "2026-12-09"
+    }
+  ]
+}

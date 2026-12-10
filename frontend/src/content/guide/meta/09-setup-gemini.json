@@ -1,0 +1,38 @@
+{
+  "id": "09",
+  "slug": "setup-gemini",
+  "category": "setup",
+  "level": "basic+technical",
+  "title": { "vi": "Cấu hình Google Gemini", "en": "Setting up Google Gemini" },
+  "description": {
+    "vi": "Tạo API key Gemini từ Google AI Studio, cấu hình backend, kiểm tra mô hình và kết nối, chạy thử an toàn, hiểu chi phí, giới hạn tốc độ và quyền riêng tư.",
+    "en": "Create a Gemini API key in Google AI Studio, configure the backend, check the model and the connection, run a safe first test, and understand cost, rate limits and privacy."
+  },
+  "related": ["models-settings", "setup-aws", "ai-tools", "file-transcription", "troubleshooting"],
+  "features": [
+    { "to": "/models", "label": { "vi": "Kiểm tra Gemini trong Quản lý mô hình AI", "en": "Check Gemini in Model Management" } },
+    { "to": "/file", "label": { "vi": "Chạy thử với một file ngắn", "en": "Run a test on a short file" } },
+    { "to": "/settings", "label": { "vi": "Xem cấu hình (key chỉ hiện đã đặt/chưa đặt)", "en": "See configuration (key shown only as set/unset)" } },
+    { "to": "/knowledge/gemini-multimodal", "label": { "vi": "Kiến thức: Gemini đa phương thức", "en": "Knowledge: Gemini multimodal" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["gemini-3.5-flash-lite"],
+  "sources": [
+    { "id": "gemini-api-key", "title": "Using Gemini API keys", "publisher": "Google AI Studio documentation", "url": "https://aistudio.google.com/docs/api-key", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-models", "title": "Gemini models — model codes and deprecations", "publisher": "Google AI Studio documentation", "url": "https://aistudio.google.com/docs/models", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-model-card", "title": "Gemini 3.5 Flash-Lite — model page", "publisher": "Google AI Studio documentation", "url": "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-pricing", "title": "Gemini Developer API pricing", "publisher": "Google AI Studio documentation", "url": "https://aistudio.google.com/docs/pricing", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-billing", "title": "Billing — Free Tier, Paid Tier and spend caps", "publisher": "Google AI Studio documentation", "url": "https://aistudio.google.com/docs/billing", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-rate-limits", "title": "Rate limits", "publisher": "Google AI Studio documentation", "url": "https://aistudio.google.com/docs/rate-limits", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-audio", "title": "Audio understanding — tokens per second, request size, formats", "publisher": "Google AI Studio documentation", "url": "https://aistudio.google.com/docs/audio", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-files", "title": "Files API — retention, limits, deletion", "publisher": "Google AI Studio documentation", "url": "https://aistudio.google.com/docs/files", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-models-api", "title": "API reference — models.get", "publisher": "Google AI Studio documentation", "url": "https://aistudio.google.com/api-reference/models", "type": "official", "verified": "2026-12-09" },
+    { "id": "gemini-code", "title": "backend/app/providers/stt/gemini.py — client, retries, health check, Files API", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "backend/app/providers/stt/gemini.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "summarizers-code", "title": "backend/app/providers/summarization/summarizers.py — Gemini summarizer", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "backend/app/providers/summarization/summarizers.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "models-api", "title": "backend/app/api/models.py — health-check endpoint", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "backend/app/api/models.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "config", "title": "backend/app/core/config.py — GEMINI_* settings", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "backend/app/core/config.py", "type": "project", "verified": "2026-12-09" },
+    { "id": "env-example", "title": "backend/.env.example", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "backend/.env.example", "type": "project", "verified": "2026-12-09" },
+    { "id": "pricing-json", "title": "backend/configs/pricing.json — price catalog used by the app", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "backend/configs/pricing.json", "type": "project", "verified": "2026-12-09" },
+    { "id": "bench-report", "title": "docs/BENCHMARK_REPORT.md — Gemini not tested (no credentials)", "publisher": "Speech AI Benchmark Lab (this repository)", "url": "docs/BENCHMARK_REPORT.md", "type": "project", "verified": "2026-12-09" }
+  ]
+}

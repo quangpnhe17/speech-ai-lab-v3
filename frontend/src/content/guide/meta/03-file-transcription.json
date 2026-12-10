@@ -1,0 +1,24 @@
+{
+  "id": "03",
+  "slug": "file-transcription",
+  "category": "features",
+  "level": "basic+technical",
+  "title": { "vi": "Nhận diện file ghi âm", "en": "File transcription" },
+  "description": { "vi": "Tải lên file audio, chọn công nghệ và thiết bị, đọc kết quả, xuất TXT/SRT/JSON rồi tóm tắt hoặc phân đoạn người nói.", "en": "Upload an audio file, choose a technology and device, read the results, export TXT/SRT/JSON, then summarize or diarize." },
+  "related": ["live-transcription", "benchmark", "ai-tools", "troubleshooting"],
+  "features": [
+    { "to": "/file", "label": { "vi": "Mở Nhận diện file ghi âm", "en": "Open File Transcription" } },
+    { "to": "/knowledge/benchmark-evaluation", "label": { "vi": "WER, CER và RTF là gì", "en": "What WER, CER and RTF mean" } },
+    { "to": "/knowledge/tools", "label": { "vi": "Máy tính RTF và WER", "en": "RTF and WER calculators" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese"],
+  "sources": [
+    { "id": "file-view", "title": "frontend/src/views/FileView.vue — file screen behaviour", "url": "frontend/src/views/FileView.vue", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "source-picker", "title": "frontend/src/components/AudioSourcePicker.vue — accepted file types", "url": "frontend/src/components/AudioSourcePicker.vue", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "media-api", "title": "backend/app/api/media.py — upload validation and size limit", "url": "backend/app/api/media.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "ffmpeg", "title": "backend/app/audio/ffmpeg.py — allowed extensions, invalid audio checks", "url": "backend/app/audio/ffmpeg.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "config", "title": "backend/app/core/config.py — MAX_UPLOAD_MB, MAX_AUDIO_MINUTES", "url": "backend/app/core/config.py", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" },
+    { "id": "bench-report", "title": "docs/BENCHMARK_REPORT.md — sections B4 and B5", "url": "docs/BENCHMARK_REPORT.md", "publisher": "Speech AI Benchmark Lab (this repository)", "type": "project", "verified": "2026-12-09" }
+  ]
+}

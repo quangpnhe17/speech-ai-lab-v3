@@ -1,0 +1,136 @@
+{
+  "currency": "USD",
+  "verified_at": "2026-12-09",
+  "note": "Prices verified from official pages / AWS Price List API on verified_at. Prices change: re-verify before using numbers in a proposal. Items with verified=false are user-editable placeholders and are excluded from estimates until confirmed.",
+  "items": [
+    {
+      "id": "aws-transcribe-batch",
+      "label": "Amazon Transcribe - standard batch",
+      "unit": "audio_second",
+      "regions": {"us-east-1": 0.0001, "ap-southeast-1": 0.0001},
+      "billing": "1-second increments, no minimum",
+      "verified": true,
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/transcribe/current/ap-southeast-1/index.json ; https://aws.amazon.com/transcribe/pricing/"
+    },
+    {
+      "id": "aws-transcribe-streaming",
+      "label": "Amazon Transcribe - standard streaming",
+      "unit": "audio_second",
+      "regions": {"us-east-1": 0.0001667, "ap-southeast-1": 0.0001667},
+      "billing": "1-second increments, no minimum",
+      "verified": true,
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/transcribe/current/ap-southeast-1/index.json ; https://aws.amazon.com/transcribe/pricing/"
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "label": "Gemini 3.5 Flash-Lite (paid tier, standard)",
+      "unit": "tokens",
+      "input_audio_per_mtok": 0.30,
+      "input_text_per_mtok": null,
+      "output_per_mtok": 2.50,
+      "audio_tokens_per_second": 32,
+      "verified": true,
+      "source": "https://aistudio.google.com/docs/pricing ; https://aistudio.google.com/docs/audio"
+    },
+    {
+      "id": "gemini-2.5-flash-lite",
+      "label": "Gemini 2.5 Flash-Lite (paid tier, standard)",
+      "unit": "tokens",
+      "input_audio_per_mtok": 0.30,
+      "output_per_mtok": 0.40,
+      "audio_tokens_per_second": 32,
+      "verified": true,
+      "source": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "label": "Gemini 3.8 Flash (paid tier, standard; price doubles on 2027-01-01)",
+      "unit": "tokens",
+      "input_audio_per_mtok": 0.75,
+      "input_text_per_mtok": 0.75,
+      "output_per_mtok": 3.75,
+      "audio_tokens_per_second": 32,
+      "verified": true,
+      "source": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "id": "gemini-3.5-transcribe",
+      "label": "Gemini 3.5 Transcribe (token pricing)",
+      "unit": "tokens",
+      "input_audio_per_mtok": 2.00,
+      "output_per_mtok": 12.00,
+      "audio_tokens_per_second": 32,
+      "verified": true,
+      "source": "https://aistudio.google.com/docs/pricing"
+    },
+    {
+      "id": "bedrock-nova-lite",
+      "label": "Amazon Nova Lite (Bedrock on-demand)",
+      "unit": "tokens",
+      "regions": {
+        "us-east-1": {"input_per_mtok": 0.06, "output_per_mtok": 0.24},
+        "ap-southeast-1": {"input_per_mtok": 0.081, "output_per_mtok": 0.324}
+      },
+      "model_ids": {"us-east-1": "amazon.nova-lite-v1:0", "ap-southeast-1": "apac.amazon.nova-lite-v1:0"},
+      "verified": true,
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/ap-southeast-1/index.json"
+    },
+    {
+      "id": "bedrock-nova-micro",
+      "label": "Amazon Nova Micro (Bedrock on-demand)",
+      "unit": "tokens",
+      "regions": {
+        "us-east-1": {"input_per_mtok": 0.035, "output_per_mtok": 0.14},
+        "ap-southeast-1": {"input_per_mtok": 0.047, "output_per_mtok": 0.188}
+      },
+      "model_ids": {"us-east-1": "amazon.nova-micro-v1:0"},
+      "verified": true,
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json",
+      "caveat": "ap-southeast-1 inference profile availability NOT VERIFIED"
+    },
+    {
+      "id": "bedrock-claude-haiku-4-5",
+      "label": "Claude Haiku 4.5 on Bedrock (global profile)",
+      "unit": "tokens",
+      "regions": {
+        "us-east-1": {"input_per_mtok": 1.00, "output_per_mtok": 5.00},
+        "ap-southeast-1": {"input_per_mtok": 1.00, "output_per_mtok": 5.00}
+      },
+      "model_ids": {"us-east-1": "global.anthropic.claude-haiku-4-5-20251001-v1:0", "ap-southeast-1": "global.anthropic.claude-haiku-4-5-20251001-v1:0"},
+      "verified": true,
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json"
+    },
+    {
+      "id": "aws-polly-standard",
+      "label": "Amazon Polly - Standard voices",
+      "unit": "characters",
+      "per_million": 4.00,
+      "verified": true,
+      "source": "https://aws.amazon.com/polly/pricing/"
+    },
+    {
+      "id": "aws-polly-neural",
+      "label": "Amazon Polly - Neural voices",
+      "unit": "characters",
+      "per_million": 16.00,
+      "verified": true,
+      "source": "https://aws.amazon.com/polly/pricing/"
+    },
+    {
+      "id": "aws-polly-generative",
+      "label": "Amazon Polly - Generative voices",
+      "unit": "characters",
+      "per_million": 30.00,
+      "verified": true,
+      "source": "https://aws.amazon.com/polly/pricing/"
+    },
+    {
+      "id": "aws-polly-long-form",
+      "label": "Amazon Polly - Long-Form voices",
+      "unit": "characters",
+      "per_million": 100.00,
+      "verified": true,
+      "source": "https://aws.amazon.com/polly/pricing/"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "05",
+  "slug": "speech-recognition",
+  "category": "audio",
+  "level": "basic+technical",
+  "title": { "vi": "Cơ chế nhận diện giọng nói", "en": "Automatic Speech Recognition" },
+  "description": {
+    "vi": "Từ sóng âm đến văn bản: pipeline ASR, CTC, RNN-T, TDT, attention, beam search, chuẩn hoá văn bản và những thách thức riêng của tiếng Việt.",
+    "en": "From sound waves to text: the ASR pipeline, CTC, RNN-T, TDT, attention, beam search, text normalization and the specific challenges of Vietnamese."
+  },
+  "related": ["digital-audio", "nvidia-parakeet", "whisper-ecosystem", "gemini-multimodal", "realtime-speech", "benchmark-evaluation"],
+  "features": [
+    { "to": "/file", "label": { "vi": "Nhận diện một file ghi âm", "en": "Transcribe an audio file" } },
+    { "to": "/benchmark", "label": { "vi": "So sánh các công nghệ nhận diện", "en": "Compare recognition technologies" } },
+    { "to": "/live", "label": { "vi": "Thử nhận diện trực tiếp", "en": "Try live transcription" } },
+    { "to": "/guide/benchmark", "label": { "vi": "Hướng dẫn chạy benchmark", "en": "How to run a benchmark" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese"],
+  "sources": [
+    {
+      "id": "graves-ctc-2006",
+      "title": "Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks (Graves, Fernández, Gomez, Schmidhuber, ICML 2006)",
+      "publisher": "ICML 2006 / IDSIA",
+      "url": "https://www.cs.toronto.edu/~graves/icml_2006.pdf",
+      "type": "paper",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "graves-rnnt-2012",
+      "title": "Sequence Transduction with Recurrent Neural Networks (Graves, 2012)",
+      "publisher": "arXiv / ICML 2012 Workshop on Representation Learning",
+      "url": "https://arxiv.org/abs/1211.3711",
+      "type": "paper",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "tdt-2023",
+      "title": "Efficient Sequence Transduction by Jointly Predicting Tokens and Durations (Xu et al., 2023)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2304.06795",
+      "type": "paper",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "fastconformer-2023",
+      "title": "Fast Conformer with Linearly Scalable Attention for Efficient Speech Recognition (Rekesh et al., ASRU 2023)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2305.05084",
+      "type": "paper",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "distill-ctc",
+      "title": "Sequence Modeling with CTC (Hannun, Distill 2017)",
+      "publisher": "Distill",
+      "url": "https://distill.pub/2017/ctc/",
+      "type": "other",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nemo-asr-models",
+      "title": "NeMo ASR — Models (Parakeet, FastConformer, Canary, cache-aware streaming)",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/nemo-framework/user-guide/latest/nemotoolkit/asr/models.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nemo-asr-inference",
+      "title": "NeMo Speech — ASR inference (transcribe, timestamps, long audio, streaming)",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/nemo/speech/latest/asr/inference.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nemo-ngram-lm",
+      "title": "NeMo Speech — N-gram Language Model Fusion",
+      "publisher": "NVIDIA",
+      "url": "https://docs.nvidia.com/nemo/speech/latest/asr/asr_customization/legacy_language_modeling_and_customization.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nemo-text-processing",
+      "title": "NeMo-text-processing — inverse_text_normalization (language folders incl. vi)",
+      "publisher": "NVIDIA / GitHub",
+      "url": "https://github.com/NVIDIA/NeMo-text-processing/tree/main/nemo_text_processing/inverse_text_normalization",
+      "type": "repo",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "hf-parakeet-vi",
+      "title": "nvidia/parakeet-ctc-0.6b-Vietnamese — model card",
+      "publisher": "NVIDIA / Hugging Face",
+      "url": "https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-benchmark-report",
+      "title": "Speech AI Benchmark Lab — Benchmark Report (runs 984090bf, fd902f58, 200595e8, 833a2770)",
+      "publisher": "This project",
+      "url": "docs/BENCHMARK_REPORT.md",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-accuracy",
+      "title": "WER/CER normalization (NFC, 1 token = 1 Vietnamese syllable)",
+      "publisher": "This project",
+      "url": "backend/app/benchmark/accuracy.py",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-live-session",
+      "title": "Live recording session (chunk cut at the quietest point of the last 2 s)",
+      "publisher": "This project",
+      "url": "backend/app/recording/session.py",
+      "type": "project",
+      "verified": "2026-12-09"
+    }
+  ]
+}

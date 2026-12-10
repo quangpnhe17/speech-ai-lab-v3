@@ -1,0 +1,190 @@
+{
+  "id": "04",
+  "slug": "digital-audio",
+  "category": "audio",
+  "level": "basic+technical",
+  "title": { "vi": "Xử lý âm thanh số", "en": "Digital Audio Processing" },
+  "description": {
+    "vi": "Từ sóng âm đến mel spectrogram: lấy mẫu, bit depth, PCM, định dạng, resampling, FFmpeg, Web Audio API và cách ứng dụng đưa audio micro thành PCM 16 kHz cho mô hình.",
+    "en": "From sound waves to mel spectrograms: sampling, bit depth, PCM, formats, resampling, FFmpeg, the Web Audio API and how the app turns microphone audio into 16 kHz PCM for the model."
+  },
+  "related": ["speech-recognition", "realtime-speech", "nvidia-parakeet", "hardware-infrastructure", "benchmark-evaluation"],
+  "features": [
+    { "to": "/live", "label": { "vi": "Thử nhận diện trực tiếp từ micro", "en": "Try live transcription from the microphone" } },
+    { "to": "/file", "label": { "vi": "Tải lên file ghi âm", "en": "Upload an audio file" } },
+    { "to": "/guide/live-transcription", "label": { "vi": "Hướng dẫn nhận diện trực tiếp", "en": "Live transcription guide" } },
+    { "to": "/guide/troubleshooting", "label": { "vi": "Xử lý sự cố micro và định dạng file", "en": "Troubleshoot microphone and file formats" } }
+  ],
+  "lastVerified": "2026-12-09",
+  "models": ["nvidia/parakeet-ctc-0.6b-Vietnamese"],
+  "sources": [
+    {
+      "id": "mdn-audio-concepts",
+      "title": "Digital audio concepts (sampling, Nyquist, bit depth, PCM, channels, data rate)",
+      "publisher": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_concepts",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "mdn-audio-codecs",
+      "title": "Web audio codec guide (MP3, FLAC, lossy vs lossless)",
+      "publisher": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_codecs",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "mdn-web-audio-api",
+      "title": "Web Audio API",
+      "publisher": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "mdn-audiocontext",
+      "title": "AudioContext() constructor — sampleRate option",
+      "publisher": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/AudioContext",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "mdn-audioworklet",
+      "title": "AudioWorklet",
+      "publisher": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "mdn-worklet-process",
+      "title": "AudioWorkletProcessor: process() method (render quantum, inputs, return value)",
+      "publisher": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioWorkletProcessor/process",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "mdn-secure-contexts",
+      "title": "Secure contexts (HTTPS or loopback such as http://localhost)",
+      "publisher": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "mdn-track-constraints",
+      "title": "MediaTrackConstraints (autoGainControl, echoCancellation, noiseSuppression, channelCount, sampleRate)",
+      "publisher": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaTrackConstraints",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "ffmpeg-cli",
+      "title": "ffmpeg Documentation (-i, -y, -vn, -ac, -ar, -sample_fmt, -af)",
+      "publisher": "FFmpeg",
+      "url": "https://ffmpeg.org/ffmpeg.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "ffmpeg-filters",
+      "title": "FFmpeg Filters Documentation — aresample",
+      "publisher": "FFmpeg",
+      "url": "https://ffmpeg.org/ffmpeg-filters.html#aresample-1",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "ffmpeg-resampler",
+      "title": "FFmpeg Resampler Documentation (libswresample, swr and soxr engines)",
+      "publisher": "FFmpeg",
+      "url": "https://ffmpeg.org/ffmpeg-resampler.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "torchaudio-melspec",
+      "title": "torchaudio.transforms.MelSpectrogram",
+      "publisher": "PyTorch",
+      "url": "https://docs.pytorch.org/audio/stable/generated/torchaudio.transforms.MelSpectrogram.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "librosa-hz-to-mel",
+      "title": "librosa.hz_to_mel (HTK vs Slaney mel scale), librosa 0.11.0",
+      "publisher": "librosa",
+      "url": "https://librosa.org/doc/0.11.0/generated/librosa.hz_to_mel.html",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "nemo-features-src",
+      "title": "NeMo FilterbankFeatures source (pre-emphasis, STFT, librosa mel filterbank, log guard, per-feature normalization, training-only dither)",
+      "publisher": "NVIDIA NeMo (GitHub)",
+      "url": "https://github.com/NVIDIA/NeMo/blob/main/nemo/collections/asr/parts/preprocessing/features.py",
+      "type": "repo",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "hf-parakeet-vi",
+      "title": "nvidia/parakeet-ctc-0.6b-Vietnamese — model card",
+      "publisher": "NVIDIA / Hugging Face",
+      "url": "https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese",
+      "type": "official",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-parakeet-config",
+      "title": "model_config.yaml inside parakeet-ctc-0.6b-vi.nemo (preprocessor and encoder settings)",
+      "publisher": "NVIDIA checkpoint, read locally in this project",
+      "url": "backend/models/nvidia__parakeet-ctc-0.6b-Vietnamese/parakeet-ctc-0.6b-vi.nemo",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-worklet",
+      "title": "AudioWorklet processor and windowed-sinc resampler (pcm-worklet.ts, resampler.ts)",
+      "publisher": "Speech AI Benchmark Lab",
+      "url": "frontend/src/audio/pcm-worklet.ts",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-recorder",
+      "title": "useRecorder composable (getUserMedia, AudioContext, WebSocket framing, ACK buffer)",
+      "publisher": "Speech AI Benchmark Lab",
+      "url": "frontend/src/composables/useRecorder.ts",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-ffmpeg",
+      "title": "FFmpeg wrapper: probe and decode_to_wav (16 kHz mono PCM16)",
+      "publisher": "Speech AI Benchmark Lab",
+      "url": "backend/app/audio/ffmpeg.py",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-session",
+      "title": "Live recording session (binary protocol, audio.pcm, chunk scheduler)",
+      "publisher": "Speech AI Benchmark Lab",
+      "url": "backend/app/recording/session.py",
+      "type": "project",
+      "verified": "2026-12-09"
+    },
+    {
+      "id": "project-benchmark-report",
+      "title": "Benchmark Report (B5 chunking, B6 live, B7 telephone audio)",
+      "publisher": "Speech AI Benchmark Lab",
+      "url": "docs/BENCHMARK_REPORT.md",
+      "type": "project",
+      "verified": "2026-12-09"
+    }
+  ]
+}
