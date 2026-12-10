@@ -7,9 +7,13 @@ import {
   Download, Trash2, BarChart2, Eye, X
 } from 'lucide-vue-next'
 import { v3Api } from '../../api/v3'
+import BackButton from '../../components/v3/BackButton.vue'
+import AudioPlayButton from '../../components/v3/AudioPlayButton.vue'
+import { useAudioPlayer } from '../../composables/useAudioPlayer'
 import EChart from '../../components/EChart.vue'
 
 const route = useRoute()
+const player = useAudioPlayer()
 const router = useRouter()
 const datasetId = computed(() => String(route.params.id))
 
@@ -152,6 +156,7 @@ onMounted(load)
 
 <template>
   <div class="v3-page" v-if="ds">
+    <BackButton to="/datasets" label="Quay lại danh sách bộ dữ liệu" />
     <!-- Header matching mockup 849fc69a -->
     <div class="v3-page-head">
       <div style="display:flex; align-items:center; gap:12px;">
@@ -316,10 +321,11 @@ onMounted(load)
       </div>
       <table class="v3-table">
         <thead>
-          <tr><th>Tên file</th><th class="v3-num">Thời lượng</th><th>Loại</th><th>Vùng giọng</th><th>Văn bản chuẩn</th><th>Thao tác</th></tr>
+          <tr><th style="width:44px;">Nghe</th><th>Tên file</th><th class="v3-num">Thời lượng</th><th>Loại</th><th>Vùng giọng</th><th>Văn bản chuẩn</th><th>Thao tác</th></tr>
         </thead>
         <tbody>
-          <tr v-for="s in filteredSamples" :key="s.id">
+          <tr v-for="s in filteredSamples" :key="s.id" :class="{ 'row-playing': player.isCurrent(s.id) }">
+            <td><AudioPlayButton :id="s.id" :url="v3Api.audioStreamUrl(s.id)" :label="s.filename" /></td>
             <td><strong>{{ s.filename }}</strong></td>
             <td class="v3-num">{{ (s.duration_s || 0).toFixed(1) }}s</td>
             <td>{{ contentLabel(s.content_type) }}</td>
@@ -381,7 +387,7 @@ onMounted(load)
           <button class="v3-btn v3-btn-sm" @click="selectedSampleDetail = null"><X :size="14" /></button>
         </div>
         <div class="v3-modal-body" style="display:flex; flex-direction:column; gap:12px;">
-          <audio controls :src="v3Api.audioStreamUrl(selectedSampleDetail.id)" style="width:100%;"></audio>
+          <audio controls :src="v3Api.audioStreamUrl(selectedSampleDetail.id)" style="width:100%;" @play="player.close()"></audio>
           <div class="v3-card" style="background:var(--v3-surface-subtle);">
             <strong>Văn bản chuẩn (v{{ selectedSampleDetail.active_reference?.version || '—' }}):</strong>
             <p style="margin:6px 0 0;">{{ selectedSampleDetail.active_reference?.text || 'Chưa có' }}</p>

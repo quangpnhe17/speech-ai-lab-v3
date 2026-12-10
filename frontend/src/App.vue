@@ -11,10 +11,13 @@ import {
 import { useRouter } from 'vue-router'
 import { navGroups, navOf } from './router'
 import { v3Api } from './api/v3'
+import AudioPlayerBar from './components/v3/AudioPlayerBar.vue'
+import { useAudioPlayer } from './composables/useAudioPlayer'
 import { useAppStore } from './stores/app'
 
 const route = useRoute()
 const router = useRouter()
+const audioPlayer = useAudioPlayer()
 const { locale } = useI18n()
 const app = useAppStore()
 const elLocale = computed(() => (locale.value === 'en' ? enEl : viEl))
@@ -176,13 +179,14 @@ onUnmounted(() => {
           </div>
         </header>
 
-        <main style="flex:1;">
+        <main style="flex:1;" :style="audioPlayer.active.value ? { paddingBottom: '76px' } : {}">
           <router-view v-slot="{ Component }">
             <keep-alive :include="['ExperimentsView']">
               <component :is="Component" />
             </keep-alive>
           </router-view>
         </main>
+        <AudioPlayerBar />
       </div>
     </div>
   </el-config-provider>

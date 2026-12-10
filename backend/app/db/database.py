@@ -310,6 +310,30 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 
 DEFAULT_MODELS: list[dict[str, Any]] = [
     {
+        # Same checkpoint as "parakeet-ctc-0.6b-vi", run on ONNX Runtime (exported by
+        # scripts/export_parakeet_onnx.py; transcripts verified identical to the PyTorch/NeMo path).
+        "id": "parakeet-ctc-0.6b-vi-onnx",
+        "provider": "nvidia_local",
+        "adapter_id": "parakeet-ctc-0.6b-vi-onnx",
+        "model_id": "nvidia/parakeet-ctc-0.6b-Vietnamese",
+        "version": "v1.0-onnx",
+        "display_name": "Parakeet Vietnamese (ONNX)",
+        "description": "Parakeet CTC 0.6B tiếng Việt chạy bằng ONNX Runtime (không cần NeMo/PyTorch khi suy luận), "
+                       "cùng trọng số với bản PyTorch.",
+        "runtime_type": "local",
+        "modes": ["streaming", "batch"],
+        "languages": ["Tiếng Việt"],
+        "timeout_s": 120,
+        "max_concurrency": 1,
+        "compatible_techniques": [
+            "denoise_spectral",
+            "audio_normalize",
+            "vad_chunking",
+            "chunk_overlap",
+            "transcript_postprocess",
+        ],
+    },
+    {
         # Baseline of the current Trí Đức system (Phase 1): Gemini generateContent on FIXED 10 s chunks.
         # Fixed on purpose — it reproduces production behaviour as the comparison baseline.
         "id": "triduc-phase1",
@@ -353,7 +377,7 @@ DEFAULT_MODELS: list[dict[str, Any]] = [
         "adapter_id": "parakeet-ctc-0.6b-vi",
         "model_id": "nvidia/parakeet-ctc-0.6b-Vietnamese",
         "version": "v1.0",
-        "display_name": "Parakeet Vietnamese",
+        "display_name": "Parakeet Vietnamese (PyTorch)",
         "description": "Mô hình mã nguồn mở NVIDIA NeMo tối ưu cho nhận diện tiếng Việt, chạy nội bộ trên CPU/GPU.",
         "runtime_type": "local",
         "modes": ["streaming", "batch"],

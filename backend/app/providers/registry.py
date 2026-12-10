@@ -17,8 +17,9 @@ def _build_stt() -> dict[str, STTProvider]:
     from app.providers.stt.gemini import GeminiProvider
     from app.providers.stt.gemini_live import GeminiLiveProvider
     from app.providers.stt.parakeet import ParakeetProvider
+    from app.providers.stt.parakeet_onnx import ParakeetOnnxProvider
     from app.providers.stt.whisper import FasterWhisperProvider, PhoWhisperProvider
-    providers: list[STTProvider] = [ParakeetProvider(), GeminiProvider(), GeminiLiveProvider(), AzureSpeechProvider(),
+    providers: list[STTProvider] = [ParakeetOnnxProvider(), ParakeetProvider(), GeminiProvider(), GeminiLiveProvider(), AzureSpeechProvider(),
                                     AwsTranscribeBatchProvider(), AwsTranscribeStreamingProvider(),
                                     FasterWhisperProvider(), PhoWhisperProvider()]
     return {p.id: p for p in providers}

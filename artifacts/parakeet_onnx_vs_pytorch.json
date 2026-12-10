@@ -1,0 +1,355 @@
+{
+  "summary": {
+    "files": 21,
+    "identical_transcripts": 20,
+    "onnx": {
+      "load_s": 7.35,
+      "rss_after_load_mb": 2569,
+      "peak_rss_mb": 3174,
+      "short": {
+        "audio_s": 80.1,
+        "infer_s": 4.45,
+        "rtf": 0.0556
+      },
+      "long": {
+        "audio_s": 233.3,
+        "infer_s": 12.54,
+        "rtf": 0.0537
+      }
+    },
+    "pytorch": {
+      "load_s": 17.03,
+      "rss_after_load_mb": 5595,
+      "peak_rss_mb": 5595,
+      "short": {
+        "audio_s": 80.1,
+        "infer_s": 9.61,
+        "rtf": 0.1199
+      },
+      "long": {
+        "audio_s": 233.3,
+        "infer_s": 14.63,
+        "rtf": 0.0627
+      }
+    },
+    "diffs": [
+      {
+        "file": "vivos_50_concat.wav",
+        "onnx": "Tuy nhiên, cây ghép đã hoàn tất như dự kiến ông Lim nói con biết nịnh bố mỗi khi thích món đồ chơi nào đó, sân cù chi là nơi từng cho nhiều đội khách khóc dờ, mếu d giờ. Chúng tôi đang sống ở phía bắc nước Mỹ cách xa với cộng đồng Việt kiều bên này. T ta là bò cạp hay thiên bình .ị trường bất động sản Việt Nam thiếu thân thiện đầu cơ lớn. Mà anh đã nhận trong trận chung kết năm mươi bốn, năm mươi lăm, vì công việc nhiều và không phải lúc nào cho phép con gấu phản ứng lại những cú thọc loét Khi có chúti ngờ, ông dấc mối bò, có bò kiếm tiền hế hỏng, Con đường dài lắm, sao anh để em đi một mình? Chúng tôi tiếp tục bước chậm trên những bậc thang phủ phàng riêu. Cưỡi sây trâu khám phá Bát tràng tuổi thơ của hai chị em tôi cứ vậy như cây hon cỏ dài. Nếu bạn chọn một con đường bằng phẳng trong nghề nghiệp của mình, bạn sẽ không bao giờ thành công thực sự, Ch cho dù sao cũng yêu suốt đời ,á cà phê nhân sô tại Lâm Đồng Đắck Nông, Đắck Lắck da L, hay nhà cửa bầy hài nhiều đêm băn khoăn trăn trở, nhưng nghỉ hoài không ra. Xơ muối gì chỉ biết ngậm đắng nuốt cay với túi tiền cạn dần, nhưng cô quyết chứng minh người mù không phải vô dụng. Cục Quản lý hồ sơ và tiến hành thanh tra thường xuyên, và thậm chí bạn cũng không nên cố gắng. Hàng ngàn người đã phải sơ tán kể từ tháng Mười một đến nay, theo trung tâm ngăn ngừa thảm của nước này. Và khi bạn đặt ra tiêu chuẩn cho một điều gì đó, cánh rừng dọc biên giới đã tho thay lá. nếu bạn muốn, tại sao ca sĩ lại sợ già trong khi cái đẹp không nằm trong sự tươi mát? Trong khi đó, một giáo dịch mua bán nhà, nếu làm nhanh cũng mất khoảng một tháng và đây là một gợi ý lớn hãy nhìn vào các con số tăng trưởng công đoạn cuối. Của Nguyễn Hải Bến Tre ,ại sao lại để cho cơ sở nuôi dạy trẻ kiểu bà hoa tồn tại năm này sang năm khác như vậy? Chúng tôi yêu nhau được hai năm thì gia đình tôi xảy ra chuyện. Hình ảnh người đàn ông đang lùa bò vào chuồng. các doanh nghiệp chế biến sản, trong khi đỏ hoa tươi đã được vận chuyển về trung tâm. Ông Nguyễnển Quỳnh vào trong hay ngược lại, thông tin và điều kiện dự tuyển hồ sơ sinh liên lạc. Vai trò mới của bạn sẽ mang lại cho bạn cơ hội. Tôi học chung lớp với Ngọc Hân suốt bốn n năm đại học, nên hiểu phần nào tính thần trách nhiệm của bạnể đắp vào những cơn nghiện giày vò, đó là hai vị thần của mùa màng và sự sống, dù rằng ở Mỹ nó chỉ tấn công được một số ít máy. Hội kỹ bác sĩ dược sĩ cách dùng thuốc theo đúng chỉ định về số viên lần dùng trong ngày số ngày trong đợt điều trị, còn vài triệu làm cú chót nha đến việc đổi màu da của nó chàng tiếp thị, thấy tận mắt chứ ta thông qua luật mà không hiểu gì về nó là không ổn. T tám mươi tám mươi ba. B bác đã bảo chú Vũ Kỳ để rau cải. Trang nhưng trung ương chưa chấp nhận cho là tình hình trong đó đang khó khăn.",
+        "pytorch": "Tuy nhiên , cây ghép đã hoàn tất như dự kiến ông Lim nói con biết nịnh bố mỗi khi thích món đồ chơi nào đó , sân cù chi là nơi từng cho nhiều đội khách khóc dờ , mếu d giờ . Chúng tôi đang sống ở phía bắc nước Mỹ cách xa với cộng đồng Việt kiều bên này . T ta là bò cạp hay thiên bình .ị trường bất động sản Việt Nam thiếu thân thiện đầu cơ lớn . Mà anh đã nhận trong trận chung kết năm mươi bốn , năm mươi lăm , vì công việc nhiều và không phải lúc nào cho phép con gấu phản ứng lại những cú thọc loét Khi có chúti ngờ , ông dấc mối bò , có bò kiếm tiền hế hỏng , Con đường dài lắm , sao anh để em đi một mình ? Chúng tôi tiếp tục bước chậm trên những bậc thang phủ phàng riêu . Cưỡi sây trâu khám phá Bát tràng tuổi thơ của hai chị em tôi cứ vậy như cây hon cỏ dài . Nếu bạn chọn một con đường bằng phẳng trong nghề nghiệp của mình , bạn sẽ không bao giờ thành công thực sự , Ch cho dù sao cũng yêu suốt đời ,á cà phê nhân sô tại Lâm Đồng Đắck Nông , Đắck Lắck da L , hay nhà cửa bầy hài nhiều đêm băn khoăn trăn trở , nhưng nghỉ hoài không ra . Xơ muối gì chỉ biết ngậm đắng nuốt cay với túi tiền cạn dần , nhưng cô quyết chứng minh người mù không phải vô dụng . Cục Quản lý hồ sơ và tiến hành thanh tra thường xuyên , và thậm chí bạn cũng không nên cố gắng . Hàng ngàn người đã phải sơ tán kể từ tháng Mười một đến nay , theo trung tâm ngăn ngừa thảm của nước này . Và khi bạn đặt ra tiêu chuẩn cho một điều gì đó , cánh rừng dọc biên giới đã tho thay lá . nếu bạn muốn , tại sao ca sĩ lại sợ già trong khi cái đẹp không nằm trong sự tươi mát ? Trong khi đó , một giáo dịch mua bán nhà , nếu làm nhanh cũng mất khoảng một tháng và đây là một gợi ý lớn hãy nhìn vào các con số tăng trưởng công đoạn cuối . Của Nguyễn Hải Bến Tre ,ại sao lại để cho cơ sở nuôi dạy trẻ kiểu bà hoa tồn tại năm này sang năm khác như vậy ? Chúng tôi yêu nhau được hai năm thì gia đình tôi xảy ra chuyện . Hình ảnh người đàn ông đang lùa bò vào chuồng . các doanh nghiệp chế biến sản , trong khi đỏ hoa tươi đã được vận chuyển về trung tâm . Ông Nguyễnển Quỳnh vào trong hay ngược lại , thông tin và điều kiện dự tuyển hồ sơ sinh liên lạc . Vai trò mới của bạn sẽ mang lại cho bạn cơ hội . Tôi học chung lớp với Ngọc Hân suốt bốn n năm đại học , nên hiểu phần nào tính thần trách nhiệm của bạnể đắp vào những cơn nghiện giày vò , đó là hai vị thần của mùa màng và sự sống , dù rằng ở Mỹ nó chỉ tấn công được một số ít máy . Hội kỹ bác sĩ dược sĩ cách dùng thuốc theo đúng chỉ định về số viên lần dùng trong ngày số ngày trong đợt điều trị , còn vài triệu làm cú chót nha đến việc đổi màu da của nó chàng tiếp thị , thấy tận mắt chứ ta thông qua luật mà không hiểu gì về nó là không ổn . T tám mươi tám mươi ba . B bác đã bảo chú Vũ Kỳ để rau cải . Trang nhưng trung ương chưa chấp nhận cho là tình hình trong đó đang khó khăn ."
+      }
+    ]
+  },
+  "runs": {
+    "parakeet-ctc-0.6b-vi-onnx": {
+      "provider": "parakeet-ctc-0.6b-vi-onnx",
+      "load_s": 7.35,
+      "files": [
+        {
+          "file": "vivos_test_0000.wav",
+          "audio_s": 3.06,
+          "infer_s": 0.18,
+          "text": "Tuy nhiên, cây ghép đã hoàn tất như dự kiến ông Lim nói.",
+          "n_words_ts": 13
+        },
+        {
+          "file": "vivos_test_0020.wav",
+          "audio_s": 4.38,
+          "infer_s": 0.24,
+          "text": "Con biết nịnh bố mỗi khi thích món đồ chơi nào đó.",
+          "n_words_ts": 12
+        },
+        {
+          "file": "vivos_test_0040.wav",
+          "audio_s": 5.75,
+          "infer_s": 0.301,
+          "text": "Sân củ Chi là nơi từng cho nhiều đội khách khóc dở mếu dở.",
+          "n_words_ts": 14
+        },
+        {
+          "file": "vivos_test_0060.wav",
+          "audio_s": 4.88,
+          "infer_s": 0.261,
+          "text": "Chúng tôi đang sống ở phía bắc nước Mỹ cách xa với cộng đồng Việt kiều bên này.",
+          "n_words_ts": 18
+        },
+        {
+          "file": "vivos_test_0080.wav",
+          "audio_s": 2.88,
+          "infer_s": 0.162,
+          "text": "Ta là bò cạp hay thiên bình.",
+          "n_words_ts": 7
+        },
+        {
+          "file": "vivos_test_0100.wav",
+          "audio_s": 4.12,
+          "infer_s": 0.22,
+          "text": "Thị trường bất động sản Việt Nam thiếu thân thiện, đầu cơ lớn.",
+          "n_words_ts": 13
+        },
+        {
+          "file": "vivos_test_0120.wav",
+          "audio_s": 2.91,
+          "infer_s": 0.17,
+          "text": "Mà anh đã nhận trong trận chung kết.",
+          "n_words_ts": 8
+        },
+        {
+          "file": "vivos_test_0140.wav",
+          "audio_s": 2.69,
+          "infer_s": 0.163,
+          "text": "N mươi bốn năm mươi lăm.",
+          "n_words_ts": 6
+        },
+        {
+          "file": "vivos_test_0160.wav",
+          "audio_s": 2.5,
+          "infer_s": 0.157,
+          "text": "Vì công việc nhiều và không phải lúc nào.",
+          "n_words_ts": 9
+        },
+        {
+          "file": "vivos_test_0180.wav",
+          "audio_s": 3.94,
+          "infer_s": 0.22,
+          "text": "Cho phép con gấu phản ứng lại những cú thọc loét.",
+          "n_words_ts": 11
+        },
+        {
+          "file": "vivos_test_0200.wav",
+          "audio_s": 4.81,
+          "infer_s": 0.258,
+          "text": "Khi có chút tay nghờ, ông dắtc mối bò, coi bò kiểm tiền hế hỏng.",
+          "n_words_ts": 15
+        },
+        {
+          "file": "vivos_test_0220.wav",
+          "audio_s": 3.62,
+          "infer_s": 0.2,
+          "text": "Con đường dài lắm, sao anh để em đi một mình?",
+          "n_words_ts": 11
+        },
+        {
+          "file": "vivos_test_0240.wav",
+          "audio_s": 4.47,
+          "infer_s": 0.25,
+          "text": "Chúng tôi tiếp tục bước chậm trên những bậc thang phủ phàng rêu.",
+          "n_words_ts": 13
+        },
+        {
+          "file": "vivos_test_0260.wav",
+          "audio_s": 3.0,
+          "infer_s": 0.174,
+          "text": "Cưỡi xây trâu khám phá bácát tràng.",
+          "n_words_ts": 7
+        },
+        {
+          "file": "vivos_test_0280.wav",
+          "audio_s": 3.53,
+          "infer_s": 0.195,
+          "text": "Tổi thơ của hai chị em tôi cứ vậy như cây hon cỏ dài.",
+          "n_words_ts": 14
+        },
+        {
+          "file": "vivos_test_0300.wav",
+          "audio_s": 4.56,
+          "infer_s": 0.246,
+          "text": "Nếu bạn chọn một con đường bằng phẳng trong nghề nghiệp của mình, bạn sẽ không bao giờ thành công thực sự.",
+          "n_words_ts": 22
+        },
+        {
+          "file": "vivos_test_0320.wav",
+          "audio_s": 2.06,
+          "infer_s": 0.139,
+          "text": "Cho dù sao cũng yêu suốt đời.",
+          "n_words_ts": 7
+        },
+        {
+          "file": "vivos_test_0340.wav",
+          "audio_s": 3.37,
+          "infer_s": 0.2,
+          "text": "Giá cà phê nhân sô tại Lâm Đồng Đắck Nông, Đắck Lắck dak.",
+          "n_words_ts": 13
+        },
+        {
+          "file": "vivos_test_0360.wav",
+          "audio_s": 4.75,
+          "infer_s": 0.249,
+          "text": "Hầy nhà cửa bày hayầy.",
+          "n_words_ts": 5
+        },
+        {
+          "file": "vivos_test_0380.wav",
+          "audio_s": 8.84,
+          "infer_s": 0.468,
+          "text": "Nhiều đêm băn khoăn trăn trở, nhưng ngh nghĩ hoài không ra, xơ muối gì, chỉ biết ngậm đắng nuốt cay với túi tiền cạn dần.",
+          "n_words_ts": 26
+        },
+        {
+          "file": "vivos_50_concat.wav",
+          "audio_s": 233.28,
+          "infer_s": 12.535,
+          "text": "Tuy nhiên, cây ghép đã hoàn tất như dự kiến ông Lim nói con biết nịnh bố mỗi khi thích món đồ chơi nào đó, sân cù chi là nơi từng cho nhiều đội khách khóc dờ, mếu d giờ. Chúng tôi đang sống ở phía bắc nước Mỹ cách xa với cộng đồng Việt kiều bên này. T ta là bò cạp hay thiên bình .ị trường bất động sản Việt Nam thiếu thân thiện đầu cơ lớn. Mà anh đã nhận trong trận chung kết năm mươi bốn, năm mươi lăm, vì công việc nhiều và không phải lúc nào cho phép con gấu phản ứng lại những cú thọc loét Khi có chúti ngờ, ông dấc mối bò, có bò kiếm tiền hế hỏng, Con đường dài lắm, sao anh để em đi một mình? Chúng tôi tiếp tục bước chậm trên những bậc thang phủ phàng riêu. Cưỡi sây trâu khám phá Bát tràng tuổi thơ của hai chị em tôi cứ vậy như cây hon cỏ dài. Nếu bạn chọn một con đường bằng phẳng trong nghề nghiệp của mình, bạn sẽ không bao giờ thành công thực sự, Ch cho dù sao cũng yêu suốt đời ,á cà phê nhân sô tại Lâm Đồng Đắck Nông, Đắck Lắck da L, hay nhà cửa bầy hài nhiều đêm băn khoăn trăn trở, nhưng nghỉ hoài không ra. Xơ muối gì chỉ biết ngậm đắng nuốt cay với túi tiền cạn dần, nhưng cô quyết chứng minh người mù không phải vô dụng. Cục Quản lý hồ sơ và tiến hành thanh tra thường xuyên, và thậm chí bạn cũng không nên cố gắng. Hàng ngàn người đã phải sơ tán kể từ tháng Mười một đến nay, theo trung tâm ngăn ngừa thảm của nước này. Và khi bạn đặt ra tiêu chuẩn cho một điều gì đó, cánh rừng dọc biên giới đã tho thay lá. nếu bạn muốn, tại sao ca sĩ lại sợ già trong khi cái đẹp không nằm trong sự tươi mát? Trong khi đó, một giáo dịch mua bán nhà, nếu làm nhanh cũng mất khoảng một tháng và đây là một gợi ý lớn hãy nhìn vào các con số tăng trưởng công đoạn cuối. Của Nguyễn Hải Bến Tre ,ại sao lại để cho cơ sở nuôi dạy trẻ kiểu bà hoa tồn tại năm này sang năm khác như vậy? Chúng tôi yêu nhau được hai năm thì gia đình tôi xảy ra chuyện. Hình ảnh người đàn ông đang lùa bò vào chuồng. các doanh nghiệp chế biến sản, trong khi đỏ hoa tươi đã được vận chuyển về trung tâm. Ông Nguyễnển Quỳnh vào trong hay ngược lại, thông tin và điều kiện dự tuyển hồ sơ sinh liên lạc. Vai trò mới của bạn sẽ mang lại cho bạn cơ hội. Tôi học chung lớp với Ngọc Hân suốt bốn n năm đại học, nên hiểu phần nào tính thần trách nhiệm của bạnể đắp vào những cơn nghiện giày vò, đó là hai vị thần của mùa màng và sự sống, dù rằng ở Mỹ nó chỉ tấn công được một số ít máy. Hội kỹ bác sĩ dược sĩ cách dùng thuốc theo đúng chỉ định về số viên lần dùng trong ngày số ngày trong đợt điều trị, còn vài triệu làm cú chót nha đến việc đổi màu da của nó chàng tiếp thị, thấy tận mắt chứ ta thông qua luật mà không hiểu gì về nó là không ổn. T tám mươi tám mươi ba. B bác đã bảo chú Vũ Kỳ để rau cải. Trang nhưng trung ương chưa chấp nhận cho là tình hình trong đó đang khó khăn.",
+          "n_words_ts": 624
+        }
+      ],
+      "rss_after_load_mb": 2569,
+      "peak_rss_mb": 3174
+    },
+    "parakeet-ctc-0.6b-vi": {
+      "provider": "parakeet-ctc-0.6b-vi",
+      "load_s": 17.03,
+      "files": [
+        {
+          "file": "vivos_test_0000.wav",
+          "audio_s": 3.06,
+          "infer_s": 0.435,
+          "text": "Tuy nhiên, cây ghép đã hoàn tất như dự kiến ông Lim nói.",
+          "n_words_ts": 13
+        },
+        {
+          "file": "vivos_test_0020.wav",
+          "audio_s": 4.38,
+          "infer_s": 0.505,
+          "text": "Con biết nịnh bố mỗi khi thích món đồ chơi nào đó.",
+          "n_words_ts": 12
+        },
+        {
+          "file": "vivos_test_0040.wav",
+          "audio_s": 5.75,
+          "infer_s": 0.613,
+          "text": "Sân củ Chi là nơi từng cho nhiều đội khách khóc dở mếu dở.",
+          "n_words_ts": 14
+        },
+        {
+          "file": "vivos_test_0060.wav",
+          "audio_s": 4.88,
+          "infer_s": 0.505,
+          "text": "Chúng tôi đang sống ở phía bắc nước Mỹ cách xa với cộng đồng Việt kiều bên này.",
+          "n_words_ts": 18
+        },
+        {
+          "file": "vivos_test_0080.wav",
+          "audio_s": 2.88,
+          "infer_s": 0.418,
+          "text": "Ta là bò cạp hay thiên bình.",
+          "n_words_ts": 7
+        },
+        {
+          "file": "vivos_test_0100.wav",
+          "audio_s": 4.12,
+          "infer_s": 0.481,
+          "text": "Thị trường bất động sản Việt Nam thiếu thân thiện, đầu cơ lớn.",
+          "n_words_ts": 13
+        },
+        {
+          "file": "vivos_test_0120.wav",
+          "audio_s": 2.91,
+          "infer_s": 0.428,
+          "text": "Mà anh đã nhận trong trận chung kết.",
+          "n_words_ts": 8
+        },
+        {
+          "file": "vivos_test_0140.wav",
+          "audio_s": 2.69,
+          "infer_s": 0.4,
+          "text": "N mươi bốn năm mươi lăm.",
+          "n_words_ts": 6
+        },
+        {
+          "file": "vivos_test_0160.wav",
+          "audio_s": 2.5,
+          "infer_s": 0.403,
+          "text": "Vì công việc nhiều và không phải lúc nào.",
+          "n_words_ts": 9
+        },
+        {
+          "file": "vivos_test_0180.wav",
+          "audio_s": 3.94,
+          "infer_s": 0.469,
+          "text": "Cho phép con gấu phản ứng lại những cú thọc loét.",
+          "n_words_ts": 11
+        },
+        {
+          "file": "vivos_test_0200.wav",
+          "audio_s": 4.81,
+          "infer_s": 0.509,
+          "text": "Khi có chút tay nghờ, ông dắtc mối bò, coi bò kiểm tiền hế hỏng.",
+          "n_words_ts": 15
+        },
+        {
+          "file": "vivos_test_0220.wav",
+          "audio_s": 3.62,
+          "infer_s": 0.477,
+          "text": "Con đường dài lắm, sao anh để em đi một mình?",
+          "n_words_ts": 11
+        },
+        {
+          "file": "vivos_test_0240.wav",
+          "audio_s": 4.47,
+          "infer_s": 0.503,
+          "text": "Chúng tôi tiếp tục bước chậm trên những bậc thang phủ phàng rêu.",
+          "n_words_ts": 13
+        },
+        {
+          "file": "vivos_test_0260.wav",
+          "audio_s": 3.0,
+          "infer_s": 0.441,
+          "text": "Cưỡi xây trâu khám phá bácát tràng.",
+          "n_words_ts": 7
+        },
+        {
+          "file": "vivos_test_0280.wav",
+          "audio_s": 3.53,
+          "infer_s": 0.449,
+          "text": "Tổi thơ của hai chị em tôi cứ vậy như cây hon cỏ dài.",
+          "n_words_ts": 14
+        },
+        {
+          "file": "vivos_test_0300.wav",
+          "audio_s": 4.56,
+          "infer_s": 0.503,
+          "text": "Nếu bạn chọn một con đường bằng phẳng trong nghề nghiệp của mình, bạn sẽ không bao giờ thành công thực sự.",
+          "n_words_ts": 22
+        },
+        {
+          "file": "vivos_test_0320.wav",
+          "audio_s": 2.06,
+          "infer_s": 0.383,
+          "text": "Cho dù sao cũng yêu suốt đời.",
+          "n_words_ts": 7
+        },
+        {
+          "file": "vivos_test_0340.wav",
+          "audio_s": 3.37,
+          "infer_s": 0.454,
+          "text": "Giá cà phê nhân sô tại Lâm Đồng Đắck Nông, Đắck Lắck dak.",
+          "n_words_ts": 13
+        },
+        {
+          "file": "vivos_test_0360.wav",
+          "audio_s": 4.75,
+          "infer_s": 0.517,
+          "text": "Hầy nhà cửa bày hayầy.",
+          "n_words_ts": 5
+        },
+        {
+          "file": "vivos_test_0380.wav",
+          "audio_s": 8.84,
+          "infer_s": 0.717,
+          "text": "Nhiều đêm băn khoăn trăn trở, nhưng ngh nghĩ hoài không ra, xơ muối gì, chỉ biết ngậm đắng nuốt cay với túi tiền cạn dần.",
+          "n_words_ts": 26
+        },
+        {
+          "file": "vivos_50_concat.wav",
+          "audio_s": 233.28,
+          "infer_s": 14.634,
+          "text": "Tuy nhiên , cây ghép đã hoàn tất như dự kiến ông Lim nói con biết nịnh bố mỗi khi thích món đồ chơi nào đó , sân cù chi là nơi từng cho nhiều đội khách khóc dờ , mếu d giờ . Chúng tôi đang sống ở phía bắc nước Mỹ cách xa với cộng đồng Việt kiều bên này . T ta là bò cạp hay thiên bình .ị trường bất động sản Việt Nam thiếu thân thiện đầu cơ lớn . Mà anh đã nhận trong trận chung kết năm mươi bốn , năm mươi lăm , vì công việc nhiều và không phải lúc nào cho phép con gấu phản ứng lại những cú thọc loét Khi có chúti ngờ , ông dấc mối bò , có bò kiếm tiền hế hỏng , Con đường dài lắm , sao anh để em đi một mình ? Chúng tôi tiếp tục bước chậm trên những bậc thang phủ phàng riêu . Cưỡi sây trâu khám phá Bát tràng tuổi thơ của hai chị em tôi cứ vậy như cây hon cỏ dài . Nếu bạn chọn một con đường bằng phẳng trong nghề nghiệp của mình , bạn sẽ không bao giờ thành công thực sự , Ch cho dù sao cũng yêu suốt đời ,á cà phê nhân sô tại Lâm Đồng Đắck Nông , Đắck Lắck da L , hay nhà cửa bầy hài nhiều đêm băn khoăn trăn trở , nhưng nghỉ hoài không ra . Xơ muối gì chỉ biết ngậm đắng nuốt cay với túi tiền cạn dần , nhưng cô quyết chứng minh người mù không phải vô dụng . Cục Quản lý hồ sơ và tiến hành thanh tra thường xuyên , và thậm chí bạn cũng không nên cố gắng . Hàng ngàn người đã phải sơ tán kể từ tháng Mười một đến nay , theo trung tâm ngăn ngừa thảm của nước này . Và khi bạn đặt ra tiêu chuẩn cho một điều gì đó , cánh rừng dọc biên giới đã tho thay lá . nếu bạn muốn , tại sao ca sĩ lại sợ già trong khi cái đẹp không nằm trong sự tươi mát ? Trong khi đó , một giáo dịch mua bán nhà , nếu làm nhanh cũng mất khoảng một tháng và đây là một gợi ý lớn hãy nhìn vào các con số tăng trưởng công đoạn cuối . Của Nguyễn Hải Bến Tre ,ại sao lại để cho cơ sở nuôi dạy trẻ kiểu bà hoa tồn tại năm này sang năm khác như vậy ? Chúng tôi yêu nhau được hai năm thì gia đình tôi xảy ra chuyện . Hình ảnh người đàn ông đang lùa bò vào chuồng . các doanh nghiệp chế biến sản , trong khi đỏ hoa tươi đã được vận chuyển về trung tâm . Ông Nguyễnển Quỳnh vào trong hay ngược lại , thông tin và điều kiện dự tuyển hồ sơ sinh liên lạc . Vai trò mới của bạn sẽ mang lại cho bạn cơ hội . Tôi học chung lớp với Ngọc Hân suốt bốn n năm đại học , nên hiểu phần nào tính thần trách nhiệm của bạnể đắp vào những cơn nghiện giày vò , đó là hai vị thần của mùa màng và sự sống , dù rằng ở Mỹ nó chỉ tấn công được một số ít máy . Hội kỹ bác sĩ dược sĩ cách dùng thuốc theo đúng chỉ định về số viên lần dùng trong ngày số ngày trong đợt điều trị , còn vài triệu làm cú chót nha đến việc đổi màu da của nó chàng tiếp thị , thấy tận mắt chứ ta thông qua luật mà không hiểu gì về nó là không ổn . T tám mươi tám mươi ba . B bác đã bảo chú Vũ Kỳ để rau cải . Trang nhưng trung ương chưa chấp nhận cho là tình hình trong đó đang khó khăn .",
+          "n_words_ts": 621
+        }
+      ],
+      "rss_after_load_mb": 5595,
+      "peak_rss_mb": 5595
+    }
+  }
+}

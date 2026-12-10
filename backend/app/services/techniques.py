@@ -33,7 +33,7 @@ TECHNIQUE_REGISTRY: list[dict[str, Any]] = [
         "implemented": True,
         "enabled": True,
         "compatible_modes": ["batch", "streaming", "replay"],
-        "compatible_models": ["parakeet-ctc-0.6b-vi", "gemini", "azure-speech", "aws-transcribe-batch", "aws-transcribe-streaming", "phowhisper", "faster-whisper"],
+        "compatible_models": ["parakeet-ctc-0.6b-vi", "parakeet-ctc-0.6b-vi-onnx", "gemini", "azure-speech", "aws-transcribe-batch", "aws-transcribe-streaming", "phowhisper", "faster-whisper"],
         "parameters_schema": [
             {"key": "strength", "label": "Cường độ khử nhiễu", "type": "number", "min": 0.1, "max": 1.0, "step": 0.05, "default": 0.55},
             {"key": "noise_floor", "label": "Ngưỡng sàn nhiễu", "type": "number", "min": 0.02, "max": 0.3, "step": 0.02, "default": 0.08},
@@ -55,7 +55,7 @@ TECHNIQUE_REGISTRY: list[dict[str, Any]] = [
         "implemented": True,
         "enabled": True,
         "compatible_modes": ["batch", "streaming", "replay"],
-        "compatible_models": ["parakeet-ctc-0.6b-vi", "gemini", "azure-speech", "aws-transcribe-batch", "aws-transcribe-streaming", "phowhisper", "faster-whisper"],
+        "compatible_models": ["parakeet-ctc-0.6b-vi", "parakeet-ctc-0.6b-vi-onnx", "gemini", "azure-speech", "aws-transcribe-batch", "aws-transcribe-streaming", "phowhisper", "faster-whisper"],
         "parameters_schema": [
             {"key": "target_dbfs", "label": "Âm lượng mục tiêu (dBFS)", "type": "number", "min": -30.0, "max": -10.0, "step": 1.0, "default": -20.0},
             {"key": "highpass_hz", "label": "Lọc thông cao (Hz)", "type": "number", "min": 0, "max": 200, "step": 10, "default": 80},
@@ -78,7 +78,7 @@ TECHNIQUE_REGISTRY: list[dict[str, Any]] = [
         "implemented": True,
         "enabled": True,
         "compatible_modes": ["batch", "streaming", "replay"],
-        "compatible_models": ["parakeet-ctc-0.6b-vi", "gemini", "azure-speech", "aws-transcribe-batch", "phowhisper", "faster-whisper"],
+        "compatible_models": ["parakeet-ctc-0.6b-vi", "parakeet-ctc-0.6b-vi-onnx", "gemini", "azure-speech", "aws-transcribe-batch", "phowhisper", "faster-whisper"],
         "parameters_schema": [
             {"key": "max_chunk_s", "label": "Độ dài đoạn tối đa (giây)", "type": "number", "min": 5, "max": 60, "step": 5, "default": 25},
             {"key": "min_silence_ms", "label": "Khoảng lặng tối thiểu (ms)", "type": "number", "min": 150, "max": 1200, "step": 50, "default": 400},
@@ -100,7 +100,7 @@ TECHNIQUE_REGISTRY: list[dict[str, Any]] = [
         "implemented": True,
         "enabled": True,
         "compatible_modes": ["batch", "replay"],
-        "compatible_models": ["parakeet-ctc-0.6b-vi", "gemini", "phowhisper", "faster-whisper"],
+        "compatible_models": ["parakeet-ctc-0.6b-vi", "parakeet-ctc-0.6b-vi-onnx", "gemini", "phowhisper", "faster-whisper"],
         "parameters_schema": [
             {"key": "overlap_s", "label": "Thời lượng chồng lấn (giây)", "type": "number", "min": 0.5, "max": 5.0, "step": 0.5, "default": 2.0},
             {"key": "merge_strategy", "label": "Chiến lược ghép", "type": "select", "options": ["overlap_align", "timestamp"], "default": "overlap_align"},
@@ -122,7 +122,7 @@ TECHNIQUE_REGISTRY: list[dict[str, Any]] = [
         "implemented": True,
         "enabled": True,
         "compatible_modes": ["batch", "streaming", "replay"],
-        "compatible_models": ["parakeet-ctc-0.6b-vi", "gemini", "azure-speech", "aws-transcribe-batch", "aws-transcribe-streaming", "phowhisper", "faster-whisper"],
+        "compatible_models": ["parakeet-ctc-0.6b-vi", "parakeet-ctc-0.6b-vi-onnx", "gemini", "azure-speech", "aws-transcribe-batch", "aws-transcribe-streaming", "phowhisper", "faster-whisper"],
         "parameters_schema": [
             {"key": "repair_boundaries", "label": "Sửa dấu câu tại ranh giới", "type": "boolean", "default": True},
             {"key": "paragraphs", "label": "Tự động ngắt đoạn", "type": "boolean", "default": True},

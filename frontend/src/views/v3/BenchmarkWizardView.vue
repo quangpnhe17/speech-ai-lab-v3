@@ -6,6 +6,7 @@ import {
   ArrowLeft, ArrowRight, Play, Zap, Database, Cpu, RefreshCw, AlertTriangle
 } from 'lucide-vue-next'
 import { v3Api, type V3Model, type V3Technique } from '../../api/v3'
+import BackButton from '../../components/v3/BackButton.vue'
 import ProviderBadgeIcon from '../../components/v3/ProviderBadgeIcon.vue'
 
 const route = useRoute()
@@ -66,6 +67,8 @@ const totalSolutions = computed(() =>
 )
 const totalRuns = computed(() => validSampleCount.value * totalSolutions.value)
 
+const unavailableModels = ref<any[]>([])
+
 async function loadInitial() {
   loading.value = true
   try {
@@ -75,7 +78,10 @@ async function loadInitial() {
       v3Api.listTechniques(),
     ])
     datasets.value = dRes.items || []
-    models.value = mRes.items || []
+    // Only models that can actually run are offered; the others are counted and linked to their settings.
+    const all = mRes.items || []
+    models.value = all.filter((m: any) => m.status === 'ready' && m.enabled !== false)
+    unavailableModels.value = all.filter((m: any) => !(m.status === 'ready' && m.enabled !== false))
     techniques.value = tRes.items || []
 
     if (!selectedDatasetId.value && datasets.value.length) {
@@ -247,6 +253,7 @@ onMounted(loadInitial)
 
 <template>
   <div class="v3-page">
+    <BackButton :to="selectedDatasetId ? `/datasets/${selectedDatasetId}` : '/datasets'" label="Quay lại bộ dữ liệu" />
     <div class="v3-page-head">
       <div>
         <h1 class="v3-page-title">Tạo phiên Benchmark</h1>
@@ -361,7 +368,7 @@ onMounted(loadInitial)
             <h3 class="v3-card-title">Danh sách mô hình</h3>
             <span class="v3-badge v3-badge-gray">Đã chọn: {{ selectedModelIds.length }} / {{ models.length }}</span>
           </div>
-          <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="bw-model-list">
             <div
               v-for="m in models"
               :key="m.id"
@@ -386,6 +393,10 @@ onMounted(loadInitial)
                 </div>
               </div>
             </div>
+          </div>
+          <div v-if="unavailableModels.length" class="bw-unavail">
+            {{ unavailableModels.length }} mô hình chưa khả dụng ({{ unavailableModels.map((m) => m.display_name).join(', ') }}).
+            <router-link to="/models">Cấu hình →</router-link>
           </div>
         </div>
 
@@ -694,6 +705,9 @@ onMounted(loadInitial)
 .bw-line.filled { background: #86efac; }
 .bw-lbl { display: block; font-size: 12.5px; font-weight: 600; color: var(--v3-text-secondary); margin-bottom: 4px; }
 .bw-s2-layout { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+.bw-model-list { display: flex; flex-direction: column; gap: 8px; height: 420px; overflow-y: auto; padding-right: 4px; }
+.bw-unavail { margin-top: 10px; font-size: 12px; color: var(--v3-text-secondary); }
+.bw-unavail a { color: var(--v3-green); font-weight: 600; }
 .bw-model-card { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--v3-border); border-radius: 4px; cursor: pointer; }
 .bw-model-card.selected { background: #f3faf6; border-color: var(--v3-green-border); }
 .bw-model-card.focused { outline: 2px solid var(--v3-green); }

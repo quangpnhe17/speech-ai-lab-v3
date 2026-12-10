@@ -8,6 +8,7 @@ import {
   Download, Clock, X, Database, Loader2
 } from 'lucide-vue-next'
 import { v3Api, type V3Model, type V3Technique } from '../../api/v3'
+import BackButton from '../../components/v3/BackButton.vue'
 import { useRecorder } from '../../composables/useRecorder'
 import ProviderBadgeIcon from '../../components/v3/ProviderBadgeIcon.vue'
 import InlineDiffView from '../../components/v3/InlineDiffView.vue'
@@ -59,6 +60,9 @@ const liveElapsedSec = ref(0)
 let liveTimer: number | null = null
 const isRecording = computed(() => recorder.recState.value === 'recording' || recorder.recState.value === 'paused')
 
+// Only models that can actually run are offered for selection.
+const availableModels = computed(() => models.value.filter((m) => m.status === 'ready' && m.enabled !== false))
+const unavailableModels = computed(() => models.value.filter((m) => !(m.status === 'ready' && m.enabled !== false)))
 const totalSolutionsCount = computed(() => selectedModelIds.value.length)
 
 const activeSolutionsSpec = computed(() =>
@@ -172,7 +176,7 @@ function restoreSelection() {
     const raw = localStorage.getItem(SELECTION_KEY)
     if (!raw) return
     const saved = JSON.parse(raw) as { models?: string[]; techs?: Record<string, string[]> }
-    const byId = new Map(models.value.map((m) => [m.id, m]))
+    const byId = new Map(models.value.filter((m) => m.status === 'ready').map((m) => [m.id, m]))
     const ids = (saved.models || []).filter((id) => byId.has(id))
     const techMap: Record<string, string[]> = {}
     for (const id of ids) {
@@ -542,6 +546,7 @@ onUnmounted(() => {
 
 <template>
   <div class="v3-page">
+    <BackButton v-if="route.query.session" to="/history" label="Quay lại lịch sử thử nghiệm" />
     <div class="v3-page-head">
       <div>
         <h1 class="v3-page-title">Thử nghiệm nhận diện</h1>
@@ -934,17 +939,19 @@ onUnmounted(() => {
           <h3>Chọn mô hình nhận diện</h3>
           <button class="v3-btn v3-btn-sm" @click="showModelModal = false"><X :size="14" /></button>
         </div>
-        <div class="v3-modal-body" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="v3-modal-body exp-model-modal-body">
+          <div class="exp-model-count">Mô hình khả dụng: <strong>{{ availableModels.length }}</strong> · Đã chọn: <strong>{{ selectedModelIds.length }}</strong></div>
+          <div class="exp-model-list">
+          <div v-if="!availableModels.length" class="v3-empty" style="padding:24px;"><p>Chưa có mô hình nào sẵn sàng.</p></div>
           <label
-            v-for="m in models"
+            v-for="m in availableModels"
             :key="m.id"
             class="exp-pick-row"
-            :class="{ disabled: m.status !== 'ready', checked: selectedModelIds.includes(m.id) }"
+            :class="{ checked: selectedModelIds.includes(m.id) }"
           >
             <input
               type="checkbox"
               :checked="selectedModelIds.includes(m.id)"
-              :disabled="m.status !== 'ready'"
               @change="toggleModelSelection(m.id)"
             />
             <ProviderBadgeIcon :model-id="m.id" :provider="m.provider" />
@@ -956,6 +963,14 @@ onUnmounted(() => {
               {{ m.status === 'ready' ? 'Sẵn sàng' : 'Chưa sẵn sàng' }}
             </span>
           </label>
+          </div>
+          <details v-if="unavailableModels.length" class="exp-model-unavail">
+            <summary>{{ unavailableModels.length }} mô hình chưa khả dụng (không thể chọn)</summary>
+            <div v-for="m in unavailableModels" :key="m.id" class="exp-model-unavail-row">
+              <strong>{{ m.display_name }}</strong> — {{ m.status_reason }}
+            </div>
+            <router-link to="/models" class="exp-model-unavail-link" @click="showModelModal = false">Cấu hình kết nối &amp; API Key →</router-link>
+          </details>
         </div>
         <div class="v3-modal-foot">
           <button class="v3-btn" @click="showModelModal = false">Đóng</button>
@@ -1057,6 +1072,13 @@ onUnmounted(() => {
 .exp-live-partial { color: #6b7280; font-style: italic; }
 .exp-live-caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 2px; vertical-align: text-bottom; background: var(--v3-green, #16794c); animation: exp-caret 1s steps(1) infinite; }
 @keyframes exp-caret { 50% { opacity: 0; } }
+.exp-model-modal-body { display: flex; flex-direction: column; gap: 10px; }
+.exp-model-count { font-size: 12.5px; color: var(--v3-text-secondary); }
+.exp-model-list { height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+.exp-model-unavail { font-size: 12.5px; color: var(--v3-text-secondary); border: 1px dashed var(--v3-border); border-radius: 4px; padding: 8px 10px; }
+.exp-model-unavail summary { cursor: pointer; font-weight: 600; }
+.exp-model-unavail-row { margin-top: 6px; }
+.exp-model-unavail-link { display: inline-block; margin-top: 8px; color: var(--v3-green); font-weight: 600; }
 .exp-card { display: flex; flex-direction: column; min-height: 180px; }
 .exp-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9; margin-bottom: 10px; }
 .exp-card-body { flex: 1; max-height: 300px; overflow-y: auto; padding-right: 4px; }

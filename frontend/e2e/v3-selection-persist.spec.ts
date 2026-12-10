@@ -21,14 +21,14 @@ test('selected models and their technique configuration are restored after reloa
 
   // enable B (Chuẩn hóa âm lượng) for Parakeet
   await page.getByRole('button', { name: /Cấu hình \(/ }).click()
-  await page.locator('.v3-modal').getByText('Parakeet Vietnamese', { exact: true }).click()
+  await page.locator('.v3-modal').getByText('Parakeet Vietnamese (ONNX)', { exact: true }).click()
   await page.locator('.exp-pick-row', { hasText: 'Chuẩn hóa âm lượng' }).locator('input[type=checkbox]').check()
   await page.getByRole('button', { name: 'Áp dụng cấu hình' }).click()
 
   const before = await chips(page)
-  expect(before).toEqual(['Parakeet Vietnamese · B', 'PhoWhisper · RAW'])
+  expect(before).toEqual(['Parakeet Vietnamese (ONNX) · B', 'PhoWhisper · RAW'])
   expect(JSON.parse((await page.evaluate((k) => localStorage.getItem(k), KEY)) || '{}').techs).toEqual({
-    'parakeet-ctc-0.6b-vi': ['audio_normalize'],
+    'parakeet-ctc-0.6b-vi-onnx': ['audio_normalize'],
     phowhisper: [],
   })
 

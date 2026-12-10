@@ -6,8 +6,11 @@ import {
   Eye, Play, LayoutGrid, List, Folder, Clock, Calendar, Layers, X, Copy, Trash2
 } from 'lucide-vue-next'
 import { v3Api } from '../../api/v3'
+import AudioPlayButton from '../../components/v3/AudioPlayButton.vue'
+import { useAudioPlayer } from '../../composables/useAudioPlayer'
 
 const router = useRouter()
+const player = useAudioPlayer()
 const activeTab = ref<'datasets' | 'repo'>('datasets')
 const viewMode = ref<'grid' | 'list'>('grid')
 const search = ref('')
@@ -359,6 +362,7 @@ onMounted(loadAll)
           <thead>
             <tr>
               <th style="width:32px;"></th>
+              <th style="width:44px;">Nghe</th>
               <th>Tên file</th>
               <th class="v3-num">Thời lượng</th>
               <th>Loại nội dung</th>
@@ -369,8 +373,9 @@ onMounted(loadAll)
             </tr>
           </thead>
           <tbody>
-            <tr v-for="a in filteredAudios" :key="a.id">
+            <tr v-for="a in filteredAudios" :key="a.id" :class="{ 'row-playing': player.isCurrent(a.id) }">
               <td><input type="checkbox" :value="a.id" v-model="selectedAudioIds" /></td>
+              <td><AudioPlayButton :id="a.id" :url="v3Api.audioStreamUrl(a.id)" :label="a.filename" /></td>
               <td><strong>{{ a.filename }}</strong></td>
               <td class="v3-num">{{ (a.duration_s || 0).toFixed(1) }}s</td>
               <td>{{ a.content_type }}</td>

@@ -531,9 +531,18 @@ html, body {
   background: #fafbfc;
 }
 
-.v3-num {
+.v3-num,
+.v3-table th.v3-num,
+.v3-table td.v3-num {
+  /* header and value of a numeric column share the same (right) edge */
   text-align: right;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.v3-table th.v3-center,
+.v3-table td.v3-center {
+  text-align: center;
 }
 
 .v3-green-val {
@@ -752,3 +761,9 @@ html, body {
 }
 .v3-notif-item:hover { background: #f3f6f8; }
 .v3-notif-sub { font-size: 11.5px; color: var(--v3-text-secondary); }
+
+/* row currently loaded in the shared audio player */
+.v3-table tr.row-playing td { background: var(--v3-green-soft, #e8f5ee); }
+
+/* modal titles: sentence case like the mockups (legacy h3 rule uppercases them) */
+.v3-modal-head h3 { text-transform: none; letter-spacing: normal; }

@@ -62,7 +62,14 @@ def _compute_model_status(row: Any, adapters: dict[str, Any], conn_row: Any | No
         h = _cached_health(adapter)
         if not h.get("ok"):
             return "error", h.get("detail") or "Không mở được phiên streaming."
-    return "ready", reason
+    return "ready", _vi_reason(reason)
+
+
+def _vi_reason(reason: str) -> str:
+    """Adapters report in English; show the common readiness messages in Vietnamese on the web UI."""
+    if reason.startswith("API key present"):
+        return "Đã có API Key (kết nối thật được xác nhận khi bấm Kiểm tra mô hình)."
+    return reason
 
 
 _HEALTH_CACHE: dict[str, tuple[float, dict]] = {}
@@ -185,7 +192,10 @@ def _row_to_model_dto(conn: Any, row: Any, adapters: dict[str, Any]) -> dict[str
 def list_models() -> list[dict[str, Any]]:
     adapters = stt_providers()
     with get_conn() as conn:
-        rows = conn.execute("SELECT * FROM model_configs ORDER BY created_at ASC").fetchall()
+        rows = conn.execute(
+            # ONNX Parakeet first: it is the default local runtime
+            "SELECT * FROM model_configs ORDER BY CASE id WHEN 'parakeet-ctc-0.6b-vi-onnx' THEN 0 ELSE 1 END, created_at ASC"
+        ).fetchall()
         return [_row_to_model_dto(conn, r, adapters) for r in rows]
 
 

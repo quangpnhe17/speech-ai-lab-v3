@@ -6,6 +6,7 @@ import {
   BarChart2, ListMusic, FileText, AlertTriangle, CheckCircle2
 } from 'lucide-vue-next'
 import { v3Api } from '../../api/v3'
+import BackButton from '../../components/v3/BackButton.vue'
 import InlineDiffView from '../../components/v3/InlineDiffView.vue'
 
 const route = useRoute()
@@ -17,6 +18,19 @@ const itemSearch = ref('')
 const error = ref('')
 let pollHandle: number | null = null
 
+function runStatusLabel(st: string): string {
+  return ({ queued: 'Đang chờ', running: 'Đang chạy', paused: 'Tạm dừng', aggregating: 'Đang tổng hợp',
+    completed: 'Hoàn tất', partial: 'Hoàn tất một phần', failed: 'Thất bại', cancelled: 'Đã hủy' } as Record<string, string>)[st] || st
+}
+function itemStatusLabel(st: string): string {
+  return ({ pending: 'Chờ', running: 'Đang chạy', success: 'Thành công', reused: 'Tái sử dụng', failed: 'Lỗi',
+    cancelled: 'Đã hủy' } as Record<string, string>)[st] || st
+}
+// Ranked solutions first (fair ranking on the common sample set), then the non-comparable ones.
+const rankedSolutions = computed(() => {
+  const list = [...(bm.value?.summary?.solutions || [])]
+  return list.sort((a: any, b: any) => (a.rank ?? 1e9) - (b.rank ?? 1e9))
+})
 const isRunning = computed(() => ['queued', 'running', 'aggregating'].includes(bm.value?.status || ''))
 const isPaused = computed(() => bm.value?.status === 'paused')
 
@@ -70,16 +84,17 @@ onUnmounted(() => {
 
 <template>
   <div class="v3-page" v-if="bm">
+    <BackButton :to="`/datasets/${bm.dataset_id}`" :label="`Quay lại bộ dữ liệu ${bm.dataset_name || ''}`" />
     <div class="v3-page-head">
       <div>
         <div style="display:flex; align-items:center; gap:10px;">
           <h1 class="v3-page-title" style="margin:0;">Benchmark {{ bm.code }}</h1>
           <span class="v3-badge" :class="bm.status === 'completed' ? 'v3-badge-green' : bm.status === 'failed' ? 'v3-badge-red' : 'v3-badge-amber'">
-            {{ bm.status.toUpperCase() }}
+            {{ runStatusLabel(bm.status) }}
           </span>
         </div>
         <p class="v3-page-sub">
-          Bộ dữ liệu: <strong>{{ bm.dataset_name }} ({{ bm.dataset_version }})</strong> • Chế độ: {{ bm.mode }} • Khởi tạo: {{ new Date(bm.created_at).toLocaleString('vi-VN') }}
+          Bộ dữ liệu: <strong>{{ bm.dataset_name }} ({{ bm.dataset_version }})</strong> • Hình thức: {{ bm.mode === 'replay' ? 'Phát lại thời gian thực (streaming mô phỏng)' : 'Xử lý file (Batch)' }} • Khởi tạo: {{ new Date(bm.created_at).toLocaleString('vi-VN') }}
         </p>
       </div>
 
@@ -131,10 +146,14 @@ onUnmounted(() => {
       <div v-if="bm.status === 'partial'" class="v3-card" style="margin-bottom:12px; background:#fffbeb; border-color:#fde68a; color:#92400e; font-size:13px;">
         <AlertTriangle :size="14" /> Phiên Benchmark hoàn tất một phần (Độ phủ: {{ bm.summary?.coverage_pct ?? 0 }}%). Chỉ xếp hạng chính thức trên tập mẫu tương đương.
       </div>
-      <table v-if="bm.summary?.solutions?.length" class="v3-table">
+      <table v-if="bm.summary?.solutions?.length" class="v3-table bm-rank-table">
+        <colgroup>
+          <col style="width:48px;" /><col /><col style="width:120px;" /><col style="width:120px;" />
+          <col style="width:120px;" /><col style="width:96px;" /><col style="width:120px;" /><col style="width:124px;" />
+        </colgroup>
         <thead>
           <tr>
-            <th>#</th>
+            <th class="v3-center">#</th>
             <th>Giải pháp</th>
             <th class="v3-num">WER tổng hợp</th>
             <th class="v3-num">CER tổng hợp</th>
@@ -145,8 +164,8 @@ onUnmounted(() => {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(s, idx) in bm.summary.solutions" :key="s.solution_key">
-            <td>{{ Number(idx) + 1 }}</td>
+          <tr v-for="s in rankedSolutions" :key="s.solution_key">
+            <td class="v3-center" :title="s.rank ? '' : 'Không đủ mẫu tương đương để xếp hạng'">{{ s.rank ?? '—' }}</td>
             <td><strong>{{ s.solution_label }}</strong></td>
             <td class="v3-num v3-green-val">{{ s.wer != null ? `${s.wer}%` : '—' }}</td>
             <td class="v3-num">{{ s.cer != null ? `${s.cer}%` : '—' }}</td>
@@ -180,7 +199,7 @@ onUnmounted(() => {
           <tr v-for="it in filteredItems" :key="it.id">
             <td><strong>{{ it.filename }}</strong></td>
             <td>{{ it.solution_label }}</td>
-            <td><span class="v3-badge" :class="it.status === 'success' || it.status === 'reused' ? 'v3-badge-green' : it.status === 'failed' ? 'v3-badge-red' : 'v3-badge-gray'">{{ it.status }}</span></td>
+            <td><span class="v3-badge" :class="it.status === 'success' || it.status === 'reused' ? 'v3-badge-green' : it.status === 'failed' ? 'v3-badge-red' : 'v3-badge-gray'">{{ itemStatusLabel(it.status) }}</span></td>
             <td class="v3-num v3-green-val">{{ it.wer != null ? `${it.wer}%` : '—' }}</td>
             <td class="v3-num">{{ it.rtf != null ? `${it.rtf}×` : '—' }}</td>
             <td style="max-width:460px;">
