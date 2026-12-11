@@ -1,0 +1,104 @@
+{
+  "name": "Live benchmark",
+  "source": {
+    "type": "recording",
+    "id": "1eb900af-fd4f-4274-b0b1-570f37d19c1f"
+  },
+  "reference_text": "sân củ chi là nơi từng làm cho nhiều đội khách khóc dở mếu dở nhiều đêm băn khoăn trăn trở nhưng nghĩ hoài không ra xơ múi gì chỉ biết ngậm đắng nuốt cay với túi tiền cạn dần tại sao ca sĩ lại sợ già trong khi cái đẹp không nằm trong sự tươi mát và đây là một gợi ý lớn hãy nhìn vào các con số tăng trưởng",
+  "targets": [
+    {
+      "label": "Endpoint (speech-driven)",
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cpu",
+      "precision": "fp32",
+      "live": {
+        "strategy": "endpoint",
+        "chunk_seconds": 10,
+        "min_pause_s": 0.6,
+        "min_segment_s": 1.5,
+        "max_segment_s": 20,
+        "detector": "energy",
+        "partials": true
+      },
+      "postprocessing": {
+        "merge": "overlap_align",
+        "repair_boundaries": false,
+        "repair_max_pause_s": 0.35,
+        "paragraphs": true,
+        "paragraph_pause_s": 1.5,
+        "max_sentences": 6
+      },
+      "preprocessing": {
+        "dc_remove": false,
+        "highpass_hz": 0,
+        "normalize": "none",
+        "target_dbfs": -20
+      },
+      "id": "t1"
+    },
+    {
+      "label": "Adaptive 10 s (V2 live)",
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cpu",
+      "precision": "fp32",
+      "live": {
+        "strategy": "adaptive",
+        "chunk_seconds": 10,
+        "min_pause_s": 0.6,
+        "min_segment_s": 1.5,
+        "max_segment_s": 20,
+        "detector": "energy",
+        "partials": true
+      },
+      "postprocessing": {
+        "merge": "overlap_align",
+        "repair_boundaries": false,
+        "repair_max_pause_s": 0.35,
+        "paragraphs": true,
+        "paragraph_pause_s": 1.5,
+        "max_sentences": 6
+      },
+      "preprocessing": {
+        "dc_remove": false,
+        "highpass_hz": 0,
+        "normalize": "none",
+        "target_dbfs": -20
+      },
+      "id": "t2"
+    },
+    {
+      "label": "Fixed 10 s (Phase-1-like)",
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cpu",
+      "precision": "fp32",
+      "live": {
+        "strategy": "fixed",
+        "chunk_seconds": 10,
+        "min_pause_s": 0.6,
+        "min_segment_s": 1.5,
+        "max_segment_s": 20,
+        "detector": "energy",
+        "partials": true
+      },
+      "postprocessing": {
+        "merge": "overlap_align",
+        "repair_boundaries": false,
+        "repair_max_pause_s": 0.35,
+        "paragraphs": true,
+        "paragraph_pause_s": 1.5,
+        "max_sentences": 6
+      },
+      "preprocessing": {
+        "dc_remove": false,
+        "highpass_hz": 0,
+        "normalize": "none",
+        "target_dbfs": -20
+      },
+      "id": "t3"
+    }
+  ],
+  "execution": "live",
+  "repeats": 1,
+  "warmup_runs": 0,
+  "mode": "parallel"
+}

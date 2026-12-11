@@ -1,0 +1,150 @@
+{
+  "name": "EXP-F2 live strategies on 4 min of continuous speech (replay 1x, GPU)",
+  "source": {
+    "type": "dataset",
+    "id": null,
+    "name": "vivos-50-concat",
+    "limit": null
+  },
+  "reference_text": null,
+  "targets": [
+    {
+      "label": "Endpoint (speech-driven)",
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cuda",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "full",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 0.0,
+        "skip_silence": true,
+        "search_window_s": null,
+        "min_segment_s": 4.0,
+        "max_segment_s": 25.0,
+        "min_pause_s": 0.3,
+        "vad_threshold": 0.5
+      },
+      "preprocessing": {
+        "dc_remove": false,
+        "highpass_hz": 0.0,
+        "normalize": "none",
+        "target_dbfs": -20.0
+      },
+      "postprocessing": {
+        "merge": "overlap_align",
+        "repair_boundaries": false,
+        "repair_max_pause_s": 0.35,
+        "paragraphs": true,
+        "paragraph_pause_s": 1.5,
+        "max_sentences": 6
+      },
+      "live": {
+        "strategy": "endpoint",
+        "chunk_seconds": 10.0,
+        "min_pause_s": 0.6,
+        "min_segment_s": 1.5,
+        "max_segment_s": 20.0,
+        "detector": "energy",
+        "partials": true
+      },
+      "extra": {}
+    },
+    {
+      "label": "Adaptive 10 s (V2)",
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cuda",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "full",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 0.0,
+        "skip_silence": true,
+        "search_window_s": null,
+        "min_segment_s": 4.0,
+        "max_segment_s": 25.0,
+        "min_pause_s": 0.3,
+        "vad_threshold": 0.5
+      },
+      "preprocessing": {
+        "dc_remove": false,
+        "highpass_hz": 0.0,
+        "normalize": "none",
+        "target_dbfs": -20.0
+      },
+      "postprocessing": {
+        "merge": "overlap_align",
+        "repair_boundaries": false,
+        "repair_max_pause_s": 0.35,
+        "paragraphs": true,
+        "paragraph_pause_s": 1.5,
+        "max_sentences": 6
+      },
+      "live": {
+        "strategy": "adaptive",
+        "chunk_seconds": 10.0,
+        "min_pause_s": 0.6,
+        "min_segment_s": 1.5,
+        "max_segment_s": 20.0,
+        "detector": "energy",
+        "partials": true
+      },
+      "extra": {}
+    },
+    {
+      "label": "Fixed 10 s (Phase-1-like)",
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cuda",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "full",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 0.0,
+        "skip_silence": true,
+        "search_window_s": null,
+        "min_segment_s": 4.0,
+        "max_segment_s": 25.0,
+        "min_pause_s": 0.3,
+        "vad_threshold": 0.5
+      },
+      "preprocessing": {
+        "dc_remove": false,
+        "highpass_hz": 0.0,
+        "normalize": "none",
+        "target_dbfs": -20.0
+      },
+      "postprocessing": {
+        "merge": "overlap_align",
+        "repair_boundaries": false,
+        "repair_max_pause_s": 0.35,
+        "paragraphs": true,
+        "paragraph_pause_s": 1.5,
+        "max_sentences": 6
+      },
+      "live": {
+        "strategy": "fixed",
+        "chunk_seconds": 10.0,
+        "min_pause_s": 0.6,
+        "min_segment_s": 1.5,
+        "max_segment_s": 20.0,
+        "detector": "energy",
+        "partials": true
+      },
+      "extra": {}
+    }
+  ],
+  "repeats": 1,
+  "warmup_runs": 0,
+  "mode": "sequential",
+  "concurrency": 1,
+  "measure_cold_start": false,
+  "confirm_cloud": false,
+  "execution": "replay",
+  "replay_speed": 1.0,
+  "allow_unverified_reference": true
+}

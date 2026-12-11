@@ -139,6 +139,8 @@ export const v3Api = {
   listAudio: (params: Record<string, any> = {}) => api.get<{ items: any[] }>(`/api/v3/audio${qs(params)}`),
   getAudioDetail: (id: string) => api.get<any>(`/api/v3/audio/${id}`),
   audioStreamUrl: (id: string) => apiUrl(`/api/v3/audio/${id}/stream`),
+  /** Post-recording quality report of an audio sample (level, clipping, noise, verdict, suggestions). */
+  getAudioQuality: (id: string) => api.get<any>(`/api/v3/audio/${id}/quality`),
   saveReference: (sampleId: string, body: { text: string; status: string; origin?: string; notes?: string; session_id?: string }) =>
     api.post<any>(`/api/v3/audio/${sampleId}/reference`, body),
 
@@ -175,6 +177,7 @@ export const v3Api = {
   benchmarkExportJsonUrl: (id: string) => apiUrl(`/api/v3/benchmarks/${id}/export.json`),
 
   // ---- Dashboard (SCR-01)
+  getResourceProfile: (params: Record<string, any> = {}) => api.get<any>(`/api/v3/dashboard/resources${qs(params)}`),
   getDashboard: (params: Record<string, any> = {}) => api.get<any>(`/api/v3/dashboard${qs(params)}`),
 }
 

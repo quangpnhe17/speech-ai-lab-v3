@@ -1,0 +1,489 @@
+{
+  "run_id": "0758b582-a71f-41d8-9db4-f00b58354d31",
+  "mode": "parallel",
+  "execution": "live",
+  "items": [
+    {
+      "id": "5bf0df9b-a3ee-4572-866c-124ec1a85fce",
+      "name": "Live benchmark",
+      "duration_s": 14.7,
+      "has_reference": true
+    }
+  ],
+  "targets": [
+    {
+      "target": {
+        "label": "Endpoint (speech-driven)",
+        "provider": "parakeet-ctc-0.6b-vi",
+        "device": "cpu",
+        "precision": "fp32",
+        "live": {
+          "strategy": "endpoint",
+          "chunk_seconds": 10,
+          "min_pause_s": 0.6,
+          "min_segment_s": 1.5,
+          "max_segment_s": 20,
+          "detector": "energy",
+          "partials": true
+        },
+        "postprocessing": {
+          "merge": "overlap_align",
+          "repair_boundaries": false,
+          "repair_max_pause_s": 0.35,
+          "paragraphs": true,
+          "paragraph_pause_s": 1.5,
+          "max_sentences": 6
+        },
+        "preprocessing": {
+          "dc_remove": false,
+          "highpass_hz": 0,
+          "lowpass_hz": 0.0,
+          "normalize": "none",
+          "target_dbfs": -20
+        },
+        "id": "t1"
+      },
+      "key": "parakeet-ctc-0.6b-vi|cpu|fp32|full|bs1#fee9e6",
+      "runs": 1,
+      "successful": 1,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.1145,
+      "rtf_per_run": {
+        "count": 1,
+        "mean_s": 0.1145,
+        "min_s": 0.1145,
+        "max_s": 0.1145,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 1,
+        "mean_s": 1.683,
+        "min_s": 1.683,
+        "max_s": 1.683,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 0
+      },
+      "time_to_first_transcript": {
+        "count": 1,
+        "mean_s": 7.833,
+        "min_s": 7.833,
+        "max_s": 7.833,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 8.734,
+      "chunks": 2,
+      "repaired_joins": 0,
+      "live_metrics": {
+        "finalization_lag_mean_s": 0.6,
+        "time_to_first_text_s": {
+          "count": 1,
+          "mean_s": 7.833,
+          "min_s": 7.833,
+          "max_s": 7.833,
+          "p50_s": null,
+          "p95_s": null,
+          "p99_s": null,
+          "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+        },
+        "time_to_final_after_stop_s": {
+          "count": 1,
+          "mean_s": 2.055,
+          "min_s": 2.055,
+          "max_s": 2.055,
+          "p50_s": null,
+          "p95_s": null,
+          "p99_s": null,
+          "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+        },
+        "partials": 4,
+        "partial_stability_mean": 0.894,
+        "realtime": [
+          "kept_up"
+        ],
+        "speed": 1.0
+      },
+      "cost": {
+        "usd_total": null,
+        "usd_per_audio_hour": null,
+        "basis": null,
+        "source": null
+      },
+      "accuracy": {
+        "normalized": {
+          "wer": 0.5417,
+          "cer": 0.5213,
+          "substitutions": 1,
+          "deletions": 37,
+          "insertions": 1,
+          "ref_words": 72,
+          "completeness": 0.4861,
+          "scored_runs": 1
+        },
+        "strict": {
+          "wer": 0.6528,
+          "cer": 0.5607,
+          "substitutions": 5,
+          "deletions": 36,
+          "insertions": 6,
+          "ref_words": 72,
+          "completeness": 0.5,
+          "scored_runs": 1
+        },
+        "punctuation_aligned": {
+          "available": false,
+          "reason": "no punctuated reference"
+        },
+        "repeated_ngrams": 0,
+        "method": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+        "evaluation_version": "v3.0",
+        "aggregation": "corpus-level (sum of errors / sum of reference words over all scored runs)",
+        "reference_status": [
+          "unverified (typed for this run)"
+        ]
+      },
+      "status": "completed",
+      "cold_start": null,
+      "warmup": null,
+      "concurrency": null,
+      "error": null,
+      "label": "Endpoint (speech-driven)",
+      "eligibility": null
+    },
+    {
+      "target": {
+        "label": "Adaptive 10 s (V2 live)",
+        "provider": "parakeet-ctc-0.6b-vi",
+        "device": "cpu",
+        "precision": "fp32",
+        "live": {
+          "strategy": "adaptive",
+          "chunk_seconds": 10,
+          "min_pause_s": 0.6,
+          "min_segment_s": 1.5,
+          "max_segment_s": 20,
+          "detector": "energy",
+          "partials": true
+        },
+        "postprocessing": {
+          "merge": "overlap_align",
+          "repair_boundaries": false,
+          "repair_max_pause_s": 0.35,
+          "paragraphs": true,
+          "paragraph_pause_s": 1.5,
+          "max_sentences": 6
+        },
+        "preprocessing": {
+          "dc_remove": false,
+          "highpass_hz": 0,
+          "lowpass_hz": 0.0,
+          "normalize": "none",
+          "target_dbfs": -20
+        },
+        "id": "t2"
+      },
+      "key": "parakeet-ctc-0.6b-vi|cpu|fp32|full|bs1#243d42",
+      "runs": 1,
+      "successful": 1,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.2033,
+      "rtf_per_run": {
+        "count": 1,
+        "mean_s": 0.2033,
+        "min_s": 0.2033,
+        "max_s": 0.2033,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 1,
+        "mean_s": 2.989,
+        "min_s": 2.989,
+        "max_s": 2.989,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 0
+      },
+      "time_to_first_transcript": {
+        "count": 1,
+        "mean_s": 11.565,
+        "min_s": 11.565,
+        "max_s": 11.565,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 4.918,
+      "chunks": 2,
+      "repaired_joins": 0,
+      "live_metrics": {
+        "finalization_lag_mean_s": 1.712,
+        "time_to_first_text_s": {
+          "count": 1,
+          "mean_s": 11.565,
+          "min_s": 11.565,
+          "max_s": 11.565,
+          "p50_s": null,
+          "p95_s": null,
+          "p99_s": null,
+          "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+        },
+        "time_to_final_after_stop_s": {
+          "count": 1,
+          "mean_s": 2.055,
+          "min_s": 2.055,
+          "max_s": 2.055,
+          "p50_s": null,
+          "p95_s": null,
+          "p99_s": null,
+          "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+        },
+        "partials": 4,
+        "partial_stability_mean": 0.944,
+        "realtime": [
+          "kept_up"
+        ],
+        "speed": 1.0
+      },
+      "cost": {
+        "usd_total": null,
+        "usd_per_audio_hour": null,
+        "basis": null,
+        "source": null
+      },
+      "accuracy": {
+        "normalized": {
+          "wer": 0.5556,
+          "cer": 0.5246,
+          "substitutions": 2,
+          "deletions": 37,
+          "insertions": 1,
+          "ref_words": 72,
+          "completeness": 0.4861,
+          "scored_runs": 1
+        },
+        "strict": {
+          "wer": 0.6528,
+          "cer": 0.5574,
+          "substitutions": 6,
+          "deletions": 36,
+          "insertions": 5,
+          "ref_words": 72,
+          "completeness": 0.5,
+          "scored_runs": 1
+        },
+        "punctuation_aligned": {
+          "available": false,
+          "reason": "no punctuated reference"
+        },
+        "repeated_ngrams": 0,
+        "method": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+        "evaluation_version": "v3.0",
+        "aggregation": "corpus-level (sum of errors / sum of reference words over all scored runs)",
+        "reference_status": [
+          "unverified (typed for this run)"
+        ]
+      },
+      "status": "completed",
+      "cold_start": null,
+      "warmup": null,
+      "concurrency": null,
+      "error": null,
+      "label": "Adaptive 10 s (V2 live)",
+      "eligibility": null
+    },
+    {
+      "target": {
+        "label": "Fixed 10 s (Phase-1-like)",
+        "provider": "parakeet-ctc-0.6b-vi",
+        "device": "cpu",
+        "precision": "fp32",
+        "live": {
+          "strategy": "fixed",
+          "chunk_seconds": 10,
+          "min_pause_s": 0.6,
+          "min_segment_s": 1.5,
+          "max_segment_s": 20,
+          "detector": "energy",
+          "partials": true
+        },
+        "postprocessing": {
+          "merge": "overlap_align",
+          "repair_boundaries": false,
+          "repair_max_pause_s": 0.35,
+          "paragraphs": true,
+          "paragraph_pause_s": 1.5,
+          "max_sentences": 6
+        },
+        "preprocessing": {
+          "dc_remove": false,
+          "highpass_hz": 0,
+          "lowpass_hz": 0.0,
+          "normalize": "none",
+          "target_dbfs": -20
+        },
+        "id": "t3"
+      },
+      "key": "parakeet-ctc-0.6b-vi|cpu|fp32|full|bs1#bb1c6b",
+      "runs": 1,
+      "successful": 1,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.2941,
+      "rtf_per_run": {
+        "count": 1,
+        "mean_s": 0.2941,
+        "min_s": 0.2941,
+        "max_s": 0.2941,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 1,
+        "mean_s": 4.323,
+        "min_s": 4.323,
+        "max_s": 4.323,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 0
+      },
+      "time_to_first_transcript": {
+        "count": 1,
+        "mean_s": 12.366,
+        "min_s": 12.366,
+        "max_s": 12.366,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 3.4,
+      "chunks": 2,
+      "repaired_joins": 0,
+      "live_metrics": {
+        "finalization_lag_mean_s": 1.15,
+        "time_to_first_text_s": {
+          "count": 1,
+          "mean_s": 12.366,
+          "min_s": 12.366,
+          "max_s": 12.366,
+          "p50_s": null,
+          "p95_s": null,
+          "p99_s": null,
+          "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+        },
+        "time_to_final_after_stop_s": {
+          "count": 1,
+          "mean_s": 2.055,
+          "min_s": 2.055,
+          "max_s": 2.055,
+          "p50_s": null,
+          "p95_s": null,
+          "p99_s": null,
+          "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+        },
+        "partials": 3,
+        "partial_stability_mean": 0.762,
+        "realtime": [
+          "kept_up"
+        ],
+        "speed": 1.0
+      },
+      "cost": {
+        "usd_total": null,
+        "usd_per_audio_hour": null,
+        "basis": null,
+        "source": null
+      },
+      "accuracy": {
+        "normalized": {
+          "wer": 0.5694,
+          "cer": 0.5279,
+          "substitutions": 4,
+          "deletions": 37,
+          "insertions": 0,
+          "ref_words": 72,
+          "completeness": 0.4861,
+          "scored_runs": 1
+        },
+        "strict": {
+          "wer": 0.6806,
+          "cer": 0.5672,
+          "substitutions": 8,
+          "deletions": 36,
+          "insertions": 5,
+          "ref_words": 72,
+          "completeness": 0.5,
+          "scored_runs": 1
+        },
+        "punctuation_aligned": {
+          "available": false,
+          "reason": "no punctuated reference"
+        },
+        "repeated_ngrams": 0,
+        "method": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+        "evaluation_version": "v3.0",
+        "aggregation": "corpus-level (sum of errors / sum of reference words over all scored runs)",
+        "reference_status": [
+          "unverified (typed for this run)"
+        ]
+      },
+      "status": "completed",
+      "cold_start": null,
+      "warmup": null,
+      "concurrency": null,
+      "error": null,
+      "label": "Fixed 10 s (Phase-1-like)",
+      "eligibility": null
+    }
+  ],
+  "reference_text": "sân củ chi là nơi từng làm cho nhiều đội khách khóc dở mếu dở nhiều đêm băn khoăn trăn trở nhưng nghĩ hoài không ra xơ múi gì chỉ biết ngậm đắng nuốt cay với túi tiền cạn dần tại sao ca sĩ lại sợ già trong khi cái đẹp không nằm trong sự tươi mát và đây là một gợi ý lớn hãy nhìn vào các con số tăng trưởng",
+  "completed_at": "2026-12-09T12:49:29.619+00:00",
+  "evaluation_version": "v3.0",
+  "reproducibility": {
+    "items": [
+      {
+        "id": "5bf0df9b-a3ee-4572-866c-124ec1a85fce",
+        "audio_sha256": "a4102e84b41ae92693d27c4764fe1228441c0d504010109f00ef7d0f0ec820bd",
+        "source": "recording:5bf0df9b-a3ee-4572-866c-124ec1a85fce",
+        "reference_status": "unverified (typed for this run)",
+        "reference_version": null,
+        "duration_s": 14.7
+      }
+    ],
+    "normalization": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+    "evaluation_version": "v3.0"
+  },
+  "contention_warning": "live benchmark: all targets ran at the same time on the same machine; speed numbers include contention and are not comparable with independent (sequential) runs"
+}

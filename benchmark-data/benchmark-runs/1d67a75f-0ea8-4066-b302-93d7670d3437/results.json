@@ -1,0 +1,291 @@
+{
+  "run_id": "1d67a75f-0ea8-4066-b302-93d7670d3437",
+  "mode": "sequential",
+  "items": [
+    {
+      "id": "94d23d34-30f5-409c-9710-1cf91f3d1e02",
+      "name": "sample.mp3",
+      "duration_s": 32.369,
+      "has_reference": true
+    }
+  ],
+  "targets": [
+    {
+      "target": {
+        "provider": "parakeet-ctc-0.6b-vi",
+        "device": "cpu",
+        "precision": "fp32",
+        "model": null,
+        "batch_size": 1,
+        "chunking": {
+          "strategy": "full",
+          "chunk_seconds": 10.0,
+          "overlap_seconds": 2.0,
+          "skip_silence": true
+        },
+        "extra": {}
+      },
+      "key": "parakeet-ctc-0.6b-vi|cpu|fp32|full|10.0|bs1",
+      "runs": 1,
+      "successful": 1,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.0982,
+      "rtf_per_run": {
+        "count": 1,
+        "mean_s": 0.0982,
+        "min_s": 0.0982,
+        "max_s": 0.0982,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 1,
+        "mean_s": 3.18,
+        "min_s": 3.18,
+        "max_s": 3.18,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 1,
+        "mean_s": 3.181,
+        "min_s": 3.181,
+        "max_s": 3.181,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "time_to_first_transcript": {
+        "count": 1,
+        "mean_s": 3.18,
+        "min_s": 3.18,
+        "max_s": 3.18,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0.0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 10.179,
+      "resources": {
+        "process_cpu_avg": 757.3,
+        "process_cpu_peak": 792.4,
+        "process_cpu_avg_cores": 7.57,
+        "system_cpu_avg": 77.0,
+        "rss_avg_bytes": 3688789138,
+        "rss_peak_bytes": 3702800384,
+        "gpu_util_avg": 0.0,
+        "gpu_util_peak": 0,
+        "gpu_mem_used_peak_bytes": 124780544,
+        "torch_cuda_peak_allocated_bytes": 0,
+        "scope": "local backend process / local machine. For cloud providers this is the client only, NOT the provider's inference resources."
+      },
+      "cost": {
+        "usd_total": 0.0,
+        "usd_per_audio_hour": 0.0,
+        "basis": "no per-request API fee (self-hosted). Infrastructure cost is estimated separately in Cost Analysis.",
+        "source": null
+      },
+      "accuracy": {
+        "normalized": {
+          "wer": 0.1528,
+          "cer": 0.0623,
+          "substitutions": 8,
+          "deletions": 2,
+          "insertions": 1,
+          "ref_words": 72,
+          "completeness": 0.9722,
+          "scored_runs": 1
+        },
+        "strict": {
+          "wer": 0.2778,
+          "cer": 0.1082,
+          "substitutions": 10,
+          "deletions": 2,
+          "insertions": 8,
+          "ref_words": 72,
+          "completeness": 0.9722,
+          "scored_runs": 1
+        },
+        "punctuation_first_item": {
+          "available": false,
+          "reason": "reference has no punctuation (e.g. VIVOS-style references)"
+        },
+        "method": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+        "aggregation": "corpus-level (sum of errors / sum of reference words over all scored runs)"
+      },
+      "status": "completed",
+      "cold_start": {
+        "happened": false,
+        "load_s": 0.0,
+        "metrics": {
+          "download_s": null,
+          "load_s": 8.86,
+          "last_load_at": 1796803935.4414055,
+          "import_s": 10.42,
+          "move_s": 2.49,
+          "cuda_warmup_s": 1.62,
+          "evicted": []
+        },
+        "note": "model load measured separately; excluded from RTF"
+      },
+      "warmup": [
+        {
+          "item": "94d23d34-30f5-409c-9710-1cf91f3d1e02",
+          "ok": true,
+          "wall_s": 2.931,
+          "error": null
+        }
+      ],
+      "concurrency": null,
+      "error": null
+    },
+    {
+      "target": {
+        "provider": "parakeet-ctc-0.6b-vi",
+        "device": "cuda",
+        "precision": "fp32",
+        "model": null,
+        "batch_size": 1,
+        "chunking": {
+          "strategy": "full",
+          "chunk_seconds": 10.0,
+          "overlap_seconds": 2.0,
+          "skip_silence": true
+        },
+        "extra": {}
+      },
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|full|10.0|bs1",
+      "runs": 1,
+      "successful": 1,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.0082,
+      "rtf_per_run": {
+        "count": 1,
+        "mean_s": 0.0083,
+        "min_s": 0.0083,
+        "max_s": 0.0083,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 1,
+        "mean_s": 0.267,
+        "min_s": 0.267,
+        "max_s": 0.267,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 1,
+        "mean_s": 0.268,
+        "min_s": 0.268,
+        "max_s": 0.268,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "time_to_first_transcript": {
+        "count": 1,
+        "mean_s": 0.267,
+        "min_s": 0.267,
+        "max_s": 0.267,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0.0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 121.232,
+      "resources": {
+        "process_cpu_avg": 763.6,
+        "process_cpu_peak": 763.6,
+        "process_cpu_avg_cores": 7.64,
+        "system_cpu_avg": 83.7,
+        "rss_avg_bytes": 3805265920,
+        "rss_peak_bytes": 3805265920,
+        "gpu_util_avg": 51.0,
+        "gpu_util_peak": 51,
+        "gpu_mem_used_peak_bytes": 2916642816,
+        "torch_cuda_peak_allocated_bytes": 2623544832,
+        "scope": "local backend process / local machine. For cloud providers this is the client only, NOT the provider's inference resources."
+      },
+      "cost": {
+        "usd_total": 0.0,
+        "usd_per_audio_hour": 0.0,
+        "basis": "no per-request API fee (self-hosted). Infrastructure cost is estimated separately in Cost Analysis.",
+        "source": null
+      },
+      "accuracy": {
+        "normalized": {
+          "wer": 0.1528,
+          "cer": 0.0623,
+          "substitutions": 8,
+          "deletions": 2,
+          "insertions": 1,
+          "ref_words": 72,
+          "completeness": 0.9722,
+          "scored_runs": 1
+        },
+        "strict": {
+          "wer": 0.2778,
+          "cer": 0.1082,
+          "substitutions": 10,
+          "deletions": 2,
+          "insertions": 8,
+          "ref_words": 72,
+          "completeness": 0.9722,
+          "scored_runs": 1
+        },
+        "punctuation_first_item": {
+          "available": false,
+          "reason": "reference has no punctuation (e.g. VIVOS-style references)"
+        },
+        "method": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+        "aggregation": "corpus-level (sum of errors / sum of reference words over all scored runs)"
+      },
+      "status": "completed",
+      "cold_start": {
+        "happened": true,
+        "load_s": 2.495,
+        "metrics": {
+          "download_s": null,
+          "load_s": 8.86,
+          "last_load_at": 1796803935.4414055,
+          "import_s": 10.42,
+          "move_s": 2.49,
+          "cuda_warmup_s": 1.62,
+          "evicted": []
+        },
+        "note": "model load measured separately; excluded from RTF"
+      },
+      "warmup": [
+        {
+          "item": "94d23d34-30f5-409c-9710-1cf91f3d1e02",
+          "ok": true,
+          "wall_s": 0.333,
+          "error": null
+        }
+      ],
+      "concurrency": null,
+      "error": null
+    }
+  ],
+  "reference_text": "sân củ chi là nơi từng làm cho nhiều đội khách khóc dở mếu dở nhiều đêm băn khoăn trăn trở nhưng nghĩ hoài không ra xơ múi gì chỉ biết ngậm đắng nuốt cay với túi tiền cạn dần tại sao ca sĩ lại sợ già trong khi cái đẹp không nằm trong sự tươi mát và đây là một gợi ý lớn hãy nhìn vào các con số tăng trưởng",
+  "completed_at": "2026-12-09T08:13:32.380+00:00",
+  "contention_warning": null
+}

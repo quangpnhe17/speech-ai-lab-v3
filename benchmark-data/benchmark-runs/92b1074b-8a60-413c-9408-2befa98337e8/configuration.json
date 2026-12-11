@@ -1,0 +1,32 @@
+{
+  "name": "VIVOS-20 Parakeet CPU concurrency 4",
+  "source": {
+    "type": "dataset",
+    "id": null,
+    "name": "vivos-test",
+    "limit": 20
+  },
+  "reference_text": null,
+  "targets": [
+    {
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cpu",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "full",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 0.0,
+        "skip_silence": true
+      },
+      "extra": {}
+    }
+  ],
+  "repeats": 1,
+  "warmup_runs": 1,
+  "mode": "concurrency",
+  "concurrency": 4,
+  "measure_cold_start": false,
+  "confirm_cloud": false
+}

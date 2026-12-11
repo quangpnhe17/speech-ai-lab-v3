@@ -1,0 +1,60 @@
+{
+  "name": null,
+  "source": {
+    "type": "upload",
+    "id": "781ed731-9bfb-4917-82a4-1308b36d44b2",
+    "name": null,
+    "limit": null
+  },
+  "reference_text": null,
+  "targets": [
+    {
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cpu",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "full",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 2.0,
+        "skip_silence": true
+      },
+      "extra": {}
+    },
+    {
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cuda",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "full",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 2.0,
+        "skip_silence": true
+      },
+      "extra": {}
+    },
+    {
+      "provider": "phowhisper",
+      "device": "cpu",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "full",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 2.0,
+        "skip_silence": true
+      },
+      "extra": {}
+    }
+  ],
+  "repeats": 3,
+  "warmup_runs": 1,
+  "mode": "sequential",
+  "concurrency": 2,
+  "measure_cold_start": false,
+  "confirm_cloud": false
+}

@@ -12,6 +12,7 @@ import { useRouter } from 'vue-router'
 import { navGroups, navOf } from './router'
 import { v3Api } from './api/v3'
 import AudioPlayerBar from './components/v3/AudioPlayerBar.vue'
+import ConfirmDialog from './components/v3/ConfirmDialog.vue'
 import { useAudioPlayer } from './composables/useAudioPlayer'
 import { useAppStore } from './stores/app'
 
@@ -187,6 +188,7 @@ onUnmounted(() => {
           </router-view>
         </main>
         <AudioPlayerBar />
+        <ConfirmDialog />
       </div>
     </div>
   </el-config-provider>

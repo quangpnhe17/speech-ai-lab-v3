@@ -1,0 +1,32 @@
+{
+  "name": null,
+  "source": {
+    "type": "upload",
+    "id": "8ae8df72-418b-43a1-8608-ab4d26ad7d46",
+    "name": null,
+    "limit": null
+  },
+  "reference_text": null,
+  "targets": [
+    {
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cpu",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "full",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 2.0,
+        "skip_silence": true
+      },
+      "extra": {}
+    }
+  ],
+  "repeats": 3,
+  "warmup_runs": 1,
+  "mode": "sequential",
+  "concurrency": 2,
+  "measure_cold_start": false,
+  "confirm_cloud": false
+}

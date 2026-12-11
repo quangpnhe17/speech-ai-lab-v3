@@ -1,0 +1,107 @@
+{
+  "name": null,
+  "source": {
+    "type": "upload",
+    "id": "d073885d-e57d-47e9-8fe8-4937543298b7",
+    "name": null,
+    "limit": null
+  },
+  "reference_text": "sân củ chi là nơi từng làm cho nhiều đội khách khóc dở mếu dở nhiều đêm băn khoăn trăn trở nhưng nghĩ hoài không ra xơ múi gì chỉ biết ngậm đắng nuốt cay với túi tiền cạn dần tại sao ca sĩ lại sợ già trong khi cái đẹp không nằm trong sự tươi mát và đây là một gợi ý lớn hãy nhìn vào các con số tăng trưởng",
+  "targets": [
+    {
+      "label": null,
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cpu",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "silence",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 0.0,
+        "skip_silence": true,
+        "search_window_s": null,
+        "min_segment_s": 4.0,
+        "max_segment_s": 25.0,
+        "min_pause_s": 0.3,
+        "vad_threshold": 0.5
+      },
+      "preprocessing": {
+        "dc_remove": false,
+        "highpass_hz": 0.0,
+        "normalize": "none",
+        "target_dbfs": -20.0
+      },
+      "postprocessing": {
+        "merge": "overlap_align",
+        "repair_boundaries": false,
+        "repair_max_pause_s": 0.35,
+        "paragraphs": true,
+        "paragraph_pause_s": 1.5,
+        "max_sentences": 6
+      },
+      "live": {
+        "strategy": "endpoint",
+        "chunk_seconds": 10.0,
+        "min_pause_s": 0.6,
+        "min_segment_s": 1.5,
+        "max_segment_s": 20.0,
+        "detector": "energy",
+        "partials": true
+      },
+      "extra": {}
+    },
+    {
+      "label": null,
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cuda",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "silence",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 0.0,
+        "skip_silence": true,
+        "search_window_s": null,
+        "min_segment_s": 4.0,
+        "max_segment_s": 25.0,
+        "min_pause_s": 0.3,
+        "vad_threshold": 0.5
+      },
+      "preprocessing": {
+        "dc_remove": false,
+        "highpass_hz": 0.0,
+        "normalize": "none",
+        "target_dbfs": -20.0
+      },
+      "postprocessing": {
+        "merge": "overlap_align",
+        "repair_boundaries": false,
+        "repair_max_pause_s": 0.35,
+        "paragraphs": true,
+        "paragraph_pause_s": 1.5,
+        "max_sentences": 6
+      },
+      "live": {
+        "strategy": "endpoint",
+        "chunk_seconds": 10.0,
+        "min_pause_s": 0.6,
+        "min_segment_s": 1.5,
+        "max_segment_s": 20.0,
+        "detector": "energy",
+        "partials": true
+      },
+      "extra": {}
+    }
+  ],
+  "repeats": 3,
+  "warmup_runs": 0,
+  "mode": "sequential",
+  "concurrency": 2,
+  "measure_cold_start": false,
+  "confirm_cloud": false,
+  "execution": "file",
+  "replay_speed": 1.0,
+  "allow_unverified_reference": true
+}

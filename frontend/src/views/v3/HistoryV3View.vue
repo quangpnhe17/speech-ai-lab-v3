@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { Mic, Gauge, Search, Eye, Download, RotateCcw } from 'lucide-vue-next'
 import { v3Api } from '../../api/v3'
+import { benchmarkStatusBadge, benchmarkStatusLabel } from '../../utils/status'
 
 const route = useRoute()
 const router = useRouter()
@@ -134,7 +135,7 @@ onMounted(load)
             <td>{{ b.model_count }} mô hình • {{ b.solution_count }} cấu hình</td>
             <td class="v3-num">{{ b.progress_pct }}% ({{ b.reused_items }} tái dùng)</td>
             <td class="v3-num v3-green-val">{{ b.best_wer != null ? `${b.best_wer}%` : '—' }}</td>
-            <td><span class="v3-badge" :class="b.status === 'completed' ? 'v3-badge-green' : b.status === 'failed' ? 'v3-badge-red' : 'v3-badge-amber'">{{ b.status }}</span></td>
+            <td><span class="v3-badge" :class="benchmarkStatusBadge(b.status)">{{ benchmarkStatusLabel(b.status) }}</span></td>
             <td style="display:flex; gap:6px;">
               <button class="v3-btn v3-btn-sm" @click="router.push(`/benchmarks/${b.id}`)"><Eye :size="12" /> Xem</button>
               <button v-if="b.failed_items > 0" class="v3-btn v3-btn-sm" @click="retryBm(b.id)"><RotateCcw :size="12" /> Retry lỗi</button>

@@ -1,0 +1,49 @@
+{
+  "os": "Windows 10 (10.0.26300)",
+  "machine": "AMD64",
+  "hostname_hash": "0x752190d2",
+  "cpu_model": "AMD Ryzen 7 5800H with Radeon Graphics",
+  "physical_cores": 8,
+  "logical_cores": 16,
+  "ram_total_bytes": 29909643264,
+  "ram_available_bytes": 8577634304,
+  "disk_total_bytes": 78433546240,
+  "disk_free_bytes": 22581956608,
+  "gpus": [
+    {
+      "index": 0,
+      "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+      "memory_total_bytes": 4294967296,
+      "memory_used_bytes": 2916642816,
+      "utilization_percent": 0
+    }
+  ],
+  "cuda": {
+    "available": true,
+    "torch_cuda_version": "12.6",
+    "cudnn": 91002,
+    "device_name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+    "torch_threads": 8
+  },
+  "versions": {
+    "python": "3.11.17",
+    "torch": "2.8.0+cu126",
+    "torchaudio": "2.8.0+cu126",
+    "nemo_toolkit": "2.6.2",
+    "fastapi": "0.166.0",
+    "numpy": "2.4.6",
+    "jiwer": "3.1.0",
+    "google-genai": "3.8.0",
+    "boto3": "1.44.21",
+    "amazon-transcribe": "0.6.4",
+    "faster-whisper": null,
+    "pyannote.audio": null,
+    "silero-vad": null
+  },
+  "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "runtime": {
+    "executable": "D:\\FPT_HocTap\\ai-benchmark\\backend\\.venv\\Scripts\\python.exe",
+    "pid": 17668,
+    "wsl": false
+  }
+}

@@ -8,11 +8,13 @@ import {
   Download, Clock, X, Database, Loader2
 } from 'lucide-vue-next'
 import { v3Api, type V3Model, type V3Technique } from '../../api/v3'
+import { confirmDialog } from '../../composables/useConfirm'
 import BackButton from '../../components/v3/BackButton.vue'
 import { useRecorder } from '../../composables/useRecorder'
 import ProviderBadgeIcon from '../../components/v3/ProviderBadgeIcon.vue'
 import InlineDiffView from '../../components/v3/InlineDiffView.vue'
 import LiveRecorderBar from '../../components/v3/LiveRecorderBar.vue'
+import AudioQualityPanel from '../../components/v3/AudioQualityPanel.vue'
 
 const route = useRoute()
 
@@ -59,6 +61,25 @@ const selectedMicId = ref('')
 const liveElapsedSec = ref(0)
 let liveTimer: number | null = null
 const isRecording = computed(() => recorder.recState.value === 'recording' || recorder.recState.value === 'paused')
+
+// ---- quality of the captured / selected audio (post-recording analysis)
+const audioQuality = ref<any | null>(null)
+const audioQualityLoading = ref(false)
+const audioQualityError = ref('')
+watch(() => currentAudioSample.value?.id, async (id) => {
+  audioQuality.value = null
+  audioQualityError.value = ''
+  if (!id) return
+  audioQualityLoading.value = true
+  try {
+    const q = await v3Api.getAudioQuality(id)
+    if (currentAudioSample.value?.id === id) audioQuality.value = q
+  } catch (e: any) {
+    audioQualityError.value = e?.message || 'Không phân tích được âm thanh.'
+  } finally {
+    audioQualityLoading.value = false
+  }
+}, { immediate: true })
 
 // Only models that can actually run are offered for selection.
 const availableModels = computed(() => models.value.filter((m) => m.status === 'ready' && m.enabled !== false))
@@ -273,6 +294,17 @@ async function loadSessionById(sid: string) {
   }
 }
 
+function confirmCloudUse(action: string) {
+  const cloud = activeSolutionsSpec.value.filter((s) => s.runtime_type === 'cloud')
+  return confirmDialog({
+    title: 'Xác nhận dùng mô hình Cloud',
+    message: `Phiên ${action} này gửi âm thanh tới dịch vụ Cloud bên ngoài và có thể phát sinh chi phí API.`,
+    details: cloud.map((s) => `${s.display_name} · ${s.config_label}`),
+    confirmText: 'Đồng ý, tiếp tục',
+    tone: 'warning',
+  })
+}
+
 async function handleLiveToggle() {
   errorMsg.value = ''
   if (isRecording.value) {
@@ -285,7 +317,7 @@ async function handleLiveToggle() {
     return
   }
   const hasCloud = activeSolutionsSpec.value.some((s) => s.runtime_type === 'cloud')
-  if (hasCloud && !window.confirm('Phiên ghi âm có sử dụng mô hình Cloud và có thể phát sinh chi phí API. Tiếp tục?')) {
+  if (hasCloud && !(await confirmCloudUse('ghi âm trực tiếp'))) {
     return
   }
   try {
@@ -412,7 +444,7 @@ async function runRecognitionOnCurrentAudio(modeOverride?: string) {
     return
   }
   const hasCloud = activeSolutionsSpec.value.some((s) => s.runtime_type === 'cloud')
-  if (hasCloud && !window.confirm('Nhận diện có sử dụng mô hình Cloud và có thể phát sinh chi phí API. Tiếp tục?')) {
+  if (hasCloud && !(await confirmCloudUse('nhận diện'))) {
     return
   }
   running.value = true
@@ -441,11 +473,40 @@ async function runRecognitionOnCurrentAudio(modeOverride?: string) {
   }
 }
 
+// Compare texts ignoring case, punctuation and spacing (same idea as the normalized WER).
+function normForCompare(t: string): string {
+  return (t || '').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim()
+}
+
 async function submitReference(status: 'draft' | 'verified') {
   if (!currentAudioSample.value) return
   if (!refDraft.value.trim()) {
     errorMsg.value = 'Vui lòng nhập văn bản chuẩn trước khi lưu.'
     return
+  }
+  // A reference that is just one model's unedited output makes that model score 0% and every other model
+  // look wrong: warn before verifying, and record where the reference came from.
+  let origin = 'manual'
+  let notes = ''
+  if (status === 'verified') {
+    const ref = normForCompare(refDraft.value)
+    const same = (currentSession.value?.runs || []).filter(
+      (r: any) => r.status === 'success' && normForCompare(r.processed_text || r.raw_text || '') === ref,
+    )
+    if (same.length) {
+      const labels = same.map((r: any) => r.solution_label)
+      const ok = await confirmDialog({
+        title: 'Văn bản chuẩn đang trùng 100% với kết quả của mô hình',
+        message: 'Văn bản chuẩn phải là lời nói đúng do người nghe lại và sửa. Nếu xác minh nguyên kết quả của một mô hình, mô hình đó sẽ luôn đạt WER 0% và các mô hình khác bị tính lỗi ở mọi chỗ khác nó, nên kết quả so sánh không còn khách quan.',
+        details: [...labels.map((l: string) => `Trùng với: ${l}`), 'Hãy bấm "Nghe lại" và sửa các từ nhận diện sai trước khi xác minh.'],
+        confirmText: 'Vẫn xác minh',
+        cancelText: 'Quay lại sửa',
+        tone: 'warning',
+      })
+      if (!ok) return
+      origin = 'model_output_unedited'
+      notes = `Văn bản chuẩn trùng nguyên văn kết quả của: ${labels.join(', ')}`
+    }
   }
   savingRef.value = true
   errorMsg.value = ''
@@ -453,7 +514,8 @@ async function submitReference(status: 'draft' | 'verified') {
     await v3Api.saveReference(currentAudioSample.value.id, {
       text: refDraft.value.trim(),
       status,
-      origin: 'manual',
+      origin,
+      notes,
       session_id: currentSession.value?.id,
     })
     if (currentSession.value?.id) {
@@ -590,6 +652,8 @@ onUnmounted(() => {
             :levels="recorder.levels.value"
             :level="recorder.level.value"
             :duration-s="recorder.durationS.value"
+            :level-db="recorder.levelDb.value"
+            :peak-db="recorder.peakDb.value"
             @start="handleLiveToggle"
             @stop="handleLiveToggle"
             @pause="recorder.pause()"
@@ -649,6 +713,16 @@ onUnmounted(() => {
       >
         {{ sol.solution_label || `${sol.display_name} · ${sol.config_label}` }}
       </span>
+      <button
+        v-if="audioQuality && !liveActive"
+        class="exp-aq-chip"
+        :class="`exp-aq-${audioQuality.verdict}`"
+        title="Xem đánh giá chất lượng âm thanh thu được"
+        @click="bottomTab = 'audio'"
+      >
+        Âm thanh: <strong>{{ audioQuality.verdict_label }}</strong>
+        <span v-if="audioQuality.level_vs_target"> · {{ audioQuality.level_vs_target.text }}</span>
+      </button>
       <div style="margin-left:auto; display:flex; align-items:center; gap:10px; font-size:12.5px;">
         <label style="display:flex; align-items:center; gap:4px; cursor:pointer;">
           <input type="checkbox" v-model="showTimestamps" /> Mốc thời gian
@@ -715,6 +789,15 @@ onUnmounted(() => {
               <span class="v3-badge v3-badge-gray">
                 {{ streamingKindLabel(run.streaming_kind) }}
               </span>
+              <span
+                v-if="run.evaluation"
+                class="v3-badge"
+                :class="run.evaluation.wer === 0 ? 'v3-badge-green' : 'v3-badge-amber'"
+                :title="run.evaluation.wer === 0 ? 'Khớp hoàn toàn với văn bản chuẩn (không có từ sai/thiếu/thừa)' : 'Tỷ lệ lỗi từ so với văn bản chuẩn đã xác minh'"
+              >
+                WER {{ run.evaluation.wer }}%{{ run.evaluation.wer === 0 ? ' · khớp hoàn toàn' : '' }}
+              </span>
+              <span v-else-if="run.status === 'success'" class="v3-badge v3-badge-gray" title="Cần văn bản chuẩn đã xác minh để tính WER">Chưa đánh giá</span>
             </div>
             <div style="display:flex; gap:6px;">
               <button class="v3-btn v3-btn-sm" title="Sao chép" @click="copyText(run.processed_text || run.raw_text)">
@@ -859,6 +942,7 @@ onUnmounted(() => {
             </a>
           </div>
           <audio controls :src="v3Api.audioStreamUrl(currentAudioSample.id)" style="width:100%;"></audio>
+          <AudioQualityPanel :quality="audioQuality" :loading="audioQualityLoading" :error="audioQualityError" />
         </div>
         <div v-else class="v3-empty"><p>Chưa có bản ghi âm nào.</p></div>
       </div>
@@ -1079,6 +1163,10 @@ onUnmounted(() => {
 .exp-model-unavail summary { cursor: pointer; font-weight: 600; }
 .exp-model-unavail-row { margin-top: 6px; }
 .exp-model-unavail-link { display: inline-block; margin-top: 8px; color: var(--v3-green); font-weight: 600; }
+.exp-aq-chip { border: 1px solid; border-radius: 4px; padding: 3px 8px; font-size: 12px; cursor: pointer; background: #fff; }
+.exp-aq-good { color: #15803d; border-color: #bbf7d0; background: #f0fdf4; }
+.exp-aq-fair { color: #92400e; border-color: #fde68a; background: #fffbeb; }
+.exp-aq-poor { color: #991b1b; border-color: #fecaca; background: #fef2f2; }
 .exp-card { display: flex; flex-direction: column; min-height: 180px; }
 .exp-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9; margin-bottom: 10px; }
 .exp-card-body { flex: 1; max-height: 300px; overflow-y: auto; padding-right: 4px; }

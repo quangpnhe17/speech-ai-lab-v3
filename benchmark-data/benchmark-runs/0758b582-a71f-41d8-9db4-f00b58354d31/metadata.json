@@ -1,0 +1,55 @@
+{
+  "id": "0758b582-a71f-41d8-9db4-f00b58354d31",
+  "created_at": "2026-12-09T12:49:29.608+00:00",
+  "status": "completed",
+  "name": "Live benchmark",
+  "source": {
+    "type": "recording",
+    "id": "5bf0df9b-a3ee-4572-866c-124ec1a85fce"
+  },
+  "mode": "parallel",
+  "execution": "live",
+  "targets": [
+    "Endpoint (speech-driven)",
+    "Adaptive 10 s (V2 live)",
+    "Fixed 10 s (Phase-1-like)"
+  ],
+  "repeats": 1,
+  "warmup_runs": 0,
+  "items": [
+    {
+      "id": "5bf0df9b-a3ee-4572-866c-124ec1a85fce",
+      "name": "Live benchmark",
+      "duration_s": 14.7,
+      "has_reference": true
+    }
+  ],
+  "total_audio_s": 14.7,
+  "summary": [
+    {
+      "key": "parakeet-ctc-0.6b-vi|cpu|fp32|full|bs1#fee9e6",
+      "label": "Endpoint (speech-driven)",
+      "status": "completed",
+      "rtf": 0.1145,
+      "wer": 0.5417,
+      "cer": 0.5213
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cpu|fp32|full|bs1#243d42",
+      "label": "Adaptive 10 s (V2 live)",
+      "status": "completed",
+      "rtf": 0.2033,
+      "wer": 0.5556,
+      "cer": 0.5246
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cpu|fp32|full|bs1#bb1c6b",
+      "label": "Fixed 10 s (Phase-1-like)",
+      "status": "completed",
+      "rtf": 0.2941,
+      "wer": 0.5694,
+      "cer": 0.5279
+    }
+  ],
+  "completed_at": "2026-12-09T12:49:29.632+00:00"
+}

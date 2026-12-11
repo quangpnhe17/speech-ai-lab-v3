@@ -5,6 +5,7 @@ import {
   AlertCircle, PauseCircle, Info, Settings2, BarChart3, Trash2, RefreshCw, ExternalLink, X
 } from 'lucide-vue-next'
 import { v3Api, type V3Connection, type V3Model, type V3Technique } from '../../api/v3'
+import { confirmDialog } from '../../composables/useConfirm'
 import ProviderBadgeIcon from '../../components/v3/ProviderBadgeIcon.vue'
 
 const activeTab = ref<'models' | 'connections' | 'techniques'>('models')
@@ -174,7 +175,12 @@ async function toggleModelEnabled(m: V3Model) {
 
 async function runModelTest(m: V3Model) {
   if (m.runtime_type === 'cloud') {
-    const ok = window.confirm(`Kiểm tra nhận diện với mô hình Cloud "${m.display_name}" có thể phát sinh chi phí API nhỏ. Bạn muốn tiếp tục?`)
+    const ok = await confirmDialog({
+      title: `Kiểm tra mô hình Cloud "${m.display_name}"?`,
+      message: 'Hệ thống sẽ gửi một đoạn âm thanh mẫu ngắn tới dịch vụ Cloud để nhận diện thử. Có thể phát sinh chi phí API nhỏ.',
+      confirmText: 'Kiểm tra',
+      tone: 'warning',
+    })
     if (!ok) return
   }
   testingModel.value = true
@@ -247,7 +253,12 @@ async function runTestConn(c: V3Connection) {
 }
 
 async function removeConn(c: V3Connection) {
-  if (!window.confirm(`Xóa kết nối "${c.name}"? Các mô hình đang gắn sẽ chuyển về chưa cấu hình.`)) return
+  if (!(await confirmDialog({
+    title: `Xóa kết nối "${c.name}"?`,
+    message: 'API Key đã mã hóa của kết nối này sẽ bị xóa. Các mô hình đang dùng kết nối sẽ chuyển về trạng thái chưa cấu hình.',
+    confirmText: 'Xóa kết nối',
+    tone: 'danger',
+  }))) return
   try {
     await v3Api.deleteConnection(c.id)
     notice.value = 'Đã xóa kết nối.'

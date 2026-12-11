@@ -6,6 +6,8 @@ import {
   Eye, Play, LayoutGrid, List, Folder, Clock, Calendar, Layers, X, Copy, Trash2
 } from 'lucide-vue-next'
 import { v3Api } from '../../api/v3'
+import { benchmarkStatusBadge, benchmarkStatusLabel } from '../../utils/status'
+import { confirmDialog } from '../../composables/useConfirm'
 import AudioPlayButton from '../../components/v3/AudioPlayButton.vue'
 import { useAudioPlayer } from '../../composables/useAudioPlayer'
 
@@ -100,7 +102,12 @@ async function cloneDs(d: any) {
 }
 
 async function deleteDs(d: any) {
-  if (!window.confirm(`Lưu trữ/xóa bộ dữ liệu "${d.name}"? Các phiên Benchmark lịch sử vẫn được bảo toàn.`)) return
+  if (!(await confirmDialog({
+    title: `Lưu trữ bộ dữ liệu "${d.name}"?`,
+    message: 'Bộ dữ liệu sẽ bị ẩn khỏi danh sách. File âm thanh, văn bản chuẩn và các phiên Benchmark lịch sử vẫn được bảo toàn.',
+    confirmText: 'Lưu trữ',
+    tone: 'danger',
+  }))) return
   try {
     await v3Api.deleteDataset(d.id)
     await loadAll()
@@ -331,7 +338,7 @@ onMounted(loadAll)
                 </div>
               </td>
               <td class="v3-num v3-green-val">{{ b.best_wer != null ? `${b.best_wer}%` : '—' }}</td>
-              <td><span class="v3-badge" :class="b.status === 'completed' ? 'v3-badge-green' : b.status === 'failed' ? 'v3-badge-red' : 'v3-badge-amber'">{{ b.status }}</span></td>
+              <td><span class="v3-badge" :class="benchmarkStatusBadge(b.status)">{{ benchmarkStatusLabel(b.status) }}</span></td>
               <td style="font-size:12px; color:var(--v3-text-muted);">{{ formatDate(b.created_at) }}</td>
               <td><button class="v3-btn v3-btn-sm" @click="router.push(`/benchmarks/${b.id}`)"><Eye :size="13" /></button></td>
             </tr>

@@ -6,6 +6,7 @@ import {
   ArrowLeft, ArrowRight, Play, Zap, Database, Cpu, RefreshCw, AlertTriangle
 } from 'lucide-vue-next'
 import { v3Api, type V3Model, type V3Technique } from '../../api/v3'
+import { confirmDialog } from '../../composables/useConfirm'
 import BackButton from '../../components/v3/BackButton.vue'
 import ProviderBadgeIcon from '../../components/v3/ProviderBadgeIcon.vue'
 
@@ -224,9 +225,17 @@ async function handleStartBenchmark() {
   error.value = ''
   let confirmCloud = false
   if (reviewData.value?.requires_cloud_confirm) {
-    const ok = window.confirm(
-      `Benchmark có sử dụng mô hình Cloud (${reviewData.value.cloud_models.join(', ')}) với chi phí ước tính ~$${reviewData.value.est_cost_usd}. Bạn xác nhận tiếp tục?`
-    )
+    const ok = await confirmDialog({
+      title: 'Xác nhận chạy mô hình Cloud',
+      message: 'Benchmark này gửi âm thanh tới dịch vụ Cloud bên ngoài và có thể phát sinh chi phí API.',
+      details: [
+        `Mô hình Cloud: ${reviewData.value.cloud_models.join(', ')}`,
+        `Chi phí ước tính: ~${reviewData.value.est_cost_usd}`,
+        `Số lượt cần chạy mới: ${reviewData.value.missing_items}`,
+      ],
+      confirmText: 'Đồng ý, bắt đầu',
+      tone: 'warning',
+    })
     if (!ok) return
     confirmCloud = true
   }

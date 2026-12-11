@@ -1,0 +1,960 @@
+{
+  "run_id": "7d96329e-ff2c-4ef6-b464-659ee7fbc72c",
+  "mode": "sequential",
+  "execution": "file",
+  "items": [
+    {
+      "id": "vivos_50_concat",
+      "name": "vivos_50_concat",
+      "duration_s": 233.282,
+      "has_reference": true
+    }
+  ],
+  "targets": [
+    {
+      "target": {
+        "label": "Fixed 10 s raw",
+        "provider": "parakeet-ctc-0.6b-vi",
+        "device": "cuda",
+        "precision": "fp32",
+        "model": null,
+        "batch_size": 1,
+        "chunking": {
+          "strategy": "fixed",
+          "chunk_seconds": 10.0,
+          "overlap_seconds": 0.0,
+          "skip_silence": true,
+          "search_window_s": null,
+          "min_segment_s": 4.0,
+          "max_segment_s": 25.0,
+          "min_pause_s": 0.3,
+          "vad_threshold": 0.5
+        },
+        "preprocessing": {
+          "dc_remove": false,
+          "highpass_hz": 0.0,
+          "normalize": "none",
+          "target_dbfs": -20.0
+        },
+        "postprocessing": {
+          "merge": "overlap_align",
+          "repair_boundaries": false,
+          "repair_max_pause_s": 0.35,
+          "paragraphs": true,
+          "paragraph_pause_s": 1.5,
+          "max_sentences": 6
+        },
+        "live": {
+          "strategy": "endpoint",
+          "chunk_seconds": 10.0,
+          "min_pause_s": 0.6,
+          "min_segment_s": 1.5,
+          "max_segment_s": 20.0,
+          "detector": "energy",
+          "partials": true
+        },
+        "extra": {}
+      },
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|fixed|10.0|bs1#4282ba",
+      "runs": 1,
+      "successful": 1,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.0116,
+      "rtf_per_run": {
+        "count": 1,
+        "mean_s": 0.0116,
+        "min_s": 0.0116,
+        "max_s": 0.0116,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 1,
+        "mean_s": 2.695,
+        "min_s": 2.695,
+        "max_s": 2.695,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 1,
+        "mean_s": 2.701,
+        "min_s": 2.701,
+        "max_s": 2.701,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "time_to_first_transcript": {
+        "count": 1,
+        "mean_s": 0.11,
+        "min_s": 0.11,
+        "max_s": 0.11,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 86.561,
+      "chunks": 24,
+      "repaired_joins": 0,
+      "resources": {
+        "process_cpu_avg": 99.0,
+        "process_cpu_peak": 100.0,
+        "process_cpu_avg_cores": 0.99,
+        "system_cpu_avg": 8.8,
+        "rss_avg_bytes": 2340797781,
+        "rss_peak_bytes": 2340798464,
+        "gpu_util_avg": 47.8,
+        "gpu_util_peak": 55,
+        "gpu_mem_used_peak_bytes": 4206944256,
+        "torch_cuda_peak_allocated_bytes": 2528941568,
+        "scope": "local backend process / local machine. For cloud providers this is the client only, NOT the provider's inference resources."
+      },
+      "cost": {
+        "usd_total": 0.0,
+        "usd_per_audio_hour": 0.0,
+        "basis": "no per-request API fee (self-hosted). Infrastructure cost is estimated separately in Cost Analysis.",
+        "source": null
+      },
+      "accuracy": {
+        "normalized": {
+          "wer": 0.0928,
+          "cer": 0.0475,
+          "substitutions": 41,
+          "deletions": 14,
+          "insertions": 3,
+          "ref_words": 625,
+          "completeness": 0.9776,
+          "scored_runs": 1
+        },
+        "strict": {
+          "wer": 0.256,
+          "cer": 0.108,
+          "substitutions": 92,
+          "deletions": 7,
+          "insertions": 61,
+          "ref_words": 625,
+          "completeness": 0.9888,
+          "scored_runs": 1
+        },
+        "punctuation_aligned": {
+          "available": true,
+          "scored_runs": 1,
+          "method": "marks after aligned words",
+          "sentence": {
+            "tp": 14,
+            "fp": 14,
+            "fn": 25,
+            "precision": 0.5,
+            "recall": 0.359,
+            "f1": 0.4179
+          },
+          "comma": {
+            "tp": 10,
+            "fp": 24,
+            "fn": 15,
+            "precision": 0.2941,
+            "recall": 0.4,
+            "f1": 0.339
+          }
+        },
+        "repeated_ngrams": 0,
+        "method": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+        "evaluation_version": "v3.0",
+        "aggregation": "corpus-level (sum of errors / sum of reference words over all scored runs)",
+        "reference_status": [
+          "verified"
+        ]
+      },
+      "status": "completed",
+      "cold_start": {
+        "happened": false,
+        "load_s": 0.0,
+        "metrics": {
+          "download_s": null,
+          "load_s": 11.29,
+          "last_load_at": 1796808404.0562916,
+          "import_s": 10.0,
+          "move_s": null,
+          "evicted": [],
+          "cuda_warmup_s": 1.28
+        },
+        "note": "model load measured separately; excluded from RTF"
+      },
+      "warmup": [],
+      "concurrency": null,
+      "error": null,
+      "label": "Fixed 10 s raw",
+      "eligibility": null
+    },
+    {
+      "target": {
+        "label": "Fixed 10 s + boundary repair",
+        "provider": "parakeet-ctc-0.6b-vi",
+        "device": "cuda",
+        "precision": "fp32",
+        "model": null,
+        "batch_size": 1,
+        "chunking": {
+          "strategy": "fixed",
+          "chunk_seconds": 10.0,
+          "overlap_seconds": 0.0,
+          "skip_silence": true,
+          "search_window_s": null,
+          "min_segment_s": 4.0,
+          "max_segment_s": 25.0,
+          "min_pause_s": 0.3,
+          "vad_threshold": 0.5
+        },
+        "preprocessing": {
+          "dc_remove": false,
+          "highpass_hz": 0.0,
+          "normalize": "none",
+          "target_dbfs": -20.0
+        },
+        "postprocessing": {
+          "merge": "overlap_align",
+          "repair_boundaries": true,
+          "repair_max_pause_s": 0.35,
+          "paragraphs": true,
+          "paragraph_pause_s": 1.5,
+          "max_sentences": 6
+        },
+        "live": {
+          "strategy": "endpoint",
+          "chunk_seconds": 10.0,
+          "min_pause_s": 0.6,
+          "min_segment_s": 1.5,
+          "max_segment_s": 20.0,
+          "detector": "energy",
+          "partials": true
+        },
+        "extra": {}
+      },
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|fixed|10.0|bs1#251b39",
+      "runs": 1,
+      "successful": 1,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.0116,
+      "rtf_per_run": {
+        "count": 1,
+        "mean_s": 0.0116,
+        "min_s": 0.0116,
+        "max_s": 0.0116,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 1,
+        "mean_s": 2.716,
+        "min_s": 2.716,
+        "max_s": 2.716,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 1,
+        "mean_s": 2.717,
+        "min_s": 2.717,
+        "max_s": 2.717,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "time_to_first_transcript": {
+        "count": 1,
+        "mean_s": 0.109,
+        "min_s": 0.109,
+        "max_s": 0.109,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 85.892,
+      "chunks": 24,
+      "repaired_joins": 1,
+      "resources": {
+        "process_cpu_avg": 101.1,
+        "process_cpu_peak": 112.5,
+        "process_cpu_avg_cores": 1.01,
+        "system_cpu_avg": 9.1,
+        "rss_avg_bytes": 2340798464,
+        "rss_peak_bytes": 2340802560,
+        "gpu_util_avg": 47.7,
+        "gpu_util_peak": 55,
+        "gpu_mem_used_peak_bytes": 4206944256,
+        "torch_cuda_peak_allocated_bytes": 2528941568,
+        "scope": "local backend process / local machine. For cloud providers this is the client only, NOT the provider's inference resources."
+      },
+      "cost": {
+        "usd_total": 0.0,
+        "usd_per_audio_hour": 0.0,
+        "basis": "no per-request API fee (self-hosted). Infrastructure cost is estimated separately in Cost Analysis.",
+        "source": null
+      },
+      "accuracy": {
+        "normalized": {
+          "wer": 0.0928,
+          "cer": 0.0475,
+          "substitutions": 41,
+          "deletions": 14,
+          "insertions": 3,
+          "ref_words": 625,
+          "completeness": 0.9776,
+          "scored_runs": 1
+        },
+        "strict": {
+          "wer": 0.2528,
+          "cer": 0.1069,
+          "substitutions": 91,
+          "deletions": 7,
+          "insertions": 60,
+          "ref_words": 625,
+          "completeness": 0.9888,
+          "scored_runs": 1
+        },
+        "punctuation_aligned": {
+          "available": true,
+          "scored_runs": 1,
+          "method": "marks after aligned words",
+          "sentence": {
+            "tp": 13,
+            "fp": 14,
+            "fn": 26,
+            "precision": 0.4815,
+            "recall": 0.3333,
+            "f1": 0.3939
+          },
+          "comma": {
+            "tp": 10,
+            "fp": 24,
+            "fn": 15,
+            "precision": 0.2941,
+            "recall": 0.4,
+            "f1": 0.339
+          }
+        },
+        "repeated_ngrams": 0,
+        "method": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+        "evaluation_version": "v3.0",
+        "aggregation": "corpus-level (sum of errors / sum of reference words over all scored runs)",
+        "reference_status": [
+          "verified"
+        ]
+      },
+      "status": "completed",
+      "cold_start": {
+        "happened": false,
+        "load_s": 0.0,
+        "metrics": {
+          "download_s": null,
+          "load_s": 11.29,
+          "last_load_at": 1796808404.0562916,
+          "import_s": 10.0,
+          "move_s": null,
+          "evicted": [],
+          "cuda_warmup_s": 1.28
+        },
+        "note": "model load measured separately; excluded from RTF"
+      },
+      "warmup": [],
+      "concurrency": null,
+      "error": null,
+      "label": "Fixed 10 s + boundary repair",
+      "eligibility": null
+    },
+    {
+      "target": {
+        "label": "Silence 4-25 s raw",
+        "provider": "parakeet-ctc-0.6b-vi",
+        "device": "cuda",
+        "precision": "fp32",
+        "model": null,
+        "batch_size": 1,
+        "chunking": {
+          "strategy": "silence",
+          "chunk_seconds": 10.0,
+          "overlap_seconds": 0.0,
+          "skip_silence": true,
+          "search_window_s": null,
+          "min_segment_s": 4.0,
+          "max_segment_s": 25.0,
+          "min_pause_s": 0.3,
+          "vad_threshold": 0.5
+        },
+        "preprocessing": {
+          "dc_remove": false,
+          "highpass_hz": 0.0,
+          "normalize": "none",
+          "target_dbfs": -20.0
+        },
+        "postprocessing": {
+          "merge": "overlap_align",
+          "repair_boundaries": false,
+          "repair_max_pause_s": 0.35,
+          "paragraphs": true,
+          "paragraph_pause_s": 1.5,
+          "max_sentences": 6
+        },
+        "live": {
+          "strategy": "endpoint",
+          "chunk_seconds": 10.0,
+          "min_pause_s": 0.6,
+          "min_segment_s": 1.5,
+          "max_segment_s": 20.0,
+          "detector": "energy",
+          "partials": true
+        },
+        "extra": {}
+      },
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|silence|10.0|bs1#69aaa4",
+      "runs": 1,
+      "successful": 1,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.0109,
+      "rtf_per_run": {
+        "count": 1,
+        "mean_s": 0.0109,
+        "min_s": 0.0109,
+        "max_s": 0.0109,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 1,
+        "mean_s": 2.552,
+        "min_s": 2.552,
+        "max_s": 2.552,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 1,
+        "mean_s": 2.552,
+        "min_s": 2.552,
+        "max_s": 2.552,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "time_to_first_transcript": {
+        "count": 1,
+        "mean_s": 0.146,
+        "min_s": 0.146,
+        "max_s": 0.146,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 91.411,
+      "chunks": 15,
+      "repaired_joins": 0,
+      "resources": {
+        "process_cpu_avg": 92.7,
+        "process_cpu_peak": 100.0,
+        "process_cpu_avg_cores": 0.93,
+        "system_cpu_avg": 10.2,
+        "rss_avg_bytes": 2343880294,
+        "rss_peak_bytes": 2345144320,
+        "gpu_util_avg": 69.4,
+        "gpu_util_peak": 84,
+        "gpu_mem_used_peak_bytes": 4206944256,
+        "torch_cuda_peak_allocated_bytes": 2584909824,
+        "scope": "local backend process / local machine. For cloud providers this is the client only, NOT the provider's inference resources."
+      },
+      "cost": {
+        "usd_total": 0.0,
+        "usd_per_audio_hour": 0.0,
+        "basis": "no per-request API fee (self-hosted). Infrastructure cost is estimated separately in Cost Analysis.",
+        "source": null
+      },
+      "accuracy": {
+        "normalized": {
+          "wer": 0.0784,
+          "cer": 0.0391,
+          "substitutions": 38,
+          "deletions": 8,
+          "insertions": 3,
+          "ref_words": 625,
+          "completeness": 0.9872,
+          "scored_runs": 1
+        },
+        "strict": {
+          "wer": 0.2176,
+          "cer": 0.0899,
+          "substitutions": 84,
+          "deletions": 4,
+          "insertions": 48,
+          "ref_words": 625,
+          "completeness": 0.9936,
+          "scored_runs": 1
+        },
+        "punctuation_aligned": {
+          "available": true,
+          "scored_runs": 1,
+          "method": "marks after aligned words",
+          "sentence": {
+            "tp": 19,
+            "fp": 7,
+            "fn": 20,
+            "precision": 0.7308,
+            "recall": 0.4872,
+            "f1": 0.5846
+          },
+          "comma": {
+            "tp": 5,
+            "fp": 15,
+            "fn": 19,
+            "precision": 0.25,
+            "recall": 0.2083,
+            "f1": 0.2273
+          }
+        },
+        "repeated_ngrams": 0,
+        "method": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+        "evaluation_version": "v3.0",
+        "aggregation": "corpus-level (sum of errors / sum of reference words over all scored runs)",
+        "reference_status": [
+          "verified"
+        ]
+      },
+      "status": "completed",
+      "cold_start": {
+        "happened": false,
+        "load_s": 0.0,
+        "metrics": {
+          "download_s": null,
+          "load_s": 11.29,
+          "last_load_at": 1796808404.0562916,
+          "import_s": 10.0,
+          "move_s": null,
+          "evicted": [],
+          "cuda_warmup_s": 1.28
+        },
+        "note": "model load measured separately; excluded from RTF"
+      },
+      "warmup": [],
+      "concurrency": null,
+      "error": null,
+      "label": "Silence 4-25 s raw",
+      "eligibility": null
+    },
+    {
+      "target": {
+        "label": "Silence 4-25 s + boundary repair",
+        "provider": "parakeet-ctc-0.6b-vi",
+        "device": "cuda",
+        "precision": "fp32",
+        "model": null,
+        "batch_size": 1,
+        "chunking": {
+          "strategy": "silence",
+          "chunk_seconds": 10.0,
+          "overlap_seconds": 0.0,
+          "skip_silence": true,
+          "search_window_s": null,
+          "min_segment_s": 4.0,
+          "max_segment_s": 25.0,
+          "min_pause_s": 0.3,
+          "vad_threshold": 0.5
+        },
+        "preprocessing": {
+          "dc_remove": false,
+          "highpass_hz": 0.0,
+          "normalize": "none",
+          "target_dbfs": -20.0
+        },
+        "postprocessing": {
+          "merge": "overlap_align",
+          "repair_boundaries": true,
+          "repair_max_pause_s": 0.35,
+          "paragraphs": true,
+          "paragraph_pause_s": 1.5,
+          "max_sentences": 6
+        },
+        "live": {
+          "strategy": "endpoint",
+          "chunk_seconds": 10.0,
+          "min_pause_s": 0.6,
+          "min_segment_s": 1.5,
+          "max_segment_s": 20.0,
+          "detector": "energy",
+          "partials": true
+        },
+        "extra": {}
+      },
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|silence|10.0|bs1#448804",
+      "runs": 1,
+      "successful": 1,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.011,
+      "rtf_per_run": {
+        "count": 1,
+        "mean_s": 0.011,
+        "min_s": 0.011,
+        "max_s": 0.011,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 1,
+        "mean_s": 2.568,
+        "min_s": 2.568,
+        "max_s": 2.568,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 1,
+        "mean_s": 2.569,
+        "min_s": 2.569,
+        "max_s": 2.569,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "time_to_first_transcript": {
+        "count": 1,
+        "mean_s": 0.155,
+        "min_s": 0.155,
+        "max_s": 0.155,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 90.842,
+      "chunks": 15,
+      "repaired_joins": 0,
+      "resources": {
+        "process_cpu_avg": 76.7,
+        "process_cpu_peak": 96.9,
+        "process_cpu_avg_cores": 0.77,
+        "system_cpu_avg": 13.1,
+        "rss_avg_bytes": 2346566314,
+        "rss_peak_bytes": 2348544000,
+        "gpu_util_avg": 65.5,
+        "gpu_util_peak": 86,
+        "gpu_mem_used_peak_bytes": 4206944256,
+        "torch_cuda_peak_allocated_bytes": 2584909824,
+        "scope": "local backend process / local machine. For cloud providers this is the client only, NOT the provider's inference resources."
+      },
+      "cost": {
+        "usd_total": 0.0,
+        "usd_per_audio_hour": 0.0,
+        "basis": "no per-request API fee (self-hosted). Infrastructure cost is estimated separately in Cost Analysis.",
+        "source": null
+      },
+      "accuracy": {
+        "normalized": {
+          "wer": 0.0784,
+          "cer": 0.0391,
+          "substitutions": 38,
+          "deletions": 8,
+          "insertions": 3,
+          "ref_words": 625,
+          "completeness": 0.9872,
+          "scored_runs": 1
+        },
+        "strict": {
+          "wer": 0.2176,
+          "cer": 0.0899,
+          "substitutions": 84,
+          "deletions": 4,
+          "insertions": 48,
+          "ref_words": 625,
+          "completeness": 0.9936,
+          "scored_runs": 1
+        },
+        "punctuation_aligned": {
+          "available": true,
+          "scored_runs": 1,
+          "method": "marks after aligned words",
+          "sentence": {
+            "tp": 19,
+            "fp": 7,
+            "fn": 20,
+            "precision": 0.7308,
+            "recall": 0.4872,
+            "f1": 0.5846
+          },
+          "comma": {
+            "tp": 5,
+            "fp": 15,
+            "fn": 19,
+            "precision": 0.25,
+            "recall": 0.2083,
+            "f1": 0.2273
+          }
+        },
+        "repeated_ngrams": 0,
+        "method": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+        "evaluation_version": "v3.0",
+        "aggregation": "corpus-level (sum of errors / sum of reference words over all scored runs)",
+        "reference_status": [
+          "verified"
+        ]
+      },
+      "status": "completed",
+      "cold_start": {
+        "happened": false,
+        "load_s": 0.0,
+        "metrics": {
+          "download_s": null,
+          "load_s": 11.29,
+          "last_load_at": 1796808404.0562916,
+          "import_s": 10.0,
+          "move_s": null,
+          "evicted": [],
+          "cuda_warmup_s": 1.28
+        },
+        "note": "model load measured separately; excluded from RTF"
+      },
+      "warmup": [],
+      "concurrency": null,
+      "error": null,
+      "label": "Silence 4-25 s + boundary repair",
+      "eligibility": null
+    },
+    {
+      "target": {
+        "label": "Full file (Parakeet internal ~30 s)",
+        "provider": "parakeet-ctc-0.6b-vi",
+        "device": "cuda",
+        "precision": "fp32",
+        "model": null,
+        "batch_size": 1,
+        "chunking": {
+          "strategy": "full",
+          "chunk_seconds": 10.0,
+          "overlap_seconds": 0.0,
+          "skip_silence": true,
+          "search_window_s": null,
+          "min_segment_s": 4.0,
+          "max_segment_s": 25.0,
+          "min_pause_s": 0.3,
+          "vad_threshold": 0.5
+        },
+        "preprocessing": {
+          "dc_remove": false,
+          "highpass_hz": 0.0,
+          "normalize": "none",
+          "target_dbfs": -20.0
+        },
+        "postprocessing": {
+          "merge": "overlap_align",
+          "repair_boundaries": false,
+          "repair_max_pause_s": 0.35,
+          "paragraphs": true,
+          "paragraph_pause_s": 1.5,
+          "max_sentences": 6
+        },
+        "live": {
+          "strategy": "endpoint",
+          "chunk_seconds": 10.0,
+          "min_pause_s": 0.6,
+          "min_segment_s": 1.5,
+          "max_segment_s": 20.0,
+          "detector": "energy",
+          "partials": true
+        },
+        "extra": {}
+      },
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|full|10.0|bs1#16c2d6",
+      "runs": 1,
+      "successful": 1,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.0097,
+      "rtf_per_run": {
+        "count": 1,
+        "mean_s": 0.0097,
+        "min_s": 0.0097,
+        "max_s": 0.0097,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 1,
+        "mean_s": 2.258,
+        "min_s": 2.258,
+        "max_s": 2.258,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 1,
+        "mean_s": 2.26,
+        "min_s": 2.26,
+        "max_s": 2.26,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "time_to_first_transcript": {
+        "count": 1,
+        "mean_s": 2.258,
+        "min_s": 2.258,
+        "max_s": 2.258,
+        "p50_s": null,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 103.314,
+      "chunks": 1,
+      "repaired_joins": 0,
+      "resources": {
+        "process_cpu_avg": 83.3,
+        "process_cpu_peak": 99.7,
+        "process_cpu_avg_cores": 0.83,
+        "system_cpu_avg": 9.9,
+        "rss_avg_bytes": 2362358988,
+        "rss_peak_bytes": 2366144512,
+        "gpu_util_avg": 82.0,
+        "gpu_util_peak": 91,
+        "gpu_mem_used_peak_bytes": 4206944256,
+        "torch_cuda_peak_allocated_bytes": 2611034112,
+        "scope": "local backend process / local machine. For cloud providers this is the client only, NOT the provider's inference resources."
+      },
+      "cost": {
+        "usd_total": 0.0,
+        "usd_per_audio_hour": 0.0,
+        "basis": "no per-request API fee (self-hosted). Infrastructure cost is estimated separately in Cost Analysis.",
+        "source": null
+      },
+      "accuracy": {
+        "normalized": {
+          "wer": 0.0896,
+          "cer": 0.0409,
+          "substitutions": 41,
+          "deletions": 8,
+          "insertions": 7,
+          "ref_words": 625,
+          "completeness": 0.9872,
+          "scored_runs": 1
+        },
+        "strict": {
+          "wer": 0.2352,
+          "cer": 0.0943,
+          "substitutions": 83,
+          "deletions": 5,
+          "insertions": 59,
+          "ref_words": 625,
+          "completeness": 0.992,
+          "scored_runs": 1
+        },
+        "punctuation_aligned": {
+          "available": true,
+          "scored_runs": 1,
+          "method": "marks after aligned words",
+          "sentence": {
+            "tp": 17,
+            "fp": 7,
+            "fn": 22,
+            "precision": 0.7083,
+            "recall": 0.4359,
+            "f1": 0.5397
+          },
+          "comma": {
+            "tp": 8,
+            "fp": 20,
+            "fn": 15,
+            "precision": 0.2857,
+            "recall": 0.3478,
+            "f1": 0.3137
+          }
+        },
+        "repeated_ngrams": 1,
+        "method": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+        "evaluation_version": "v3.0",
+        "aggregation": "corpus-level (sum of errors / sum of reference words over all scored runs)",
+        "reference_status": [
+          "verified"
+        ]
+      },
+      "status": "completed",
+      "cold_start": {
+        "happened": false,
+        "load_s": 0.0,
+        "metrics": {
+          "download_s": null,
+          "load_s": 11.29,
+          "last_load_at": 1796808404.0562916,
+          "import_s": 10.0,
+          "move_s": null,
+          "evicted": [],
+          "cuda_warmup_s": 1.28
+        },
+        "note": "model load measured separately; excluded from RTF"
+      },
+      "warmup": [],
+      "concurrency": null,
+      "error": null,
+      "label": "Full file (Parakeet internal ~30 s)",
+      "eligibility": null
+    }
+  ],
+  "reference_text": null,
+  "completed_at": "2026-12-09T09:32:08.758+00:00",
+  "evaluation_version": "v3.0",
+  "reproducibility": {
+    "items": [
+      {
+        "id": "vivos_50_concat",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-50-concat/vivos_50_concat",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 233.282
+      }
+    ],
+    "normalization": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+    "evaluation_version": "v3.0"
+  },
+  "contention_warning": null
+}

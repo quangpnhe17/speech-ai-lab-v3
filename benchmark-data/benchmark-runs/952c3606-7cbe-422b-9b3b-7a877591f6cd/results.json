@@ -1,0 +1,444 @@
+{
+  "run_id": "952c3606-7cbe-422b-9b3b-7a877591f6cd",
+  "mode": "sequential",
+  "items": [
+    {
+      "id": "vivos_test_0000",
+      "name": "vivos_test_0000",
+      "duration_s": 3.062,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0020",
+      "name": "vivos_test_0020",
+      "duration_s": 4.375,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0040",
+      "name": "vivos_test_0040",
+      "duration_s": 5.75,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0060",
+      "name": "vivos_test_0060",
+      "duration_s": 4.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0080",
+      "name": "vivos_test_0080",
+      "duration_s": 2.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0100",
+      "name": "vivos_test_0100",
+      "duration_s": 4.124,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0120",
+      "name": "vivos_test_0120",
+      "duration_s": 2.906,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0140",
+      "name": "vivos_test_0140",
+      "duration_s": 2.688,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0160",
+      "name": "vivos_test_0160",
+      "duration_s": 2.5,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0180",
+      "name": "vivos_test_0180",
+      "duration_s": 3.938,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0200",
+      "name": "vivos_test_0200",
+      "duration_s": 4.812,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0220",
+      "name": "vivos_test_0220",
+      "duration_s": 3.625,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0240",
+      "name": "vivos_test_0240",
+      "duration_s": 4.468,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0260",
+      "name": "vivos_test_0260",
+      "duration_s": 3.0,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0280",
+      "name": "vivos_test_0280",
+      "duration_s": 3.531,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0300",
+      "name": "vivos_test_0300",
+      "duration_s": 4.562,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0320",
+      "name": "vivos_test_0320",
+      "duration_s": 2.062,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0340",
+      "name": "vivos_test_0340",
+      "duration_s": 3.374,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0360",
+      "name": "vivos_test_0360",
+      "duration_s": 4.75,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0380",
+      "name": "vivos_test_0380",
+      "duration_s": 8.844,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0400",
+      "name": "vivos_test_0400",
+      "duration_s": 4.374,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0420",
+      "name": "vivos_test_0420",
+      "duration_s": 2.937,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0440",
+      "name": "vivos_test_0440",
+      "duration_s": 3.0,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0460",
+      "name": "vivos_test_0460",
+      "duration_s": 12.812,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0480",
+      "name": "vivos_test_0480",
+      "duration_s": 4.094,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0500",
+      "name": "vivos_test_0500",
+      "duration_s": 2.812,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0520",
+      "name": "vivos_test_0520",
+      "duration_s": 2.062,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0540",
+      "name": "vivos_test_0540",
+      "duration_s": 5.125,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0560",
+      "name": "vivos_test_0560",
+      "duration_s": 4.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0580",
+      "name": "vivos_test_0580",
+      "duration_s": 5.25,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0600",
+      "name": "vivos_test_0600",
+      "duration_s": 4.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0620",
+      "name": "vivos_test_0620",
+      "duration_s": 7.938,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0640",
+      "name": "vivos_test_0640",
+      "duration_s": 4.062,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0660",
+      "name": "vivos_test_0660",
+      "duration_s": 2.5,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0680",
+      "name": "vivos_test_0680",
+      "duration_s": 3.688,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0700",
+      "name": "vivos_test_0700",
+      "duration_s": 4.562,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0720",
+      "name": "vivos_test_0720",
+      "duration_s": 3.312,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0740",
+      "name": "vivos_test_0740",
+      "duration_s": 3.249,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0760",
+      "name": "vivos_test_0760",
+      "duration_s": 2.938,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0780",
+      "name": "vivos_test_0780",
+      "duration_s": 5.5,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0800",
+      "name": "vivos_test_0800",
+      "duration_s": 1.938,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0820",
+      "name": "vivos_test_0820",
+      "duration_s": 3.625,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0840",
+      "name": "vivos_test_0840",
+      "duration_s": 3.25,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0860",
+      "name": "vivos_test_0860",
+      "duration_s": 8.281,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0880",
+      "name": "vivos_test_0880",
+      "duration_s": 3.438,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0900",
+      "name": "vivos_test_0900",
+      "duration_s": 2.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0920",
+      "name": "vivos_test_0920",
+      "duration_s": 1.625,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0940",
+      "name": "vivos_test_0940",
+      "duration_s": 5.75,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0960",
+      "name": "vivos_test_0960",
+      "duration_s": 2.375,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0980",
+      "name": "vivos_test_0980",
+      "duration_s": 10.438,
+      "has_reference": true
+    }
+  ],
+  "targets": [
+    {
+      "target": {
+        "provider": "parakeet-ctc-0.6b-vi",
+        "device": "cpu",
+        "precision": "fp32",
+        "model": null,
+        "batch_size": 1,
+        "chunking": {
+          "strategy": "full",
+          "chunk_seconds": 10.0,
+          "overlap_seconds": 0.0,
+          "skip_silence": true
+        },
+        "extra": {}
+      },
+      "key": "parakeet-ctc-0.6b-vi|cpu|fp32|full|10.0|bs1",
+      "runs": 4,
+      "successful": 4,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.1442,
+      "rtf_per_run": {
+        "count": 4,
+        "mean_s": 0.1486,
+        "min_s": 0.122,
+        "max_s": 0.181,
+        "p50_s": 0.1457,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 4,
+        "mean_s": 0.651,
+        "min_s": 0.554,
+        "max_s": 0.752,
+        "p50_s": 0.649,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 4,
+        "mean_s": 0.6583,
+        "min_s": 0.56,
+        "max_s": 0.762,
+        "p50_s": 0.6555,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "time_to_first_transcript": {
+        "count": 4,
+        "mean_s": 0.651,
+        "min_s": 0.554,
+        "max_s": 0.752,
+        "p50_s": 0.649,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0.0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 6.936,
+      "resources": {
+        "process_cpu_avg": 760.6,
+        "process_cpu_peak": 797.9,
+        "process_cpu_avg_cores": 7.6,
+        "system_cpu_avg": 45.6,
+        "rss_avg_bytes": 4585876992,
+        "rss_peak_bytes": 4595539968,
+        "gpu_util_avg": 0.0,
+        "gpu_util_peak": 0,
+        "gpu_mem_used_peak_bytes": 265842688,
+        "torch_cuda_peak_allocated_bytes": 8521728,
+        "scope": "local backend process / local machine. For cloud providers this is the client only, NOT the provider's inference resources."
+      },
+      "cost": {
+        "usd_total": 0.0,
+        "usd_per_audio_hour": 0.0,
+        "basis": "no per-request API fee (self-hosted). Infrastructure cost is estimated separately in Cost Analysis.",
+        "source": null
+      },
+      "accuracy": {
+        "normalized": {
+          "wer": 0.0517,
+          "cer": 0.0289,
+          "substitutions": 2,
+          "deletions": 1,
+          "insertions": 0,
+          "ref_words": 58,
+          "completeness": 0.9828,
+          "scored_runs": 4
+        },
+        "strict": {
+          "wer": 0.2586,
+          "cer": 0.1033,
+          "substitutions": 9,
+          "deletions": 1,
+          "insertions": 5,
+          "ref_words": 58,
+          "completeness": 0.9828,
+          "scored_runs": 4
+        },
+        "punctuation_first_item": {
+          "available": false,
+          "reason": "reference has no punctuation (e.g. VIVOS-style references)"
+        },
+        "method": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+        "aggregation": "corpus-level (sum of errors / sum of reference words over all scored runs)"
+      },
+      "status": "cancelled",
+      "cold_start": {
+        "happened": true,
+        "load_s": 0.557,
+        "metrics": {
+          "download_s": null,
+          "load_s": 8.86,
+          "last_load_at": 1796803935.4414055,
+          "import_s": 10.42,
+          "move_s": 0.56,
+          "cuda_warmup_s": 1.62,
+          "evicted": []
+        },
+        "note": "model load measured separately; excluded from RTF"
+      },
+      "warmup": [],
+      "concurrency": null,
+      "error": {
+        "code": "cancelled",
+        "message": "Operation cancelled"
+      }
+    }
+  ],
+  "reference_text": null,
+  "completed_at": "2026-12-09T08:13:37.188+00:00",
+  "contention_warning": null
+}

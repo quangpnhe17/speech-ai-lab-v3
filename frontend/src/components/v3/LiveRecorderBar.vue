@@ -16,6 +16,8 @@ const props = defineProps<{
   levels: number[]
   level: number
   durationS: number
+  levelDb?: number // live RMS level, dBFS
+  peakDb?: number // peak hold, dBFS
   disabled?: boolean
 }>()
 const emit = defineEmits<{ start: []; stop: []; pause: []; resume: [] }>()
@@ -80,6 +82,18 @@ const timer = computed(() => {
   return `${mm}:${ss},${Math.floor((t * 10) % 10)}`
 })
 
+// Live level reading. Same zones as the post-recording assessment (app/audio/quality.py):
+// good speech -28..-6 dBFS; quieter = "Nhỏ"; peaks >= -1 dBFS = about to clip.
+const db = computed(() => Math.max(-90, props.levelDb ?? -100))
+const pk = computed(() => Math.max(-90, props.peakDb ?? -100))
+const levelZone = computed(() => {
+  if (pk.value >= -1) return { cls: 'z-hot', text: 'Quá lớn' }
+  if (db.value < -50) return { cls: 'z-silent', text: 'Im lặng' }
+  if (db.value < -28) return { cls: 'z-low', text: 'Nhỏ' }
+  return { cls: 'z-ok', text: 'Tốt' }
+})
+const fmtDb = (v: number) => (v <= -90 ? '−∞' : `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(0)}`)
+
 const statusText = computed(() => {
   if (starting.value) return 'Đang kết nối micro…'
   if (stopping.value) return 'Đang hoàn tất…'
@@ -120,6 +134,11 @@ function onMain() {
       <line :x1="NOW_X" y1="1" :x2="NOW_X" :y2="H - 1" class="lrb-now" />
       <circle :cx="NOW_X" cy="3" r="2.5" class="lrb-now-dot" />
     </svg>
+
+    <div v-if="active" class="lrb-db" :class="levelZone.cls" title="Mức âm thanh micro (dBFS: 0 = mức tối đa có thể ghi; giọng nói tốt khoảng −28 đến −6)">
+      <div class="lrb-db-main"><span class="lrb-db-val">{{ fmtDb(db) }}</span><span class="lrb-db-unit">dBFS</span></div>
+      <div class="lrb-db-sub"><span class="lrb-db-zone">{{ levelZone.text }}</span> · Đỉnh {{ fmtDb(pk) }}</div>
+    </div>
 
     <button
       v-if="active"
@@ -174,6 +193,16 @@ function onMain() {
 .lrb-now-dot { fill: #dc2626; }
 .lrb:not(.is-rec):not(.is-paused) .lrb-now, .lrb:not(.is-rec):not(.is-paused) .lrb-now-dot { stroke: #94a3b8; fill: #94a3b8; }
 
+.lrb-db { display: flex; flex-direction: column; justify-content: center; min-width: 92px; line-height: 1.15; padding-left: 10px; border-left: 1px solid var(--v3-border, #e5e7eb); }
+.lrb-db-main { display: flex; align-items: baseline; gap: 3px; }
+.lrb-db-val { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lrb-db-unit { font-size: 10.5px; color: var(--v3-text-secondary, #64748b); }
+.lrb-db-sub { font-size: 11px; color: var(--v3-text-secondary, #64748b); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lrb-db-zone { font-weight: 600; }
+.z-ok .lrb-db-val, .z-ok .lrb-db-zone { color: #15803d; }
+.z-low .lrb-db-val, .z-low .lrb-db-zone { color: #b45309; }
+.z-hot .lrb-db-val, .z-hot .lrb-db-zone { color: #dc2626; }
+.z-silent .lrb-db-val, .z-silent .lrb-db-zone { color: #94a3b8; }
 .lrb-pause {
   width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--v3-border, #e5e7eb); background: #fff;
   color: #0f172a; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none;

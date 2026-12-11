@@ -1,0 +1,4 @@
+key,provider,device,precision,chunking,status,runs,successful,failed,wer_normalized,cer_normalized,wer_strict,cer_strict,rtf,latency_mean_s,latency_p50_s,latency_p95_s,latency_count,ttft_mean_s,cold_start_load_s,process_cpu_avg,process_cpu_peak,rss_peak_mb,gpu_util_avg,vram_peak_mb,api_calls,cost_usd_total,cost_usd_per_audio_hour
+parakeet-ctc-0.6b-vi|cpu|fp32|full|10.0|bs1,parakeet-ctc-0.6b-vi,cpu,fp32,full,completed,3,3,0,,,,,0.0743,1.114,1.108,,3,1.114,,802.6,930.9,8011.4,0.0,8.1,0,0.0,0.0
+parakeet-ctc-0.6b-vi|cuda|fp32|full|10.0|bs1,parakeet-ctc-0.6b-vi,cuda,fp32,full,completed,3,3,0,,,,,0.01,0.1503,0.151,,3,0.1503,0.903,767.9,801.3,7404.2,44.0,2432.3,0,0.0,0.0
+phowhisper|cpu|fp32|full|10.0|bs1,phowhisper,cpu,fp32,full,completed,3,3,0,,,,,1.088,16.3193,16.287,,3,16.3193,,789.8,849.2,7544.0,0.0,2370.8,0,0.0,0.0

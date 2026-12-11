@@ -1,0 +1,151 @@
+{
+  "id": "b5605240-4e3d-4ed3-bb40-e85e7d6ab1cb",
+  "created_at": "2026-12-09T04:54:29.207+00:00",
+  "status": "completed",
+  "name": "VIVOS-20 Parakeet CPU concurrency 4",
+  "source": {
+    "type": "dataset",
+    "id": null,
+    "name": "vivos-test",
+    "limit": 20
+  },
+  "mode": "concurrency",
+  "targets": [
+    "parakeet-ctc-0.6b-vi/cpu"
+  ],
+  "repeats": 1,
+  "warmup_runs": 1,
+  "job_id": "f6a8f5af-5d31-4cb4-a388-2684b254eca8",
+  "started_at": "2026-12-09T04:55:48.342+00:00",
+  "items": [
+    {
+      "id": "vivos_test_0000",
+      "name": "vivos_test_0000",
+      "duration_s": 3.062,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0020",
+      "name": "vivos_test_0020",
+      "duration_s": 4.375,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0040",
+      "name": "vivos_test_0040",
+      "duration_s": 5.75,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0060",
+      "name": "vivos_test_0060",
+      "duration_s": 4.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0080",
+      "name": "vivos_test_0080",
+      "duration_s": 2.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0100",
+      "name": "vivos_test_0100",
+      "duration_s": 4.124,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0120",
+      "name": "vivos_test_0120",
+      "duration_s": 2.906,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0140",
+      "name": "vivos_test_0140",
+      "duration_s": 2.688,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0160",
+      "name": "vivos_test_0160",
+      "duration_s": 2.5,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0180",
+      "name": "vivos_test_0180",
+      "duration_s": 3.938,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0200",
+      "name": "vivos_test_0200",
+      "duration_s": 4.812,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0220",
+      "name": "vivos_test_0220",
+      "duration_s": 3.625,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0240",
+      "name": "vivos_test_0240",
+      "duration_s": 4.468,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0260",
+      "name": "vivos_test_0260",
+      "duration_s": 3.0,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0280",
+      "name": "vivos_test_0280",
+      "duration_s": 3.531,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0300",
+      "name": "vivos_test_0300",
+      "duration_s": 4.562,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0320",
+      "name": "vivos_test_0320",
+      "duration_s": 2.062,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0340",
+      "name": "vivos_test_0340",
+      "duration_s": 3.374,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0360",
+      "name": "vivos_test_0360",
+      "duration_s": 4.75,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0380",
+      "name": "vivos_test_0380",
+      "duration_s": 8.844,
+      "has_reference": true
+    }
+  ],
+  "completed_at": "2026-12-09T04:56:43.783+00:00",
+  "summary": [
+    {
+      "key": "parakeet-ctc-0.6b-vi|cpu|fp32|full|10.0|bs1",
+      "status": "completed",
+      "rtf": 0.4598,
+      "wer": 0.1061
+    }
+  ]
+}

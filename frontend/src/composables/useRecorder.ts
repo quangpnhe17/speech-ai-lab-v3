@@ -68,6 +68,10 @@ export function useRecorder() {
   const wsState = ref<WsState>('closed')
   const level = ref(0)
   const levels = ref<number[]>([])
+  // Live input level in dBFS (0 = digital full scale), from the real RMS/peak of each 100 ms frame
+  const levelDb = ref(-100) // smoothed RMS dBFS (what the reading shows)
+  const peakDb = ref(-100) // peak hold (~1.5 s)
+  let peakHoldUntil = 0
   const durationS = ref(0)
   const finals = ref<Segment[]>([])
   const partial = ref<Segment | null>(null)
@@ -137,6 +141,14 @@ export function useRecorder() {
   function onFrame(msg: any) {
     const rms = msg.rms as number
     level.value = Math.min(1, rms * 4)
+    const db = rms > 1e-6 ? 20 * Math.log10(rms) : -100
+    levelDb.value = levelDb.value <= -99 ? db : levelDb.value * 0.6 + db * 0.4
+    const pk = typeof msg.peak === 'number' && msg.peak > 1e-6 ? 20 * Math.log10(msg.peak) : -100
+    const now = performance.now()
+    if (pk >= peakDb.value || now > peakHoldUntil) {
+      peakDb.value = pk
+      peakHoldUntil = now + 1500
+    }
     levels.value.push(level.value)
     if (levels.value.length > 300) levels.value.shift()
     if (recState.value !== 'recording') return // paused: keep meter, send nothing
@@ -368,7 +380,7 @@ export function useRecorder() {
     cleanupAudio()
   })
 
-  return { micState, micError, devices, recState, wsState, level, levels, durationS, finals, partial, stats, events,
+  return { micState, micError, devices, recState, wsState, level, levels, levelDb, peakDb, durationS, finals, partial, stats, events,
     recordingId, summary, mode, lastError, inputSampleRate, unackedWarning, targets, targetOrder, listDevices, requestPermission, start,
     pause, resume, stop, lastAckRef: () => lastAck }
 }

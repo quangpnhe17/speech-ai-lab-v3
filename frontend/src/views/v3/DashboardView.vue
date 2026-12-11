@@ -3,10 +3,11 @@ import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   BarChart3, Layers, SlidersHorizontal, Grid2x2, Target, RotateCcw,
-  Database, Box, Award, Scale, Zap, ShieldCheck, CheckCircle2, Play
+  Database, Box, Award, Scale, Zap, ShieldCheck, CheckCircle2, Play, Cpu
 } from 'lucide-vue-next'
 import { v3Api } from '../../api/v3'
 import EChart from '../../components/EChart.vue'
+import ResourceProfilePanel from '../../components/v3/ResourceProfilePanel.vue'
 
 const router = useRouter()
 const datasetVersions = computed<string[]>(() => {
@@ -14,7 +15,7 @@ const datasetVersions = computed<string[]>(() => {
   const ds = filters.value.dataset_id
   return [...new Set(vs.filter((v) => ds === 'all' || v.dataset_id === ds).map((v) => v.dataset_version))].sort()
 })
-const activeTab = ref<'overview' | 'models' | 'techniques' | 'combinations' | 'optimizer'>('overview')
+const activeTab = ref<'overview' | 'models' | 'techniques' | 'combinations' | 'optimizer' | 'resources'>('overview')
 const loading = ref(false)
 const data = ref<any | null>(null)
 const selectedCell = ref<any | null>(null)
@@ -238,10 +239,13 @@ onMounted(load)
       <button class="v3-tab" :class="{ active: activeTab === 'optimizer' }" @click="activeTab = 'optimizer'">
         <Target :size="15" /> Tìm giải pháp tối ưu
       </button>
+      <button class="v3-tab" data-testid="tab-resources" :class="{ active: activeTab === 'resources' }" @click="activeTab = 'resources'">
+        <Cpu :size="15" /> Tài nguyên (RAM/CPU)
+      </button>
     </div>
 
     <!-- Unified Filter Bar -->
-    <div class="v3-filter-bar">
+    <div v-if="activeTab !== 'resources'" class="v3-filter-bar">
       <div class="v3-filter-item">
         <label>Bộ dữ liệu</label>
         <select v-model="filters.dataset_id" class="v3-select" @change="load">
@@ -347,7 +351,9 @@ onMounted(load)
     </div>
 
     <!-- Empty state when no valid benchmark data exists (MD §5: never hardcode fake numbers) -->
-    <div v-if="data && !data.has_data" class="v3-card">
+    <ResourceProfilePanel v-if="activeTab === 'resources'" />
+
+    <div v-else-if="data && !data.has_data" class="v3-card">
       <div class="v3-empty" style="padding:48px 20px;">
         <Database :size="34" style="opacity:0.4;" />
         <h4>Chưa đủ dữ liệu Benchmark hợp lệ trong phạm vi bộ lọc</h4>

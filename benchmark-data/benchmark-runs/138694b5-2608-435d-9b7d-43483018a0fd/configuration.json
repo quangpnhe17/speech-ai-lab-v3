@@ -1,0 +1,46 @@
+{
+  "name": null,
+  "source": {
+    "type": "upload",
+    "id": "966317c1-b6f3-484c-a136-f8903b6a1b31",
+    "name": null,
+    "limit": null
+  },
+  "reference_text": "sân củ chi là nơi từng làm cho nhiều đội khách khóc dở mếu dở nhiều đêm băn khoăn trăn trở nhưng nghĩ hoài không ra xơ múi gì chỉ biết ngậm đắng nuốt cay với túi tiền cạn dần tại sao ca sĩ lại sợ già trong khi cái đẹp không nằm trong sự tươi mát và đây là một gợi ý lớn hãy nhìn vào các con số tăng trưởng",
+  "targets": [
+    {
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cpu",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "full",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 2.0,
+        "skip_silence": true
+      },
+      "extra": {}
+    },
+    {
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cuda",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "full",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 2.0,
+        "skip_silence": true
+      },
+      "extra": {}
+    }
+  ],
+  "repeats": 3,
+  "warmup_runs": 1,
+  "mode": "sequential",
+  "concurrency": 2,
+  "measure_cold_start": false,
+  "confirm_cloud": false
+}

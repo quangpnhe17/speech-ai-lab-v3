@@ -1,0 +1,59 @@
+{
+  "id": "23b9ca81-061b-4504-97c1-56406cb49505",
+  "created_at": "2026-12-09T09:33:02.488+00:00",
+  "status": "completed",
+  "name": "EXP-F2 live strategies on 4 min of continuous speech (replay 1x, GPU)",
+  "source": {
+    "type": "dataset",
+    "id": null,
+    "name": "vivos-50-concat",
+    "limit": null
+  },
+  "mode": "sequential",
+  "targets": [
+    "Endpoint (speech-driven)",
+    "Adaptive 10 s (V2)",
+    "Fixed 10 s (Phase-1-like)"
+  ],
+  "execution": "replay",
+  "repeats": 1,
+  "warmup_runs": 0,
+  "job_id": "33f09ea6-f3c8-4bc4-a6ff-96e1f9bf7edc",
+  "started_at": "2026-12-09T09:33:02.558+00:00",
+  "items": [
+    {
+      "id": "vivos_50_concat",
+      "name": "vivos_50_concat",
+      "duration_s": 233.282,
+      "has_reference": true
+    }
+  ],
+  "total_audio_s": 233.282,
+  "completed_at": "2026-12-09T09:44:43.140+00:00",
+  "summary": [
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|full|10.0|bs1#47fe9d",
+      "label": "Endpoint (speech-driven)",
+      "status": "completed",
+      "rtf": 0.0308,
+      "wer": 0.0624,
+      "cer": 0.0306
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|full|10.0|bs1#4ffc39",
+      "label": "Adaptive 10 s (V2)",
+      "status": "completed",
+      "rtf": 0.0196,
+      "wer": 0.0768,
+      "cer": 0.0368
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|full|10.0|bs1#ea401a",
+      "label": "Fixed 10 s (Phase-1-like)",
+      "status": "completed",
+      "rtf": 0.0182,
+      "wer": 0.0928,
+      "cer": 0.0475
+    }
+  ]
+}

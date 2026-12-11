@@ -7,6 +7,8 @@ import {
   Download, Trash2, BarChart2, Eye, X
 } from 'lucide-vue-next'
 import { v3Api } from '../../api/v3'
+import { benchmarkStatusBadge, benchmarkStatusLabel } from '../../utils/status'
+import { confirmDialog } from '../../composables/useConfirm'
 import BackButton from '../../components/v3/BackButton.vue'
 import AudioPlayButton from '../../components/v3/AudioPlayButton.vue'
 import { useAudioPlayer } from '../../composables/useAudioPlayer'
@@ -122,7 +124,13 @@ async function confirmAddSamples() {
 }
 
 async function removeSample(sampleId: string) {
-  if (!window.confirm('Loại mẫu này khỏi phiên bản mới của bộ dữ liệu? File âm thanh gốc vẫn được giữ nguyên.')) return
+  const s = (ds.value?.samples || []).find((x: any) => x.id === sampleId)
+  if (!(await confirmDialog({
+    title: 'Loại mẫu khỏi bộ dữ liệu?',
+    message: `"${s?.filename || sampleId}" sẽ không còn trong phiên bản mới của bộ dữ liệu. File âm thanh gốc và các phiên bản cũ vẫn được giữ nguyên.`,
+    confirmText: 'Loại mẫu',
+    tone: 'danger',
+  }))) return
   await v3Api.modifyDatasetSamples(ds.value.id, { remove_ids: [sampleId] })
   await load()
 }
@@ -137,7 +145,12 @@ async function handleClone() {
 }
 
 async function handleDelete() {
-  if (!window.confirm(`Xóa/lưu trữ bộ dữ liệu "${ds.value.name}"?`)) return
+  if (!(await confirmDialog({
+    title: `Lưu trữ bộ dữ liệu "${ds.value.name}"?`,
+    message: 'Bộ dữ liệu sẽ bị ẩn khỏi danh sách. File âm thanh, văn bản chuẩn và các phiên Benchmark lịch sử vẫn được bảo toàn.',
+    confirmText: 'Lưu trữ',
+    tone: 'danger',
+  }))) return
   await v3Api.deleteDataset(ds.value.id)
   router.push('/datasets')
 }
@@ -285,7 +298,7 @@ onMounted(load)
           <template v-if="ds.benchmarks.length">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
               <strong>{{ ds.benchmarks[0].code }}</strong>
-              <span class="v3-badge v3-badge-green">{{ ds.benchmarks[0].status }}</span>
+              <span class="v3-badge" :class="benchmarkStatusBadge(ds.benchmarks[0].status)">{{ benchmarkStatusLabel(ds.benchmarks[0].status) }}</span>
             </div>
             <div style="font-size:12.5px; color:var(--v3-text-secondary); margin-bottom:10px;">
               {{ formatDate(ds.benchmarks[0].created_at) }} • {{ ds.benchmarks[0].model_count }} mô hình • {{ ds.benchmarks[0].solution_count }} cấu hình
@@ -353,7 +366,7 @@ onMounted(load)
             <td>{{ b.model_count }} mô hình • {{ b.solution_count }} cấu hình</td>
             <td class="v3-num">{{ b.progress_pct }}%</td>
             <td class="v3-num v3-green-val">{{ b.best_wer != null ? `${b.best_wer}%` : '—' }}</td>
-            <td><span class="v3-badge v3-badge-green">{{ b.status }}</span></td>
+            <td><span class="v3-badge" :class="benchmarkStatusBadge(b.status)">{{ benchmarkStatusLabel(b.status) }}</span></td>
             <td style="display:flex; gap:6px;">
               <button class="v3-btn v3-btn-sm" @click="router.push(`/benchmarks/${b.id}`)">Xem</button>
               <a :href="v3Api.reportHtmlUrl(b.id, true)" class="v3-btn v3-btn-sm" style="text-decoration:none;">HTML Report</a>

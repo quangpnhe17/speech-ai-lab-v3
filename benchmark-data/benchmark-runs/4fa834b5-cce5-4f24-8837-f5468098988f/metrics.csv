@@ -1,0 +1,3 @@
+key,label,provider,device,precision,chunking,preprocessing,postprocessing,status,runs,successful,failed,wer_normalized,cer_normalized,wer_strict,cer_strict,substitutions,deletions,insertions,completeness,sentence_f1,comma_f1,repeated_ngrams,rtf,latency_mean_s,latency_p50_s,latency_p95_s,latency_count,ttft_mean_s,cold_start_load_s,process_cpu_avg,process_cpu_peak,rss_peak_mb,gpu_util_avg,vram_peak_mb,api_calls,cost_usd_total,cost_usd_per_audio_hour
+parakeet-ctc-0.6b-vi|cpu|fp32|full|10.0|bs1#626867,Endpoint,parakeet-ctc-0.6b-vi,cpu,fp32,full,none,overlap_align,skipped,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,
+parakeet-ctc-0.6b-vi|cpu|fp32|full|10.0|bs1#e6046b,Fixed 10 s,parakeet-ctc-0.6b-vi,cpu,fp32,full,none,overlap_align,skipped,0,0,0,,,,,,,,,,,,,,,,,,,,,,,,,,

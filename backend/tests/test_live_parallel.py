@@ -30,10 +30,11 @@ class _Fake(STTProvider):
         self.capabilities = Capabilities(buffered_streaming=True, cpu=True)
         self.text, self.delay, self.mode = text, delay, mode
         self.calls: list[tuple[float, float]] = []  # (start, end) wall times of each request
+        self.configured = True
         self._lock = threading.Lock()
 
     def is_configured(self):
-        return True, "test engine"
+        return (True, "test engine") if self.configured else (False, "no credentials (simulated)")
 
     def transcribe(self, audio, sr, options, cancel=None):
         t0 = time.perf_counter()
@@ -55,7 +56,9 @@ def engines(monkeypatch):
     fakes = {"fake-slow": _Fake("fake-slow", "cloud", "chậm", delay=1.0),
              "fake-fast": _Fake("fake-fast", "cloud", "nhanh", delay=0.05),
              "fake-raise": _Fake("fake-raise", "cloud", "", mode="raise"),
-             "fake-bug": _Fake("fake-bug", "cloud", "", mode="bug")}
+             "fake-bug": _Fake("fake-bug", "cloud", "", mode="bug"),
+             "fake-nocred": _Fake("fake-nocred", "cloud", "")}
+    fakes["fake-nocred"].configured = False  # never depend on the machine's real Gemini/AWS credentials
     reg.update(fakes)
     monkeypatch.setattr(get_settings(), "allow_cloud", True)
     yield fakes
@@ -153,7 +156,7 @@ def test_engines_run_concurrently_and_failures_stay_isolated(client, engines):
 
 
 def test_unconfigured_or_unconsented_engine_does_not_block_the_others(client, engines):
-    targets = [_fixed("fast", "fake-fast"), {"id": "gem", "provider": "gemini"}]
+    targets = [_fixed("fast", "fake-fast"), {"id": "gem", "provider": "fake-nocred"}]
     _, msgs, _ = _run(client, targets, _tone(4.0), realtime=False)
     ready = next(m for m in msgs if m["type"] == "ready")
     st = {t["id"]: t for t in ready["targets"]}

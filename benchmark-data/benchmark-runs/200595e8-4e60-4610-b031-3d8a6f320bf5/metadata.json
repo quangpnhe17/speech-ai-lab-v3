@@ -1,0 +1,44 @@
+{
+  "id": "200595e8-4e60-4610-b031-3d8a6f320bf5",
+  "created_at": "2026-12-09T06:04:28.709+00:00",
+  "status": "completed",
+  "name": "B4 VIVOS-long 30 min: Parakeet GPU vs CPU (full file)",
+  "source": {
+    "type": "dataset",
+    "id": null,
+    "name": "vivos-long",
+    "limit": null
+  },
+  "mode": "sequential",
+  "targets": [
+    "parakeet-ctc-0.6b-vi/cuda",
+    "parakeet-ctc-0.6b-vi/cpu"
+  ],
+  "repeats": 1,
+  "warmup_runs": 0,
+  "job_id": "8d4f18ee-2487-413b-a17e-37350469acac",
+  "started_at": "2026-12-09T06:11:03.287+00:00",
+  "items": [
+    {
+      "id": "vivos_long_30min",
+      "name": "vivos_long_30min",
+      "duration_s": 1804.851,
+      "has_reference": true
+    }
+  ],
+  "completed_at": "2026-12-09T06:13:38.632+00:00",
+  "summary": [
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|full|10.0|bs1",
+      "status": "completed",
+      "rtf": 0.0083,
+      "wer": 0.0918
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cpu|fp32|full|10.0|bs1",
+      "status": "completed",
+      "rtf": 0.0683,
+      "wer": 0.0918
+    }
+  ]
+}

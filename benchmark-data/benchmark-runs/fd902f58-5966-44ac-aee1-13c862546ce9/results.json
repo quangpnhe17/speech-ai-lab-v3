@@ -1,0 +1,1170 @@
+{
+  "run_id": "fd902f58-5966-44ac-aee1-13c862546ce9",
+  "mode": "sequential",
+  "items": [
+    {
+      "id": "vivos_test_0000",
+      "name": "vivos_test_0000",
+      "duration_s": 3.062,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0020",
+      "name": "vivos_test_0020",
+      "duration_s": 4.375,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0040",
+      "name": "vivos_test_0040",
+      "duration_s": 5.75,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0060",
+      "name": "vivos_test_0060",
+      "duration_s": 4.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0080",
+      "name": "vivos_test_0080",
+      "duration_s": 2.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0100",
+      "name": "vivos_test_0100",
+      "duration_s": 4.124,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0120",
+      "name": "vivos_test_0120",
+      "duration_s": 2.906,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0140",
+      "name": "vivos_test_0140",
+      "duration_s": 2.688,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0160",
+      "name": "vivos_test_0160",
+      "duration_s": 2.5,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0180",
+      "name": "vivos_test_0180",
+      "duration_s": 3.938,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0200",
+      "name": "vivos_test_0200",
+      "duration_s": 4.812,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0220",
+      "name": "vivos_test_0220",
+      "duration_s": 3.625,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0240",
+      "name": "vivos_test_0240",
+      "duration_s": 4.468,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0260",
+      "name": "vivos_test_0260",
+      "duration_s": 3.0,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0280",
+      "name": "vivos_test_0280",
+      "duration_s": 3.531,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0300",
+      "name": "vivos_test_0300",
+      "duration_s": 4.562,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0320",
+      "name": "vivos_test_0320",
+      "duration_s": 2.062,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0340",
+      "name": "vivos_test_0340",
+      "duration_s": 3.374,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0360",
+      "name": "vivos_test_0360",
+      "duration_s": 4.75,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0380",
+      "name": "vivos_test_0380",
+      "duration_s": 8.844,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0400",
+      "name": "vivos_test_0400",
+      "duration_s": 4.374,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0420",
+      "name": "vivos_test_0420",
+      "duration_s": 2.937,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0440",
+      "name": "vivos_test_0440",
+      "duration_s": 3.0,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0460",
+      "name": "vivos_test_0460",
+      "duration_s": 12.812,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0480",
+      "name": "vivos_test_0480",
+      "duration_s": 4.094,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0500",
+      "name": "vivos_test_0500",
+      "duration_s": 2.812,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0520",
+      "name": "vivos_test_0520",
+      "duration_s": 2.062,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0540",
+      "name": "vivos_test_0540",
+      "duration_s": 5.125,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0560",
+      "name": "vivos_test_0560",
+      "duration_s": 4.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0580",
+      "name": "vivos_test_0580",
+      "duration_s": 5.25,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0600",
+      "name": "vivos_test_0600",
+      "duration_s": 4.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0620",
+      "name": "vivos_test_0620",
+      "duration_s": 7.938,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0640",
+      "name": "vivos_test_0640",
+      "duration_s": 4.062,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0660",
+      "name": "vivos_test_0660",
+      "duration_s": 2.5,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0680",
+      "name": "vivos_test_0680",
+      "duration_s": 3.688,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0700",
+      "name": "vivos_test_0700",
+      "duration_s": 4.562,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0720",
+      "name": "vivos_test_0720",
+      "duration_s": 3.312,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0740",
+      "name": "vivos_test_0740",
+      "duration_s": 3.249,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0760",
+      "name": "vivos_test_0760",
+      "duration_s": 2.938,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0780",
+      "name": "vivos_test_0780",
+      "duration_s": 5.5,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0800",
+      "name": "vivos_test_0800",
+      "duration_s": 1.938,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0820",
+      "name": "vivos_test_0820",
+      "duration_s": 3.625,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0840",
+      "name": "vivos_test_0840",
+      "duration_s": 3.25,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0860",
+      "name": "vivos_test_0860",
+      "duration_s": 8.281,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0880",
+      "name": "vivos_test_0880",
+      "duration_s": 3.438,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0900",
+      "name": "vivos_test_0900",
+      "duration_s": 2.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0920",
+      "name": "vivos_test_0920",
+      "duration_s": 1.625,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0940",
+      "name": "vivos_test_0940",
+      "duration_s": 5.75,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0960",
+      "name": "vivos_test_0960",
+      "duration_s": 2.375,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0980",
+      "name": "vivos_test_0980",
+      "duration_s": 10.438,
+      "has_reference": true
+    }
+  ],
+  "targets": [
+    {
+      "target": {
+        "provider": "parakeet-ctc-0.6b-vi",
+        "device": "cuda",
+        "precision": "fp32",
+        "model": null,
+        "batch_size": 1,
+        "chunking": {
+          "strategy": "full",
+          "chunk_seconds": 10.0,
+          "overlap_seconds": 0.0,
+          "skip_silence": true
+        },
+        "extra": {}
+      },
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|full|10.0|bs1",
+      "runs": 50,
+      "successful": 50,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.0313,
+      "rtf_per_run": {
+        "count": 50,
+        "mean_s": 0.0367,
+        "min_s": 0.0131,
+        "max_s": 0.1135,
+        "p50_s": 0.0333,
+        "p95_s": 0.0641,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 50,
+        "mean_s": 0.1337,
+        "min_s": 0.111,
+        "max_s": 0.468,
+        "p50_s": 0.126,
+        "p95_s": 0.1435,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 50,
+        "mean_s": 0.134,
+        "min_s": 0.111,
+        "max_s": 0.469,
+        "p50_s": 0.1265,
+        "p95_s": 0.1445,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "time_to_first_transcript": {
+        "count": 50,
+        "mean_s": 0.1337,
+        "min_s": 0.111,
+        "max_s": 0.468,
+        "p50_s": 0.126,
+        "p95_s": 0.1435,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0.0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 31.955,
+      "resources": {
+        "process_cpu_avg": 778.2,
+        "process_cpu_peak": 909.1,
+        "process_cpu_avg_cores": 7.78,
+        "system_cpu_avg": 61.2,
+        "rss_avg_bytes": 6095268904,
+        "rss_peak_bytes": 6117011456,
+        "gpu_util_avg": 31.4,
+        "gpu_util_peak": 54,
+        "gpu_mem_used_peak_bytes": 2872602624,
+        "torch_cuda_peak_allocated_bytes": 2541821440,
+        "scope": "local backend process / local machine. For cloud providers this is the client only, NOT the provider's inference resources."
+      },
+      "cost": {
+        "usd_total": 0.0,
+        "usd_per_audio_hour": 0.0,
+        "basis": "no per-request API fee (self-hosted). Infrastructure cost is estimated separately in Cost Analysis.",
+        "source": null
+      },
+      "accuracy": {
+        "normalized": {
+          "wer": 0.0576,
+          "cer": 0.0278,
+          "substitutions": 28,
+          "deletions": 7,
+          "insertions": 1,
+          "ref_words": 625,
+          "completeness": 0.9888,
+          "scored_runs": 50
+        },
+        "strict": {
+          "wer": 0.2656,
+          "cer": 0.1039,
+          "substitutions": 96,
+          "deletions": 5,
+          "insertions": 65,
+          "ref_words": 625,
+          "completeness": 0.992,
+          "scored_runs": 50
+        },
+        "punctuation_first_item": {
+          "available": false,
+          "reason": "reference has no punctuation (e.g. VIVOS-style references)"
+        },
+        "method": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+        "aggregation": "corpus-level (sum of errors / sum of reference words over all scored runs)"
+      },
+      "status": "completed",
+      "cold_start": {
+        "happened": true,
+        "load_s": 9.964,
+        "metrics": {
+          "download_s": null,
+          "load_s": 9.7,
+          "last_load_at": 1796796579.0149882,
+          "import_s": 0.0,
+          "move_s": null,
+          "cuda_warmup_s": 0.26,
+          "evicted": []
+        },
+        "note": "model load measured separately; excluded from RTF"
+      },
+      "warmup": [
+        {
+          "item": "vivos_test_0000",
+          "ok": true,
+          "wall_s": 0.109,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0020",
+          "ok": true,
+          "wall_s": 0.109,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0040",
+          "ok": true,
+          "wall_s": 0.103,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0060",
+          "ok": true,
+          "wall_s": 0.109,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0080",
+          "ok": true,
+          "wall_s": 0.113,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0100",
+          "ok": true,
+          "wall_s": 0.13,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0120",
+          "ok": true,
+          "wall_s": 0.115,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0140",
+          "ok": true,
+          "wall_s": 0.121,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0160",
+          "ok": true,
+          "wall_s": 0.114,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0180",
+          "ok": true,
+          "wall_s": 0.113,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0200",
+          "ok": true,
+          "wall_s": 0.117,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0220",
+          "ok": true,
+          "wall_s": 0.112,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0240",
+          "ok": true,
+          "wall_s": 0.109,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0260",
+          "ok": true,
+          "wall_s": 0.115,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0280",
+          "ok": true,
+          "wall_s": 0.118,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0300",
+          "ok": true,
+          "wall_s": 0.125,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0320",
+          "ok": true,
+          "wall_s": 0.12,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0340",
+          "ok": true,
+          "wall_s": 0.131,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0360",
+          "ok": true,
+          "wall_s": 0.108,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0380",
+          "ok": true,
+          "wall_s": 0.126,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0400",
+          "ok": true,
+          "wall_s": 0.111,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0420",
+          "ok": true,
+          "wall_s": 0.112,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0440",
+          "ok": true,
+          "wall_s": 0.112,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0460",
+          "ok": true,
+          "wall_s": 0.146,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0480",
+          "ok": true,
+          "wall_s": 0.118,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0500",
+          "ok": true,
+          "wall_s": 0.121,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0520",
+          "ok": true,
+          "wall_s": 0.125,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0540",
+          "ok": true,
+          "wall_s": 0.104,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0560",
+          "ok": true,
+          "wall_s": 0.115,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0580",
+          "ok": true,
+          "wall_s": 0.112,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0600",
+          "ok": true,
+          "wall_s": 0.11,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0620",
+          "ok": true,
+          "wall_s": 0.118,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0640",
+          "ok": true,
+          "wall_s": 0.122,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0660",
+          "ok": true,
+          "wall_s": 0.107,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0680",
+          "ok": true,
+          "wall_s": 0.127,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0700",
+          "ok": true,
+          "wall_s": 0.129,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0720",
+          "ok": true,
+          "wall_s": 0.13,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0740",
+          "ok": true,
+          "wall_s": 0.136,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0760",
+          "ok": true,
+          "wall_s": 0.122,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0780",
+          "ok": true,
+          "wall_s": 0.116,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0800",
+          "ok": true,
+          "wall_s": 0.122,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0820",
+          "ok": true,
+          "wall_s": 0.178,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0840",
+          "ok": true,
+          "wall_s": 0.15,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0860",
+          "ok": true,
+          "wall_s": 0.128,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0880",
+          "ok": true,
+          "wall_s": 0.134,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0900",
+          "ok": true,
+          "wall_s": 0.127,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0920",
+          "ok": true,
+          "wall_s": 0.125,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0940",
+          "ok": true,
+          "wall_s": 0.117,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0960",
+          "ok": true,
+          "wall_s": 0.116,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0980",
+          "ok": true,
+          "wall_s": 0.146,
+          "error": null
+        }
+      ],
+      "concurrency": null,
+      "error": null
+    },
+    {
+      "target": {
+        "provider": "phowhisper",
+        "device": "cuda",
+        "precision": "fp16",
+        "model": null,
+        "batch_size": 1,
+        "chunking": {
+          "strategy": "full",
+          "chunk_seconds": 10.0,
+          "overlap_seconds": 0.0,
+          "skip_silence": true
+        },
+        "extra": {}
+      },
+      "key": "phowhisper|cuda|fp16|full|10.0|bs1",
+      "runs": 50,
+      "successful": 50,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.1549,
+      "rtf_per_run": {
+        "count": 50,
+        "mean_s": 0.1635,
+        "min_s": 0.0838,
+        "max_s": 0.25,
+        "p50_s": 0.1622,
+        "p95_s": 0.2294,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 50,
+        "mean_s": 0.662,
+        "min_s": 0.223,
+        "max_s": 1.262,
+        "p50_s": 0.604,
+        "p95_s": 1.1827,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 50,
+        "mean_s": 0.6624,
+        "min_s": 0.223,
+        "max_s": 1.262,
+        "p50_s": 0.6045,
+        "p95_s": 1.1827,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "time_to_first_transcript": {
+        "count": 50,
+        "mean_s": 0.662,
+        "min_s": 0.223,
+        "max_s": 1.262,
+        "p50_s": 0.604,
+        "p95_s": 1.1827,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0.0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 6.456,
+      "resources": {
+        "process_cpu_avg": 291.4,
+        "process_cpu_peak": 720.6,
+        "process_cpu_avg_cores": 2.91,
+        "system_cpu_avg": 25.5,
+        "rss_avg_bytes": 6329154764,
+        "rss_peak_bytes": 6338166784,
+        "gpu_util_avg": 45.2,
+        "gpu_util_peak": 58,
+        "gpu_mem_used_peak_bytes": 1127772160,
+        "torch_cuda_peak_allocated_bytes": 823382528,
+        "scope": "local backend process / local machine. For cloud providers this is the client only, NOT the provider's inference resources."
+      },
+      "cost": {
+        "usd_total": 0.0,
+        "usd_per_audio_hour": 0.0,
+        "basis": "no per-request API fee (self-hosted). Infrastructure cost is estimated separately in Cost Analysis.",
+        "source": null
+      },
+      "accuracy": {
+        "normalized": {
+          "wer": 0.0064,
+          "cer": 0.0045,
+          "substitutions": 3,
+          "deletions": 1,
+          "insertions": 0,
+          "ref_words": 625,
+          "completeness": 0.9984,
+          "scored_runs": 50
+        },
+        "strict": {
+          "wer": 0.0864,
+          "cer": 0.042,
+          "substitutions": 3,
+          "deletions": 1,
+          "insertions": 50,
+          "ref_words": 625,
+          "completeness": 0.9984,
+          "scored_runs": 50
+        },
+        "punctuation_first_item": {
+          "available": false,
+          "reason": "reference has no punctuation (e.g. VIVOS-style references)"
+        },
+        "method": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+        "aggregation": "corpus-level (sum of errors / sum of reference words over all scored runs)"
+      },
+      "status": "completed",
+      "cold_start": {
+        "happened": true,
+        "load_s": 5.342,
+        "metrics": {
+          "load_s": 4.77,
+          "evicted": [
+            "parakeet-ctc-0.6b-vi"
+          ]
+        },
+        "note": "model load measured separately; excluded from RTF"
+      },
+      "warmup": [
+        {
+          "item": "vivos_test_0000",
+          "ok": true,
+          "wall_s": 1.134,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0020",
+          "ok": true,
+          "wall_s": 0.597,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0040",
+          "ok": true,
+          "wall_s": 0.674,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0060",
+          "ok": true,
+          "wall_s": 0.772,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0080",
+          "ok": true,
+          "wall_s": 0.397,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0100",
+          "ok": true,
+          "wall_s": 0.745,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0120",
+          "ok": true,
+          "wall_s": 0.513,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0140",
+          "ok": true,
+          "wall_s": 0.415,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0160",
+          "ok": true,
+          "wall_s": 0.384,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0180",
+          "ok": true,
+          "wall_s": 0.561,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0200",
+          "ok": true,
+          "wall_s": 0.781,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0220",
+          "ok": true,
+          "wall_s": 0.446,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0240",
+          "ok": true,
+          "wall_s": 0.861,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0260",
+          "ok": true,
+          "wall_s": 0.475,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0280",
+          "ok": true,
+          "wall_s": 0.606,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0300",
+          "ok": true,
+          "wall_s": 0.969,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0320",
+          "ok": true,
+          "wall_s": 0.353,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0340",
+          "ok": true,
+          "wall_s": 0.692,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0360",
+          "ok": true,
+          "wall_s": 0.398,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0380",
+          "ok": true,
+          "wall_s": 1.146,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0400",
+          "ok": true,
+          "wall_s": 0.543,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0420",
+          "ok": true,
+          "wall_s": 0.688,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0440",
+          "ok": true,
+          "wall_s": 0.506,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0460",
+          "ok": true,
+          "wall_s": 1.197,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0480",
+          "ok": true,
+          "wall_s": 0.536,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0500",
+          "ok": true,
+          "wall_s": 0.44,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0520",
+          "ok": true,
+          "wall_s": 0.222,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0540",
+          "ok": true,
+          "wall_s": 0.806,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0560",
+          "ok": true,
+          "wall_s": 0.75,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0580",
+          "ok": true,
+          "wall_s": 0.636,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0600",
+          "ok": true,
+          "wall_s": 0.548,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0620",
+          "ok": true,
+          "wall_s": 0.933,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0640",
+          "ok": true,
+          "wall_s": 0.661,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0660",
+          "ok": true,
+          "wall_s": 0.479,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0680",
+          "ok": true,
+          "wall_s": 0.514,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0700",
+          "ok": true,
+          "wall_s": 0.597,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0720",
+          "ok": true,
+          "wall_s": 0.461,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0740",
+          "ok": true,
+          "wall_s": 0.67,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0760",
+          "ok": true,
+          "wall_s": 0.469,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0780",
+          "ok": true,
+          "wall_s": 0.998,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0800",
+          "ok": true,
+          "wall_s": 0.494,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0820",
+          "ok": true,
+          "wall_s": 0.599,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0840",
+          "ok": true,
+          "wall_s": 0.59,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0860",
+          "ok": true,
+          "wall_s": 1.192,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0880",
+          "ok": true,
+          "wall_s": 0.418,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0900",
+          "ok": true,
+          "wall_s": 0.373,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0920",
+          "ok": true,
+          "wall_s": 0.301,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0940",
+          "ok": true,
+          "wall_s": 0.771,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0960",
+          "ok": true,
+          "wall_s": 0.422,
+          "error": null
+        },
+        {
+          "item": "vivos_test_0980",
+          "ok": true,
+          "wall_s": 1.296,
+          "error": null
+        }
+      ],
+      "concurrency": null,
+      "error": null
+    }
+  ],
+  "reference_text": null,
+  "completed_at": "2026-12-09T06:11:03.210+00:00",
+  "contention_warning": null
+}

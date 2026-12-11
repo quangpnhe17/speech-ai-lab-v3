@@ -1,0 +1,46 @@
+{
+  "name": "B2 VIVOS-50: Parakeet vs PhoWhisper-small (GPU)",
+  "source": {
+    "type": "dataset",
+    "id": null,
+    "name": "vivos-test",
+    "limit": null
+  },
+  "reference_text": null,
+  "targets": [
+    {
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cuda",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "full",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 0.0,
+        "skip_silence": true
+      },
+      "extra": {}
+    },
+    {
+      "provider": "phowhisper",
+      "device": "cuda",
+      "precision": "fp16",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "full",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 0.0,
+        "skip_silence": true
+      },
+      "extra": {}
+    }
+  ],
+  "repeats": 1,
+  "warmup_runs": 1,
+  "mode": "sequential",
+  "concurrency": 1,
+  "measure_cold_start": true,
+  "confirm_cloud": false
+}

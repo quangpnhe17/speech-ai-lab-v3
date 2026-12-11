@@ -1,0 +1,130 @@
+{
+  "run_id": "9af04d48-d782-4757-9c59-f67e3b749955",
+  "mode": "sequential",
+  "items": [
+    {
+      "id": "8ae8df72-418b-43a1-8608-ab4d26ad7d46",
+      "name": "Tiet Sinh1.mp3",
+      "duration_s": 15.0,
+      "has_reference": false
+    }
+  ],
+  "targets": [
+    {
+      "target": {
+        "provider": "parakeet-ctc-0.6b-vi",
+        "device": "cpu",
+        "precision": "fp32",
+        "model": null,
+        "batch_size": 1,
+        "chunking": {
+          "strategy": "full",
+          "chunk_seconds": 10.0,
+          "overlap_seconds": 2.0,
+          "skip_silence": true
+        },
+        "extra": {}
+      },
+      "key": "parakeet-ctc-0.6b-vi|cpu|fp32|full|10.0|bs1",
+      "runs": 3,
+      "successful": 3,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.0812,
+      "rtf_per_run": {
+        "count": 3,
+        "mean_s": 0.0812,
+        "min_s": 0.0801,
+        "max_s": 0.0821,
+        "p50_s": 0.0815,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 3,
+        "mean_s": 1.2187,
+        "min_s": 1.202,
+        "max_s": 1.231,
+        "p50_s": 1.223,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 3,
+        "mean_s": 1.219,
+        "min_s": 1.202,
+        "max_s": 1.231,
+        "p50_s": 1.224,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "time_to_first_transcript": {
+        "count": 3,
+        "mean_s": 1.2187,
+        "min_s": 1.202,
+        "max_s": 1.231,
+        "p50_s": 1.223,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0.0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 12.309,
+      "resources": {
+        "process_cpu_avg": 781.3,
+        "process_cpu_peak": 809.4,
+        "process_cpu_avg_cores": 7.81,
+        "system_cpu_avg": 44.8,
+        "rss_avg_bytes": 2984263224,
+        "rss_peak_bytes": 2985218048,
+        "gpu_util_avg": 0.0,
+        "gpu_util_peak": 0,
+        "gpu_mem_used_peak_bytes": 282619904,
+        "torch_cuda_peak_allocated_bytes": 8519680,
+        "scope": "local backend process / local machine. For cloud providers this is the client only, NOT the provider's inference resources."
+      },
+      "cost": {
+        "usd_total": 0.0,
+        "usd_per_audio_hour": 0.0,
+        "basis": "no per-request API fee (self-hosted). Infrastructure cost is estimated separately in Cost Analysis.",
+        "source": null
+      },
+      "accuracy": {
+        "available": false,
+        "reason": "No reference transcript: WER/CER = N/A. Model outputs are never used as ground truth."
+      },
+      "status": "completed",
+      "cold_start": {
+        "happened": false,
+        "load_s": 0.0,
+        "metrics": {
+          "download_s": null,
+          "load_s": 10.02,
+          "last_load_at": 1796797221.303376,
+          "import_s": 0.0,
+          "move_s": 0.52,
+          "cuda_warmup_s": null,
+          "evicted": []
+        },
+        "note": "model load measured separately; excluded from RTF"
+      },
+      "warmup": [
+        {
+          "item": "8ae8df72-418b-43a1-8608-ab4d26ad7d46",
+          "ok": true,
+          "wall_s": 2.235,
+          "error": null
+        }
+      ],
+      "concurrency": null,
+      "error": null
+    }
+  ],
+  "reference_text": null,
+  "completed_at": "2026-12-09T06:57:42.691+00:00",
+  "contention_warning": null
+}

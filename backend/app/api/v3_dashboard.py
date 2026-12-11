@@ -41,3 +41,9 @@ def get_dashboard(
         infra=infra,
         goal=goal,
     )
+
+
+@router.get("/resources")
+def get_resource_profile(w_acc: float = 0.4, w_ram: float = 0.3, w_time: float = 0.3) -> dict[str, Any]:
+    from app.services import resource_profile
+    return resource_profile.get_resource_profile(w_acc, w_ram, w_time)

@@ -1,0 +1,50 @@
+{
+  "id": "99a7b394-a33f-44dc-8460-0f304a84ddbc",
+  "created_at": "2026-12-09T10:15:50.883+00:00",
+  "status": "completed",
+  "name": "e2e replay",
+  "source": {
+    "type": "dataset",
+    "id": null,
+    "name": "vivos-test",
+    "limit": 1
+  },
+  "mode": "sequential",
+  "targets": [
+    "Endpoint",
+    "Fixed 10 s"
+  ],
+  "execution": "replay",
+  "repeats": 1,
+  "warmup_runs": 0,
+  "job_id": "395449bd-841f-441a-a9a7-99e1c962c425",
+  "started_at": "2026-12-09T10:15:50.979+00:00",
+  "items": [
+    {
+      "id": "vivos_test_0000",
+      "name": "vivos_test_0000",
+      "duration_s": 3.062,
+      "has_reference": true
+    }
+  ],
+  "total_audio_s": 3.062,
+  "completed_at": "2026-12-09T10:15:55.990+00:00",
+  "summary": [
+    {
+      "key": "parakeet-ctc-0.6b-vi|cpu|fp32|full|10.0|bs1#626867",
+      "label": "Endpoint",
+      "status": "completed",
+      "rtf": 0.3112,
+      "wer": 0.1538,
+      "cer": 0.0556
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cpu|fp32|full|10.0|bs1#e6046b",
+      "label": "Fixed 10 s",
+      "status": "completed",
+      "rtf": 0.2956,
+      "wer": 0.1538,
+      "cer": 0.0556
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "name": "B5 VIVOS-long 30 min: chunking strategies (GPU)",
+  "source": {
+    "type": "dataset",
+    "id": null,
+    "name": "vivos-long",
+    "limit": null
+  },
+  "reference_text": null,
+  "targets": [
+    {
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cuda",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "fixed",
+        "chunk_seconds": 5.0,
+        "overlap_seconds": 0.0,
+        "skip_silence": true
+      },
+      "extra": {}
+    },
+    {
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cuda",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "fixed",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 0.0,
+        "skip_silence": true
+      },
+      "extra": {}
+    },
+    {
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cuda",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "fixed",
+        "chunk_seconds": 20.0,
+        "overlap_seconds": 0.0,
+        "skip_silence": true
+      },
+      "extra": {}
+    },
+    {
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cuda",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "fixed",
+        "chunk_seconds": 30.0,
+        "overlap_seconds": 0.0,
+        "skip_silence": true
+      },
+      "extra": {}
+    },
+    {
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cuda",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "overlap",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 2.0,
+        "skip_silence": true
+      },
+      "extra": {}
+    },
+    {
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cuda",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "vad",
+        "chunk_seconds": 10.0,
+        "overlap_seconds": 0.0,
+        "skip_silence": true
+      },
+      "extra": {}
+    },
+    {
+      "provider": "parakeet-ctc-0.6b-vi",
+      "device": "cuda",
+      "precision": "fp32",
+      "model": null,
+      "batch_size": 1,
+      "chunking": {
+        "strategy": "vad",
+        "chunk_seconds": 20.0,
+        "overlap_seconds": 0.0,
+        "skip_silence": true
+      },
+      "extra": {}
+    }
+  ],
+  "repeats": 1,
+  "warmup_runs": 0,
+  "mode": "sequential",
+  "concurrency": 1,
+  "measure_cold_start": false,
+  "confirm_cloud": false
+}

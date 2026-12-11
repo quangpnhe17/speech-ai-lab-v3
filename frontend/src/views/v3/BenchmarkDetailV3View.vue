@@ -6,6 +6,8 @@ import {
   BarChart2, ListMusic, FileText, AlertTriangle, CheckCircle2
 } from 'lucide-vue-next'
 import { v3Api } from '../../api/v3'
+import { benchmarkStatusBadge, benchmarkStatusLabel } from '../../utils/status'
+import { confirmDialog } from '../../composables/useConfirm'
 import BackButton from '../../components/v3/BackButton.vue'
 import InlineDiffView from '../../components/v3/InlineDiffView.vue'
 
@@ -18,10 +20,6 @@ const itemSearch = ref('')
 const error = ref('')
 let pollHandle: number | null = null
 
-function runStatusLabel(st: string): string {
-  return ({ queued: 'Đang chờ', running: 'Đang chạy', paused: 'Tạm dừng', aggregating: 'Đang tổng hợp',
-    completed: 'Hoàn tất', partial: 'Hoàn tất một phần', failed: 'Thất bại', cancelled: 'Đã hủy' } as Record<string, string>)[st] || st
-}
 function itemStatusLabel(st: string): string {
   return ({ pending: 'Chờ', running: 'Đang chạy', success: 'Thành công', reused: 'Tái sử dụng', failed: 'Lỗi',
     cancelled: 'Đã hủy' } as Record<string, string>)[st] || st
@@ -60,7 +58,13 @@ async function load() {
 async function doAction(action: 'pause' | 'resume' | 'cancel' | 'retry') {
   error.value = ''
   try {
-    if (action === 'cancel' && !window.confirm('Hủy phiên Benchmark đang chạy?')) return
+    if (action === 'cancel' && !(await confirmDialog({
+      title: `Hủy phiên Benchmark ${bm.value?.code || ''}?`,
+      message: 'Các lượt chưa chạy sẽ bị hủy. Kết quả đã hoàn tất vẫn được lưu và có thể tái sử dụng ở phiên sau.',
+      confirmText: 'Hủy phiên',
+      cancelText: 'Tiếp tục chạy',
+      tone: 'danger',
+    }))) return
     if (action === 'pause') bm.value = await v3Api.pauseBenchmark(runId.value)
     else if (action === 'resume') bm.value = await v3Api.resumeBenchmark(runId.value)
     else if (action === 'cancel') bm.value = await v3Api.cancelBenchmark(runId.value)
@@ -89,8 +93,8 @@ onUnmounted(() => {
       <div>
         <div style="display:flex; align-items:center; gap:10px;">
           <h1 class="v3-page-title" style="margin:0;">Benchmark {{ bm.code }}</h1>
-          <span class="v3-badge" :class="bm.status === 'completed' ? 'v3-badge-green' : bm.status === 'failed' ? 'v3-badge-red' : 'v3-badge-amber'">
-            {{ runStatusLabel(bm.status) }}
+          <span class="v3-badge" :class="benchmarkStatusBadge(bm.status)">
+            {{ benchmarkStatusLabel(bm.status) }}
           </span>
         </div>
         <p class="v3-page-sub">

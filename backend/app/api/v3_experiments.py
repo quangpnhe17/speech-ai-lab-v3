@@ -62,24 +62,43 @@ async def upload_audio_sample(
     accent: str = Form("unknown"),
     environment: str = Form("unknown"),
 ) -> dict[str, Any]:
+    import asyncio
+
+    from app.audio.ffmpeg import ALLOWED_EXTENSIONS
+    from app.core.config import get_settings
+    from app.services.transcription import validate_and_normalize
+
     if not file.filename:
         raise BadRequestError("Thiếu tên file âm thanh.")
-    ext = Path(file.filename).suffix.lower()
-    if ext not in (".wav", ".mp3", ".m4a", ".flac", ".ogg", ".webm", ".opus"):
-        raise BadRequestError(f"Định dạng '{ext}' chưa được hỗ trợ. Hỗ trợ: WAV, MP3, M4A, FLAC, OGG, WEBM.")
-    uid, udir = store.new_entity("uploads")
+    name = store.safe_filename(file.filename, "audio")
+    ext = Path(name).suffix.lower()
+    if ext not in ALLOWED_EXTENSIONS:
+        raise BadRequestError(f"Định dạng '{ext or '(không rõ)'}' chưa được hỗ trợ. "
+                              "Hỗ trợ: WAV, MP3, M4A, FLAC, OGG, OPUS, WEBM.")
+    store.check_storage_quota()
+    s = get_settings()
+    uid = store.new_id()
+    udir = store.entity_dir("uploads", uid, create=True)
     orig_path = udir / f"original{ext}"
-    data = await file.read()
-    if not data:
-        raise BadRequestError("File âm thanh rỗng.")
-    orig_path.write_bytes(data)
-    info = probe_audio(orig_path).to_dict()
-    norm_path = udir / "normalized.16k.wav"
-    decode_to_wav(orig_path, norm_path)
+    size, limit = 0, s.max_upload_mb * 1024 * 1024
+    try:
+        with open(orig_path, "wb") as f:
+            while chunk := await file.read(1 << 20):  # stream to disk: constant memory for large files
+                size += len(chunk)
+                if size > limit:
+                    raise BadRequestError(f"File vượt quá giới hạn {s.max_upload_mb} MB.")
+                f.write(chunk)
+        if size == 0:
+            raise BadRequestError("File âm thanh rỗng.")
+        # probe + duration limit + decode once to 16 kHz mono WAV (same path as the V2 uploader)
+        info, norm_path, _ = await asyncio.to_thread(validate_and_normalize, orig_path, udir)
+    except Exception:
+        await asyncio.to_thread(store.delete_entity, "uploads", uid)  # never leave half-written uploads
+        raise
     sample = experiments.register_audio_sample(
         source_type="upload",
         source_ref_id=uid,
-        filename=file.filename,
+        filename=name,
         original_path=str(orig_path),
         normalized_path=str(norm_path),
         duration_s=float(info.get("duration_s") or 0.0),
@@ -156,6 +175,38 @@ def stream_audio_file(sample_id: str):
         if cand and Path(cand).exists():
             return FileResponse(cand, filename=row["filename"], media_type="audio/wav")
     raise NotFoundError("File âm thanh không tồn tại trên ổ đĩa.")
+
+
+_QUALITY_CACHE: dict[tuple[str, float], dict[str, Any]] = {}
+
+
+@router.get("/audio/{sample_id}/quality")
+def audio_quality(sample_id: str) -> dict[str, Any]:
+    """Post-recording quality report of the captured audio: level, clipping, noise, speech ratio, verdict,
+    issues + suggestions, waveform envelope and speech regions (see app/audio/quality.py)."""
+    from app.audio.io import read_all
+    from app.audio.quality import assess
+
+    with get_conn() as conn:
+        row = conn.execute(
+            "SELECT normalized_path, original_path, sample_rate FROM audio_samples WHERE id = ?", (sample_id,)
+        ).fetchone()
+    if not row:
+        raise NotFoundError(f"Không tìm thấy mẫu âm thanh '{sample_id}'.")
+    path = next((Path(c) for c in (row["normalized_path"], row["original_path"]) if c and Path(c).exists()), None)
+    if path is None:
+        raise NotFoundError("File âm thanh không tồn tại trên ổ đĩa.")
+    key = (sample_id, path.stat().st_mtime)
+    if key not in _QUALITY_CACHE:
+        orig_sr = None
+        try:
+            if row["original_path"] and Path(row["original_path"]).exists():
+                orig_sr = int(probe_audio(Path(row["original_path"])).to_dict().get("sample_rate") or 0) or None
+        except Exception:  # noqa: BLE001 - probing the original is informative only
+            orig_sr = None
+        samples, sr = read_all(path)
+        _QUALITY_CACHE[key] = {"audio_sample_id": sample_id, **assess(samples, sr, original_sample_rate=orig_sr)}
+    return _QUALITY_CACHE[key]
 
 
 @router.post("/audio/{sample_id}/reference")

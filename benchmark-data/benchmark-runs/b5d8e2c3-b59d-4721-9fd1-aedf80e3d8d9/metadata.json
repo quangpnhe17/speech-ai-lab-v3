@@ -1,0 +1,104 @@
+{
+  "id": "b5d8e2c3-b59d-4721-9fd1-aedf80e3d8d9",
+  "created_at": "2026-12-09T09:26:21.266+00:00",
+  "status": "completed",
+  "name": "EXP-B1 segmentation (VIVOS-long 30 min, GPU)",
+  "source": {
+    "type": "dataset",
+    "id": null,
+    "name": "vivos-long",
+    "limit": null
+  },
+  "mode": "sequential",
+  "targets": [
+    "Fixed 10 s",
+    "Adaptive 10 s (V2 live)",
+    "V2 'vad' 10 s (3 s window)",
+    "Overlap 10/2 s",
+    "Silence 4-25 s",
+    "Silero VAD 4-25 s",
+    "Hybrid Silero +1 s overlap",
+    "Full file"
+  ],
+  "execution": "file",
+  "repeats": 1,
+  "warmup_runs": 0,
+  "job_id": "e5905348-1ae3-478d-858b-a50ed90fb98c",
+  "started_at": "2026-12-09T09:26:21.485+00:00",
+  "items": [
+    {
+      "id": "vivos_long_30min",
+      "name": "vivos_long_30min",
+      "duration_s": 1804.851,
+      "has_reference": true
+    }
+  ],
+  "total_audio_s": 1804.851,
+  "completed_at": "2026-12-09T09:30:34.250+00:00",
+  "summary": [
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|fixed|10.0|bs1#451a94",
+      "label": "Fixed 10 s",
+      "status": "completed",
+      "rtf": 0.0135,
+      "wer": 0.1158,
+      "cer": 0.0688
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|adaptive|10.0|bs1#4a7027",
+      "label": "Adaptive 10 s (V2 live)",
+      "status": "completed",
+      "rtf": 0.0149,
+      "wer": 0.0866,
+      "cer": 0.0461
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|vad|10.0|bs1#d46b58",
+      "label": "V2 'vad' 10 s (3 s window)",
+      "status": "completed",
+      "rtf": 0.0161,
+      "wer": 0.0784,
+      "cer": 0.0406
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|overlap|10.0|bs1#d7e1ba",
+      "label": "Overlap 10/2 s",
+      "status": "completed",
+      "rtf": 0.0165,
+      "wer": 0.0996,
+      "cer": 0.0554
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|silence|10.0|bs1#3c24a0",
+      "label": "Silence 4-25 s",
+      "status": "completed",
+      "rtf": 0.0117,
+      "wer": 0.0839,
+      "cer": 0.0421
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|silero_vad|10.0|bs1#eb791a",
+      "label": "Silero VAD 4-25 s",
+      "status": "completed",
+      "rtf": 0.0227,
+      "wer": 0.0843,
+      "cer": 0.0416
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|hybrid|10.0|bs1#87bc75",
+      "label": "Hybrid Silero +1 s overlap",
+      "status": "completed",
+      "rtf": 0.0222,
+      "wer": 0.0843,
+      "cer": 0.0416
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|full|10.0|bs1#a2bb2c",
+      "label": "Full file",
+      "status": "completed",
+      "rtf": 0.0095,
+      "wer": 0.0918,
+      "cer": 0.0461
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "3d1a6152-c560-414d-9e83-94338b2f917e",
+  "created_at": "2026-12-09T04:42:57.405+00:00",
+  "status": "completed",
+  "name": null,
+  "source": {
+    "type": "upload",
+    "id": "cd39369e-a26f-4495-97b7-d264326ca084",
+    "name": null,
+    "limit": null
+  },
+  "mode": "sequential",
+  "targets": [
+    "parakeet-ctc-0.6b-vi/cpu",
+    "parakeet-ctc-0.6b-vi/cuda"
+  ],
+  "repeats": 3,
+  "warmup_runs": 1,
+  "job_id": "5f906780-fbc7-43af-b710-3c235c19163b",
+  "started_at": "2026-12-09T04:42:57.520+00:00",
+  "items": [
+    {
+      "id": "cd39369e-a26f-4495-97b7-d264326ca084",
+      "name": "sample.mp3",
+      "duration_s": 32.369,
+      "has_reference": true
+    }
+  ],
+  "completed_at": "2026-12-09T04:43:10.627+00:00",
+  "summary": [
+    {
+      "key": "parakeet-ctc-0.6b-vi|cpu|fp32|full|10.0|bs1",
+      "status": "completed",
+      "rtf": 0.0801,
+      "wer": 0.1528
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|full|10.0|bs1",
+      "status": "completed",
+      "rtf": 0.0079,
+      "wer": 0.1528
+    }
+  ]
+}

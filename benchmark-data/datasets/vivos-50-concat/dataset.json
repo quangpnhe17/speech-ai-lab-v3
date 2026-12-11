@@ -1,0 +1,7 @@
+{
+  "source": "VIVOS test (50-item subset) concatenated with 0.4 s silence",
+  "license": "CC-BY-NC-SA-4.0",
+  "in_parakeet_training": false,
+  "category": "read_speech",
+  "notes": "Synthetic continuous audio; text_pnc from the corpus mirror (punctuation origin not verified)."
+}

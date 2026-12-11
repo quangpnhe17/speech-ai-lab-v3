@@ -1,0 +1,79 @@
+{
+  "id": "833a2770-e737-43e1-bf76-0cfa924f2925",
+  "created_at": "2026-12-09T06:04:28.966+00:00",
+  "status": "completed",
+  "name": "B5 VIVOS-long 30 min: chunking strategies (GPU)",
+  "source": {
+    "type": "dataset",
+    "id": null,
+    "name": "vivos-long",
+    "limit": null
+  },
+  "mode": "sequential",
+  "targets": [
+    "parakeet-ctc-0.6b-vi/cuda",
+    "parakeet-ctc-0.6b-vi/cuda",
+    "parakeet-ctc-0.6b-vi/cuda",
+    "parakeet-ctc-0.6b-vi/cuda",
+    "parakeet-ctc-0.6b-vi/cuda",
+    "parakeet-ctc-0.6b-vi/cuda",
+    "parakeet-ctc-0.6b-vi/cuda"
+  ],
+  "repeats": 1,
+  "warmup_runs": 0,
+  "job_id": "35925573-20fe-4f14-be64-5bc04f292b4e",
+  "started_at": "2026-12-09T06:13:38.689+00:00",
+  "items": [
+    {
+      "id": "vivos_long_30min",
+      "name": "vivos_long_30min",
+      "duration_s": 1804.851,
+      "has_reference": true
+    }
+  ],
+  "completed_at": "2026-12-09T06:16:41.948+00:00",
+  "summary": [
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|fixed|5.0|bs1",
+      "status": "completed",
+      "rtf": 0.0264,
+      "wer": 0.1288
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|fixed|10.0|bs1",
+      "status": "completed",
+      "rtf": 0.0132,
+      "wer": 0.1158
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|fixed|20.0|bs1",
+      "status": "completed",
+      "rtf": 0.0092,
+      "wer": 0.1038
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|fixed|30.0|bs1",
+      "status": "completed",
+      "rtf": 0.008,
+      "wer": 0.0988
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|overlap|10.0|bs1",
+      "status": "completed",
+      "rtf": 0.0174,
+      "wer": 0.0996
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|vad|10.0|bs1",
+      "status": "completed",
+      "rtf": 0.0163,
+      "wer": 0.0784
+    },
+    {
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|vad|20.0|bs1",
+      "status": "completed",
+      "rtf": 0.0102,
+      "wer": 0.0843
+    }
+  ]
+}

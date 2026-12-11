@@ -1,0 +1,350 @@
+{
+  "run_id": "7939cbc7-2a49-4e48-b697-bb26f102c99b",
+  "mode": "sequential",
+  "items": [
+    {
+      "id": "781ed731-9bfb-4917-82a4-1308b36d44b2",
+      "name": "Tiet Sinh1.mp3",
+      "duration_s": 15.0,
+      "has_reference": false
+    }
+  ],
+  "targets": [
+    {
+      "target": {
+        "provider": "parakeet-ctc-0.6b-vi",
+        "device": "cpu",
+        "precision": "fp32",
+        "model": null,
+        "batch_size": 1,
+        "chunking": {
+          "strategy": "full",
+          "chunk_seconds": 10.0,
+          "overlap_seconds": 2.0,
+          "skip_silence": true
+        },
+        "extra": {}
+      },
+      "key": "parakeet-ctc-0.6b-vi|cpu|fp32|full|10.0|bs1",
+      "runs": 3,
+      "successful": 3,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.0743,
+      "rtf_per_run": {
+        "count": 3,
+        "mean_s": 0.0743,
+        "min_s": 0.0739,
+        "max_s": 0.075,
+        "p50_s": 0.0739,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 3,
+        "mean_s": 1.114,
+        "min_s": 1.108,
+        "max_s": 1.126,
+        "p50_s": 1.108,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 3,
+        "mean_s": 1.1143,
+        "min_s": 1.108,
+        "max_s": 1.126,
+        "p50_s": 1.109,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "time_to_first_transcript": {
+        "count": 3,
+        "mean_s": 1.114,
+        "min_s": 1.108,
+        "max_s": 1.126,
+        "p50_s": 1.108,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0.0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 13.465,
+      "resources": {
+        "process_cpu_avg": 802.6,
+        "process_cpu_peak": 930.9,
+        "process_cpu_avg_cores": 8.03,
+        "system_cpu_avg": 39.1,
+        "rss_avg_bytes": 8400175558,
+        "rss_peak_bytes": 8400531456,
+        "gpu_util_avg": 0.0,
+        "gpu_util_peak": 0,
+        "gpu_mem_used_peak_bytes": 261648384,
+        "torch_cuda_peak_allocated_bytes": 8519680,
+        "scope": "local backend process / local machine. For cloud providers this is the client only, NOT the provider's inference resources."
+      },
+      "cost": {
+        "usd_total": 0.0,
+        "usd_per_audio_hour": 0.0,
+        "basis": "no per-request API fee (self-hosted). Infrastructure cost is estimated separately in Cost Analysis.",
+        "source": null
+      },
+      "accuracy": {
+        "available": false,
+        "reason": "No reference transcript: WER/CER = N/A. Model outputs are never used as ground truth."
+      },
+      "status": "completed",
+      "cold_start": {
+        "happened": false,
+        "load_s": 0.0,
+        "metrics": {
+          "download_s": null,
+          "load_s": 9.62,
+          "last_load_at": 1796804541.8133364,
+          "import_s": 0.0,
+          "move_s": 0.9,
+          "cuda_warmup_s": 0.1,
+          "evicted": []
+        },
+        "note": "model load measured separately; excluded from RTF"
+      },
+      "warmup": [
+        {
+          "item": "781ed731-9bfb-4917-82a4-1308b36d44b2",
+          "ok": true,
+          "wall_s": 1.206,
+          "error": null
+        }
+      ],
+      "concurrency": null,
+      "error": null
+    },
+    {
+      "target": {
+        "provider": "parakeet-ctc-0.6b-vi",
+        "device": "cuda",
+        "precision": "fp32",
+        "model": null,
+        "batch_size": 1,
+        "chunking": {
+          "strategy": "full",
+          "chunk_seconds": 10.0,
+          "overlap_seconds": 2.0,
+          "skip_silence": true
+        },
+        "extra": {}
+      },
+      "key": "parakeet-ctc-0.6b-vi|cuda|fp32|full|10.0|bs1",
+      "runs": 3,
+      "successful": 3,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.01,
+      "rtf_per_run": {
+        "count": 3,
+        "mean_s": 0.01,
+        "min_s": 0.0099,
+        "max_s": 0.0101,
+        "p50_s": 0.0101,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 3,
+        "mean_s": 0.1503,
+        "min_s": 0.148,
+        "max_s": 0.152,
+        "p50_s": 0.151,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 3,
+        "mean_s": 0.1503,
+        "min_s": 0.148,
+        "max_s": 0.152,
+        "p50_s": 0.151,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "time_to_first_transcript": {
+        "count": 3,
+        "mean_s": 0.1503,
+        "min_s": 0.148,
+        "max_s": 0.152,
+        "p50_s": 0.151,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0.0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 99.778,
+      "resources": {
+        "process_cpu_avg": 767.9,
+        "process_cpu_peak": 801.3,
+        "process_cpu_avg_cores": 7.68,
+        "system_cpu_avg": 59.9,
+        "rss_avg_bytes": 7763881984,
+        "rss_peak_bytes": 7763881984,
+        "gpu_util_avg": 44.0,
+        "gpu_util_peak": 44,
+        "gpu_mem_used_peak_bytes": 2832756736,
+        "torch_cuda_peak_allocated_bytes": 2550437888,
+        "scope": "local backend process / local machine. For cloud providers this is the client only, NOT the provider's inference resources."
+      },
+      "cost": {
+        "usd_total": 0.0,
+        "usd_per_audio_hour": 0.0,
+        "basis": "no per-request API fee (self-hosted). Infrastructure cost is estimated separately in Cost Analysis.",
+        "source": null
+      },
+      "accuracy": {
+        "available": false,
+        "reason": "No reference transcript: WER/CER = N/A. Model outputs are never used as ground truth."
+      },
+      "status": "completed",
+      "cold_start": {
+        "happened": true,
+        "load_s": 0.903,
+        "metrics": {
+          "download_s": null,
+          "load_s": 9.62,
+          "last_load_at": 1796804541.8133364,
+          "import_s": 0.0,
+          "move_s": 0.9,
+          "cuda_warmup_s": 0.1,
+          "evicted": []
+        },
+        "note": "model load measured separately; excluded from RTF"
+      },
+      "warmup": [
+        {
+          "item": "781ed731-9bfb-4917-82a4-1308b36d44b2",
+          "ok": true,
+          "wall_s": 0.15,
+          "error": null
+        }
+      ],
+      "concurrency": null,
+      "error": null
+    },
+    {
+      "target": {
+        "provider": "phowhisper",
+        "device": "cpu",
+        "precision": "fp32",
+        "model": null,
+        "batch_size": 1,
+        "chunking": {
+          "strategy": "full",
+          "chunk_seconds": 10.0,
+          "overlap_seconds": 2.0,
+          "skip_silence": true
+        },
+        "extra": {}
+      },
+      "key": "phowhisper|cpu|fp32|full|10.0|bs1",
+      "runs": 3,
+      "successful": 3,
+      "failed": 0,
+      "errors": [],
+      "rtf": 1.088,
+      "rtf_per_run": {
+        "count": 3,
+        "mean_s": 1.088,
+        "min_s": 1.0745,
+        "max_s": 1.1036,
+        "p50_s": 1.0858,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 3,
+        "mean_s": 16.3193,
+        "min_s": 16.118,
+        "max_s": 16.553,
+        "p50_s": 16.287,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 3,
+        "mean_s": 16.3197,
+        "min_s": 16.118,
+        "max_s": 16.554,
+        "p50_s": 16.287,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "time_to_first_transcript": {
+        "count": 3,
+        "mean_s": 16.3193,
+        "min_s": 16.118,
+        "max_s": 16.553,
+        "p50_s": 16.287,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0.0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 0.919,
+      "resources": {
+        "process_cpu_avg": 789.8,
+        "process_cpu_peak": 849.2,
+        "process_cpu_avg_cores": 7.9,
+        "system_cpu_avg": 55.8,
+        "rss_avg_bytes": 7894616057,
+        "rss_peak_bytes": 7910445056,
+        "gpu_util_avg": 0.0,
+        "gpu_util_peak": 0,
+        "gpu_mem_used_peak_bytes": 2832756736,
+        "torch_cuda_peak_allocated_bytes": 2485959680,
+        "scope": "local backend process / local machine. For cloud providers this is the client only, NOT the provider's inference resources."
+      },
+      "cost": {
+        "usd_total": 0.0,
+        "usd_per_audio_hour": 0.0,
+        "basis": "no per-request API fee (self-hosted). Infrastructure cost is estimated separately in Cost Analysis.",
+        "source": null
+      },
+      "accuracy": {
+        "available": false,
+        "reason": "No reference transcript: WER/CER = N/A. Model outputs are never used as ground truth."
+      },
+      "status": "completed",
+      "cold_start": {
+        "happened": false,
+        "load_s": 0.0,
+        "metrics": {
+          "load_s": 3.53
+        },
+        "note": "model load measured separately; excluded from RTF"
+      },
+      "warmup": [
+        {
+          "item": "781ed731-9bfb-4917-82a4-1308b36d44b2",
+          "ok": true,
+          "wall_s": 17.08,
+          "error": null
+        }
+      ],
+      "concurrency": null,
+      "error": null
+    }
+  ],
+  "reference_text": null,
+  "completed_at": "2026-12-09T08:40:28.527+00:00",
+  "contention_warning": null
+}

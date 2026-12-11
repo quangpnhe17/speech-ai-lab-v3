@@ -1,0 +1,1007 @@
+{
+  "run_id": "45d4fda7-1c4a-4b8c-ac35-18d0d161666d",
+  "mode": "sequential",
+  "execution": "file",
+  "items": [
+    {
+      "id": "vivos_test_0000",
+      "name": "vivos_test_0000",
+      "duration_s": 3.062,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0020",
+      "name": "vivos_test_0020",
+      "duration_s": 4.375,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0040",
+      "name": "vivos_test_0040",
+      "duration_s": 5.75,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0060",
+      "name": "vivos_test_0060",
+      "duration_s": 4.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0080",
+      "name": "vivos_test_0080",
+      "duration_s": 2.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0100",
+      "name": "vivos_test_0100",
+      "duration_s": 4.124,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0120",
+      "name": "vivos_test_0120",
+      "duration_s": 2.906,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0140",
+      "name": "vivos_test_0140",
+      "duration_s": 2.688,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0160",
+      "name": "vivos_test_0160",
+      "duration_s": 2.5,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0180",
+      "name": "vivos_test_0180",
+      "duration_s": 3.938,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0200",
+      "name": "vivos_test_0200",
+      "duration_s": 4.812,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0220",
+      "name": "vivos_test_0220",
+      "duration_s": 3.625,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0240",
+      "name": "vivos_test_0240",
+      "duration_s": 4.468,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0260",
+      "name": "vivos_test_0260",
+      "duration_s": 3.0,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0280",
+      "name": "vivos_test_0280",
+      "duration_s": 3.531,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0300",
+      "name": "vivos_test_0300",
+      "duration_s": 4.562,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0320",
+      "name": "vivos_test_0320",
+      "duration_s": 2.062,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0340",
+      "name": "vivos_test_0340",
+      "duration_s": 3.374,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0360",
+      "name": "vivos_test_0360",
+      "duration_s": 4.75,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0380",
+      "name": "vivos_test_0380",
+      "duration_s": 8.844,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0400",
+      "name": "vivos_test_0400",
+      "duration_s": 4.374,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0420",
+      "name": "vivos_test_0420",
+      "duration_s": 2.937,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0440",
+      "name": "vivos_test_0440",
+      "duration_s": 3.0,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0460",
+      "name": "vivos_test_0460",
+      "duration_s": 12.812,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0480",
+      "name": "vivos_test_0480",
+      "duration_s": 4.094,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0500",
+      "name": "vivos_test_0500",
+      "duration_s": 2.812,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0520",
+      "name": "vivos_test_0520",
+      "duration_s": 2.062,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0540",
+      "name": "vivos_test_0540",
+      "duration_s": 5.125,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0560",
+      "name": "vivos_test_0560",
+      "duration_s": 4.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0580",
+      "name": "vivos_test_0580",
+      "duration_s": 5.25,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0600",
+      "name": "vivos_test_0600",
+      "duration_s": 4.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0620",
+      "name": "vivos_test_0620",
+      "duration_s": 7.938,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0640",
+      "name": "vivos_test_0640",
+      "duration_s": 4.062,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0660",
+      "name": "vivos_test_0660",
+      "duration_s": 2.5,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0680",
+      "name": "vivos_test_0680",
+      "duration_s": 3.688,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0700",
+      "name": "vivos_test_0700",
+      "duration_s": 4.562,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0720",
+      "name": "vivos_test_0720",
+      "duration_s": 3.312,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0740",
+      "name": "vivos_test_0740",
+      "duration_s": 3.249,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0760",
+      "name": "vivos_test_0760",
+      "duration_s": 2.938,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0780",
+      "name": "vivos_test_0780",
+      "duration_s": 5.5,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0800",
+      "name": "vivos_test_0800",
+      "duration_s": 1.938,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0820",
+      "name": "vivos_test_0820",
+      "duration_s": 3.625,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0840",
+      "name": "vivos_test_0840",
+      "duration_s": 3.25,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0860",
+      "name": "vivos_test_0860",
+      "duration_s": 8.281,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0880",
+      "name": "vivos_test_0880",
+      "duration_s": 3.438,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0900",
+      "name": "vivos_test_0900",
+      "duration_s": 2.875,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0920",
+      "name": "vivos_test_0920",
+      "duration_s": 1.625,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0940",
+      "name": "vivos_test_0940",
+      "duration_s": 5.75,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0960",
+      "name": "vivos_test_0960",
+      "duration_s": 2.375,
+      "has_reference": true
+    },
+    {
+      "id": "vivos_test_0980",
+      "name": "vivos_test_0980",
+      "duration_s": 10.438,
+      "has_reference": true
+    }
+  ],
+  "targets": [
+    {
+      "target": {
+        "label": null,
+        "provider": "parakeet-ctc-0.6b-vi",
+        "device": "cpu",
+        "precision": "fp32",
+        "model": null,
+        "batch_size": 1,
+        "chunking": {
+          "strategy": "full",
+          "chunk_seconds": 10.0,
+          "overlap_seconds": 0.0,
+          "skip_silence": true,
+          "search_window_s": null,
+          "min_segment_s": 4.0,
+          "max_segment_s": 25.0,
+          "min_pause_s": 0.3,
+          "vad_threshold": 0.5
+        },
+        "preprocessing": {
+          "dc_remove": false,
+          "highpass_hz": 0.0,
+          "normalize": "none",
+          "target_dbfs": -20.0
+        },
+        "postprocessing": {
+          "merge": "overlap_align",
+          "repair_boundaries": false,
+          "repair_max_pause_s": 0.35,
+          "paragraphs": true,
+          "paragraph_pause_s": 1.5,
+          "max_sentences": 6
+        },
+        "live": {
+          "strategy": "endpoint",
+          "chunk_seconds": 10.0,
+          "min_pause_s": 0.6,
+          "min_segment_s": 1.5,
+          "max_segment_s": 20.0,
+          "detector": "energy",
+          "partials": true
+        },
+        "extra": {}
+      },
+      "key": "parakeet-ctc-0.6b-vi|cpu|fp32|full|10.0|bs1#b37476",
+      "runs": 3,
+      "successful": 3,
+      "failed": 0,
+      "errors": [],
+      "rtf": 0.2747,
+      "rtf_per_run": {
+        "count": 3,
+        "mean_s": 0.2805,
+        "min_s": 0.2541,
+        "max_s": 0.3102,
+        "p50_s": 0.2771,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "latency": {
+        "count": 3,
+        "mean_s": 1.2077,
+        "min_s": 0.95,
+        "max_s": 1.461,
+        "p50_s": 1.212,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "e2e_wall": {
+        "count": 3,
+        "mean_s": 1.2103,
+        "min_s": 0.95,
+        "max_s": 1.468,
+        "p50_s": 1.213,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "time_to_first_transcript": {
+        "count": 3,
+        "mean_s": 1.2077,
+        "min_s": 0.95,
+        "max_s": 1.461,
+        "p50_s": 1.212,
+        "p95_s": null,
+        "p99_s": null,
+        "percentile_note": "p50 needs >=2, p95 >=20, p99 >=100 samples"
+      },
+      "preprocess_s_total": 0,
+      "api_calls": 0,
+      "throughput_audio_s_per_s": 3.64,
+      "chunks": 3,
+      "repaired_joins": 0,
+      "resources": {
+        "process_cpu_avg": 100.4,
+        "process_cpu_peak": 103.1,
+        "process_cpu_avg_cores": 1.0,
+        "system_cpu_avg": 8.6,
+        "rss_avg_bytes": 6296006883,
+        "rss_peak_bytes": 6309085184,
+        "gpu_util_avg": 0.0,
+        "gpu_util_peak": 0,
+        "gpu_mem_used_peak_bytes": 406904832,
+        "torch_cuda_peak_allocated_bytes": 8521728,
+        "scope": "local backend process / local machine. For cloud providers this is the client only, NOT the provider's inference resources."
+      },
+      "cost": {
+        "usd_total": 0.0,
+        "usd_per_audio_hour": 0.0,
+        "basis": "no per-request API fee (self-hosted). Infrastructure cost is estimated separately in Cost Analysis.",
+        "source": null
+      },
+      "accuracy": {
+        "normalized": {
+          "wer": 0.075,
+          "cer": 0.0427,
+          "substitutions": 2,
+          "deletions": 1,
+          "insertions": 0,
+          "ref_words": 40,
+          "completeness": 0.975,
+          "scored_runs": 3
+        },
+        "strict": {
+          "wer": 0.275,
+          "cer": 0.122,
+          "substitutions": 6,
+          "deletions": 1,
+          "insertions": 4,
+          "ref_words": 40,
+          "completeness": 0.975,
+          "scored_runs": 3
+        },
+        "punctuation_aligned": {
+          "available": true,
+          "scored_runs": 3,
+          "method": "marks after aligned words",
+          "sentence": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "comma": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667
+          }
+        },
+        "repeated_ngrams": 0,
+        "method": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+        "evaluation_version": "v3.0",
+        "aggregation": "corpus-level (sum of errors / sum of reference words over all scored runs)",
+        "reference_status": [
+          "verified"
+        ]
+      },
+      "status": "cancelled",
+      "cold_start": {
+        "happened": true,
+        "load_s": 0.495,
+        "metrics": {
+          "download_s": null,
+          "load_s": 8.57,
+          "last_load_at": 1796810683.3829083,
+          "import_s": 0.0,
+          "move_s": 0.5,
+          "evicted": [],
+          "cuda_warmup_s": 0.13
+        },
+        "note": "model load measured separately; excluded from RTF"
+      },
+      "warmup": [],
+      "concurrency": null,
+      "error": {
+        "code": "cancelled",
+        "message": "Operation cancelled"
+      },
+      "label": "parakeet-ctc-0.6b-vi/cpu · full",
+      "eligibility": null
+    }
+  ],
+  "reference_text": null,
+  "completed_at": "2026-12-09T10:14:09.497+00:00",
+  "evaluation_version": "v3.0",
+  "reproducibility": {
+    "items": [
+      {
+        "id": "vivos_test_0000",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0000",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 3.062
+      },
+      {
+        "id": "vivos_test_0020",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0020",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 4.375
+      },
+      {
+        "id": "vivos_test_0040",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0040",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 5.75
+      },
+      {
+        "id": "vivos_test_0060",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0060",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 4.875
+      },
+      {
+        "id": "vivos_test_0080",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0080",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 2.875
+      },
+      {
+        "id": "vivos_test_0100",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0100",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 4.124
+      },
+      {
+        "id": "vivos_test_0120",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0120",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 2.906
+      },
+      {
+        "id": "vivos_test_0140",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0140",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 2.688
+      },
+      {
+        "id": "vivos_test_0160",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0160",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 2.5
+      },
+      {
+        "id": "vivos_test_0180",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0180",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 3.938
+      },
+      {
+        "id": "vivos_test_0200",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0200",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 4.812
+      },
+      {
+        "id": "vivos_test_0220",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0220",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 3.625
+      },
+      {
+        "id": "vivos_test_0240",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0240",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 4.468
+      },
+      {
+        "id": "vivos_test_0260",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0260",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 3.0
+      },
+      {
+        "id": "vivos_test_0280",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0280",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 3.531
+      },
+      {
+        "id": "vivos_test_0300",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0300",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 4.562
+      },
+      {
+        "id": "vivos_test_0320",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0320",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 2.062
+      },
+      {
+        "id": "vivos_test_0340",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0340",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 3.374
+      },
+      {
+        "id": "vivos_test_0360",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0360",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 4.75
+      },
+      {
+        "id": "vivos_test_0380",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0380",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 8.844
+      },
+      {
+        "id": "vivos_test_0400",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0400",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 4.374
+      },
+      {
+        "id": "vivos_test_0420",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0420",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 2.937
+      },
+      {
+        "id": "vivos_test_0440",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0440",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 3.0
+      },
+      {
+        "id": "vivos_test_0460",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0460",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 12.812
+      },
+      {
+        "id": "vivos_test_0480",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0480",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 4.094
+      },
+      {
+        "id": "vivos_test_0500",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0500",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 2.812
+      },
+      {
+        "id": "vivos_test_0520",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0520",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 2.062
+      },
+      {
+        "id": "vivos_test_0540",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0540",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 5.125
+      },
+      {
+        "id": "vivos_test_0560",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0560",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 4.875
+      },
+      {
+        "id": "vivos_test_0580",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0580",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 5.25
+      },
+      {
+        "id": "vivos_test_0600",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0600",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 4.875
+      },
+      {
+        "id": "vivos_test_0620",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0620",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 7.938
+      },
+      {
+        "id": "vivos_test_0640",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0640",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 4.062
+      },
+      {
+        "id": "vivos_test_0660",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0660",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 2.5
+      },
+      {
+        "id": "vivos_test_0680",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0680",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 3.688
+      },
+      {
+        "id": "vivos_test_0700",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0700",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 4.562
+      },
+      {
+        "id": "vivos_test_0720",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0720",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 3.312
+      },
+      {
+        "id": "vivos_test_0740",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0740",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 3.249
+      },
+      {
+        "id": "vivos_test_0760",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0760",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 2.938
+      },
+      {
+        "id": "vivos_test_0780",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0780",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 5.5
+      },
+      {
+        "id": "vivos_test_0800",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0800",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 1.938
+      },
+      {
+        "id": "vivos_test_0820",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0820",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 3.625
+      },
+      {
+        "id": "vivos_test_0840",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0840",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 3.25
+      },
+      {
+        "id": "vivos_test_0860",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0860",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 8.281
+      },
+      {
+        "id": "vivos_test_0880",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0880",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 3.438
+      },
+      {
+        "id": "vivos_test_0900",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0900",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 2.875
+      },
+      {
+        "id": "vivos_test_0920",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0920",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 1.625
+      },
+      {
+        "id": "vivos_test_0940",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0940",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 5.75
+      },
+      {
+        "id": "vivos_test_0960",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0960",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 2.375
+      },
+      {
+        "id": "vivos_test_0980",
+        "reference_version": 1,
+        "reference_status": "verified",
+        "reference_origin": "corpus",
+        "audio_sha256": null,
+        "source": "dataset:vivos-test/vivos_test_0980",
+        "punctuated_reference": "text_pnc from the corpus mirror (origin not verified)",
+        "duration_s": 10.438
+      }
+    ],
+    "normalization": "Unicode NFC; whitespace tokenization (1 token = 1 Vietnamese syllable); strict = case+punctuation significant (punctuation split as tokens); normalized = lowercase, punctuation removed; diacritics always preserved; jiwer 3.1.0",
+    "evaluation_version": "v3.0"
+  },
+  "contention_warning": null
+}
