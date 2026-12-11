@@ -1,0 +1,7 @@
+{
+  "source": "VIVOS test (ademax/vivos-vie-speech2text mirror)",
+  "license": "CC-BY-NC-SA-4.0",
+  "in_parakeet_training": false,
+  "reference_field": "raw_transcription (lowercased, NFC)",
+  "notes": "Read speech, studio-quiet, 16 kHz. Blind test set for Parakeet per model card."
+}

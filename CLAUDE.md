@@ -16,6 +16,7 @@ Pull về là có, không cần chạy lại benchmark. (Thư mục `data/` củ
 | `benchmark-data/lab_v3.db` | Bản chụp SQLite (~1 MB) của toàn bộ lịch sử: 6 bộ dữ liệu, 78 audio mẫu, 55 phiên bản văn bản chuẩn, 28 phiên thí nghiệm (`EXP-00001..28`), 99 lần nhận diện, 51 đánh giá WER/CER, 3 benchmark (`BM-00001..3`) | Dashboard, Lịch sử, Bộ dữ liệu |
 | `benchmark-data/benchmark-runs/<uuid>/` | 33 lần chạy benchmark ở dạng tệp: `configuration.json` (pipeline từng target), `metadata.json` (nguồn, chế độ file/replay/live, mục audio), `results.json` + `metrics.csv` (WER/CER/RTF/độ trễ), `report.md`, `system-info.json` (máy đo) | Đọc lại kết quả, so sánh |
 | `benchmark-data/resource-profile/results.jsonl` | Đo **RAM/CPU/GPU theo model × phương pháp** (xem §4). Tab Dashboard → *Tài nguyên (RAM/CPU)* đọc file này | Xếp hạng cân bằng/mạnh/nhẹ/tốn |
+| `benchmark-data/datasets/vivos-test-full/` | **Bộ chính để chạy chính xác nhất**: toàn bộ 1000 câu split test VIVOS (73,8 phút, 19 người nói, mỗi câu 1,3–14,7 s), mỗi câu có văn bản chuẩn đã xác minh | Benchmark thật, WER ít nhiễu nhất |
 | `benchmark-data/datasets/vivos-test/` | 50 câu VIVOS (audio 16 kHz + `manifest.jsonl` có văn bản chuẩn) | Chạy lại benchmark từng câu |
 | `benchmark-data/datasets/vivos-50-concat/` | 50 câu trên nối thành **1 file 233 s** (cách nhau 0,4 s im lặng), 1 dòng manifest chứa văn bản chuẩn của cả file | Đo tài nguyên có WER, thử chia audio dài |
 
@@ -37,7 +38,8 @@ Mỗi thư mục có `dataset.json` (nguồn, giấy phép), `manifest.jsonl` (m
 
 | Bộ | Nội dung | Có văn bản chuẩn? | Ghi chú |
 |---|---|---|---|
-| `vivos-test` | 50 câu đọc, phòng yên tĩnh, 16 kHz (VIVOS test, bản `ademax/vivos-vie-speech2text`) | Có | CC-BY-NC-SA-4.0; **không** nằm trong dữ liệu huấn luyện Parakeet (test mù) |
+| `vivos-test-full` | **1000 câu** VIVOS test, 73,8 phút, cùng nguồn/giấy phép; id `vivos_test_0000..0999` (50 câu của `vivos-test` là tập con, cách đều 20) | Có | **Nên dùng bộ này cho benchmark chính thức**: 20 lần nhiều câu hơn, phủ cả 19 người nói. Tải lại: `prepare_datasets.vivos(1000, name='vivos-test-full')` |
+| `vivos-test` | 50 câu đọc (bản thu gọn, chạy nhanh), phòng yên tĩnh, 16 kHz (VIVOS test, bản `ademax/vivos-vie-speech2text`) | Có | CC-BY-NC-SA-4.0; **không** nằm trong dữ liệu huấn luyện Parakeet (test mù) |
 | `vivos-50-concat` | 50 câu nối liền, 233 s | Có | **Tổng hợp**, không phải hội thoại tự nhiên |
 | `vivos-long` | VIVOS nối thành file ~30 phút | Có | **Tổng hợp**; chỉ để thử pipeline audio dài. Không có trong git (56 MB, tạo lại bằng `backend/scripts/make_concat_dataset.py`) |
 | `conversation-2spk` | Hội thoại 2 người, băng tần điện thoại (`datahiveai/vietnamese-conversations-sample`, CC-BY-4.0) | **Không** → WER = N/A | RTTM chỉ là xấp xỉ (VAD năng lượng theo kênh); không có trong git (211 MB) |
@@ -53,7 +55,7 @@ Bộ lớn không có trong git: tạo lại bằng `backend/scripts/prepare_dat
   dấu câu; "strict" giữ lại. Chuẩn hóa chữ số ↔ chữ **chưa** được quyết định (R-T14) nên lỗi do viết "26" thay vì "hai mươi sáu" bị tính là lỗi.
 - **RTF** = thời gian xử lý / thời lượng audio (nhỏ hơn là nhanh hơn). Chỉ so sánh RTF khi cùng máy, cùng thiết bị (CPU/GPU).
 - Dữ liệu chủ yếu là **giọng đọc sạch (VIVOS)** → WER thấp hơn nhiều so với hội thoại thật/nhiều ồn. Đừng kết luận chất lượng cho
-  hội thoại từ số liệu này. Mẫu nhỏ (50 câu, vài chục lần chạy) nên chênh lệch nhỏ giữa các phương pháp có thể là nhiễu.
+  hội thoại từ số liệu này. Các kết quả đã lưu trong DB/`benchmark-runs` chủ yếu chạy trên bản 50 câu nên mẫu nhỏ (50 câu, vài chục lần chạy) nên chênh lệch nhỏ giữa các phương pháp có thể là nhiễu; muốn kết luận chắc hãy chạy lại trên `vivos-test-full` (1000 câu).
 - Số của **Gemini/AWS** là kết quả gọi cloud thật (có thể thay đổi theo phiên bản model); tài nguyên đo được chỉ là phía client.
 - Các lần chạy `e2e …`, `cancelled`, `skipped` trong `benchmark-runs/` là chạy thử của test; bỏ qua khi tổng hợp.
 - Dòng trong DB: `recognition_runs` (một lần nhận diện, có `solution_label` kiểu `Parakeet Vietnamese · RAW`/`· A+B` — hậu tố là các
