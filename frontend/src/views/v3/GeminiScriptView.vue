@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import {
   Sparkles, Upload, FileAudio, SlidersHorizontal, Play, Copy, Download, Mic,
   AudioLines, FileCheck2, Users, MessageSquareText, Code2, Scissors, Loader2, CheckCircle2, KeyRound, BarChart2
@@ -45,6 +45,9 @@ const targetChunkMin = ref(8)
 
 // Part 2 & 3: Gemini Structured Output & Context Carry-over
 const modelId = ref('')
+const modelChoice = ref('') // a model_id from the catalog, or CUSTOM_MODEL to type any model id
+const CUSTOM_MODEL = '__custom__'
+const catalogModels = ref<any[]>([])
 const temperature = ref(0.1)
 const contextHint = ref('')
 
@@ -60,17 +63,30 @@ const compareRuns = ref<any[]>([])
 const outputTab = ref<'script' | 'compare' | 'json' | 'chunks'>('script')
 const cleanedAudioRef = ref<HTMLAudioElement | null>(null)
 
-// Baseline models to compare against FFmpeg + Gemini JSON Schema
-const COMPARE_OPTIONS = [
-  { id: 'gemini', label: 'Gemini · RAW', runtime: 'cloud' },
-  { id: 'parakeet-ctc-0.6b-vi-onnx', label: 'Parakeet (ONNX)', runtime: 'local' },
-  { id: 'gipformer1.5-68m-rnnt', label: 'Gipformer 1.5 68M RNN-T', runtime: 'local' },
-]
-const selectedCompareIds = ref<string[]>([
-  'gemini',
-  'parakeet-ctc-0.6b-vi-onnx',
-  'gipformer1.5-68m-rnnt',
-])
+// The Gemini model that writes the script: any cloud Gemini model of the catalog (Mô hình & API Key), or a typed id.
+const geminiCatalog = computed(() => {
+  const seen = new Set<string>() // several catalog entries can point at the same model id (e.g. a fixed-chunking variant)
+  return catalogModels.value.filter((m: any) => {
+    // The dedicated speech models only transcribe: they reject the JSON mode that returns speaker-labelled turns.
+    if (m.adapter_id !== 'gemini' || m.runtime_type !== 'cloud' || !m.model_id || m.enabled === false || seen.has(m.model_id)) return false
+    if (String(m.model_id).includes('transcribe')) return false
+    seen.add(m.model_id)
+    return true
+  })
+})
+watch(modelChoice, (v) => { if (v && v !== CUSTOM_MODEL) modelId.value = v })
+
+// Baseline models to compare against FFmpeg + Gemini JSON Schema: every ready model of the catalog.
+const NOT_COMPARABLE = new Set(['openai-placeholder', 'gemini-live'])
+const COMPARE_OPTIONS = computed(() =>
+  catalogModels.value
+    .filter((m: any) => m.status === 'ready' && m.enabled !== false && !NOT_COMPARABLE.has(m.id))
+    .map((m: any) => ({ id: m.id as string, label: m.display_name as string, runtime: m.runtime_type as string })),
+)
+const DEFAULT_COMPARE = ['gemini', 'parakeet-ctc-0.6b-vi-onnx', 'gipformer1.5-68m-rnnt']
+const selectedCompareIds = ref<string[]>([])
+const compareHasCloud = () =>
+  selectedCompareIds.value.some((id) => COMPARE_OPTIONS.value.find((o) => o.id === id)?.runtime === 'cloud')
 
 const allCompareRows = computed(() => {
   const rows: any[] = []
@@ -137,8 +153,11 @@ async function loadInitial() {
   try {
     const [aRes, mRes] = await Promise.all([v3Api.listAudio(), v3Api.listModels()])
     existingAudios.value = aRes.items || []
-    const gem = (mRes.items || []).find((m: any) => m.id === 'gemini')
-    if (gem?.model_id && !modelId.value) modelId.value = gem.model_id
+    catalogModels.value = mRes.items || []
+    const gem = catalogModels.value.find((m: any) => m.id === 'gemini') || geminiCatalog.value[0]
+    if (!modelId.value && gem?.model_id) modelId.value = gem.model_id
+    modelChoice.value = geminiCatalog.value.some((m: any) => m.model_id === modelId.value) ? modelId.value : CUSTOM_MODEL
+    selectedCompareIds.value = DEFAULT_COMPARE.filter((id) => COMPARE_OPTIONS.value.some((o) => o.id === id))
   } catch (e: any) {
     errorMsg.value = e?.message || 'Không tải được dữ liệu ban đầu.'
   }
@@ -307,12 +326,12 @@ async function runFullScript() {
 
 async function runCompareBaselines(skipConfirm = false) {
   if (!currentSample.value || !selectedCompareIds.value.length) return
-  const hasCloud = selectedCompareIds.value.includes('gemini')
+  const hasCloud = compareHasCloud()
   if (hasCloud && !skipConfirm) {
     const ok = await confirmDialog({
       title: 'Xác nhận chạy đối chiếu các mô hình',
-      message: 'Sẽ chạy nhận diện đối chiếu trên cùng file âm thanh này (có gọi Gemini RAW qua Cloud API).',
-      details: COMPARE_OPTIONS.filter((o) => selectedCompareIds.value.includes(o.id)).map((o) => o.label),
+      message: 'Sẽ chạy nhận diện đối chiếu trên cùng file âm thanh này (có gọi mô hình Cloud qua API).',
+      details: COMPARE_OPTIONS.value.filter((o) => selectedCompareIds.value.includes(o.id)).map((o) => o.label),
       confirmText: 'Đồng ý, chạy đối chiếu',
       tone: 'warning',
     })
@@ -339,7 +358,7 @@ async function runCompareBaselines(skipConfirm = false) {
 
 async function runScriptAndCompare() {
   if (!currentSample.value) return
-  const chosenLabels = COMPARE_OPTIONS.filter((o) => selectedCompareIds.value.includes(o.id)).map((o) => o.label)
+  const chosenLabels = COMPARE_OPTIONS.value.filter((o) => selectedCompareIds.value.includes(o.id)).map((o) => o.label)
   const ok = await confirmDialog({
     title: 'Xác nhận bóc băng & đối chiếu mô hình',
     message: 'Hệ thống sẽ chạy FFmpeg + Gemini JSON Schema đồng thời đối chiếu với các mô hình bạn đã chọn.',
@@ -370,7 +389,7 @@ async function runScriptAndCompare() {
           mode: sourceMode.value,
           audio_sample_id: currentSample.value.id,
           solutions: selectedCompareIds.value.map((mid) => ({ model_id: mid, technique_ids: [] })),
-          confirm_cloud: selectedCompareIds.value.includes('gemini'),
+          confirm_cloud: compareHasCloud(),
         })
       : Promise.resolve(null)
 
@@ -598,8 +617,12 @@ onMounted(loadInitial)
 
         <div class="gs-form-grid">
           <label class="gs-field">
-            <span>Gemini Model ID</span>
-            <input v-model="modelId" type="text" class="v3-input" placeholder="gemini-2.5-flash" />
+            <span>Model Gemini viết kịch bản</span>
+            <select v-model="modelChoice" class="v3-select" data-testid="script-model">
+              <option v-for="m in geminiCatalog" :key="m.id" :value="m.model_id">{{ m.display_name }} ({{ m.model_id }})</option>
+              <option :value="CUSTOM_MODEL">Khác (nhập tay)…</option>
+            </select>
+            <input v-if="modelChoice === CUSTOM_MODEL" v-model="modelId" type="text" class="v3-input" style="margin-top:6px;" placeholder="gemini-3.5-flash-lite" data-testid="script-model-custom" />
           </label>
           <label class="gs-field">
             <span>Temperature (0.0 – 0.2 khuyên dùng)</span>

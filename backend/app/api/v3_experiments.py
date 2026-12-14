@@ -31,6 +31,11 @@ class RunExperimentIn(BaseModel):
     session_id: str | None = None
 
 
+class SpeakersIn(BaseModel):
+    confirm_cloud: bool = False  # Gemini runs only: lets Gemini separate speakers (a paid cloud call)
+    run_id: str | None = None  # one run only; default: every successful run of the session
+
+
 class ReferenceIn(BaseModel):
     text: str
     status: str = "verified"  # draft | unverified | verified
@@ -240,6 +245,14 @@ def run_experiment(body: RunExperimentIn) -> dict[str, Any]:
 @router.get("/experiments/{session_id}")
 def get_experiment(session_id: str) -> dict[str, Any]:
     return experiments.get_experiment_session(session_id)
+
+
+@router.post("/experiments/{session_id}/speakers", summary="Separate speakers for the runs of a session")
+def split_speakers(session_id: str, body: SpeakersIn) -> dict[str, Any]:
+    """Local models: Sortformer diarization aligned onto the run (free, on this machine).
+    Gemini runs: Gemini separates speakers itself - only when ``confirm_cloud`` is true (paid cloud call)."""
+    from app.services import speaker_split
+    return speaker_split.split_session(session_id, confirm_cloud=body.confirm_cloud, only_run_id=body.run_id)
 
 
 class LiveSolutionIn(BaseModel):

@@ -942,6 +942,8 @@ def get_experiment_session(session_id: str) -> dict[str, Any]:
                 (rr["id"],),
             ).fetchone()
             rd["evaluation"] = _format_eval(ev) if ev else None
+            from app.services.speaker_split import get_run_speakers
+            rd["speakers"] = get_run_speakers(conn, rr["id"])
             runs.append(rd)
 
         has_valid_eval = any(r["evaluation"] is not None for r in runs)

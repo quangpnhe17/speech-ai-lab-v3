@@ -191,6 +191,16 @@ CREATE INDEX IF NOT EXISTS idx_rec_cache ON recognition_runs(audio_sample_id, mo
 CREATE INDEX IF NOT EXISTS idx_rec_session ON recognition_runs(session_id);
 CREATE INDEX IF NOT EXISTS idx_rec_benchmark ON recognition_runs(benchmark_run_id);
 
+CREATE TABLE IF NOT EXISTS run_speakers (
+    run_id TEXT PRIMARY KEY REFERENCES recognition_runs(id) ON DELETE CASCADE,
+    method TEXT NOT NULL,
+    speakers_json TEXT NOT NULL,
+    utterances_json TEXT NOT NULL,
+    granularity TEXT,
+    note TEXT,
+    created_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS evaluations (
     id TEXT PRIMARY KEY,
     recognition_run_id TEXT NOT NULL REFERENCES recognition_runs(id) ON DELETE CASCADE,

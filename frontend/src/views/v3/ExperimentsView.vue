@@ -5,7 +5,7 @@ import {
   Mic, Upload, FileAudio, Layers, Settings2, Play, Square, Plus,
   Copy, Maximize2, Minimize2, CheckCircle2, BarChart2, AlertTriangle,
   AudioLines, FileCheck2, ChevronDown, ChevronRight, Edit3, RotateCcw,
-  Download, Clock, X, Database, Loader2
+  Download, Clock, X, Database, Loader2, Users
 } from 'lucide-vue-next'
 import { v3Api, type V3Model, type V3Technique } from '../../api/v3'
 import { confirmDialog } from '../../composables/useConfirm'
@@ -47,6 +47,63 @@ const errorMsg = ref('')
 const infoMsg = ref('')
 const showTimestamps = ref(true)
 const showChunks = ref(false)
+
+// Speaker separation ("tách giọng từng người"): done after the runs, on the whole session.
+const splittingSpeakers = ref(false)
+const speakerView = ref(true)
+const SPEAKER_PALETTE = [
+  { bg: '#e8f5ee', fg: '#166534' }, { bg: '#eff6ff', fg: '#1d4ed8' }, { bg: '#fef3c7', fg: '#92400e' },
+  { bg: '#f3e8ff', fg: '#6b21a8' }, { bg: '#fee2e2', fg: '#991b1b' },
+]
+const hasSpeakerResults = computed(() => (currentSession.value?.runs || []).some((r: any) => r.speakers?.utterances?.length))
+const canSplitSpeakers = computed(() =>
+  !!currentSession.value?.id && (currentSession.value?.runs || []).some((r: any) => r.status === 'success') && !running.value,
+)
+function speakerColor(run: any, speaker: string) {
+  const i = Math.max(0, (run.speakers?.speakers || []).indexOf(speaker))
+  return SPEAKER_PALETTE[i % SPEAKER_PALETTE.length]
+}
+function fmtClock(s: number | null | undefined) {
+  if (s == null) return ''
+  const sec = Math.max(0, Math.round(s))
+  return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`
+}
+
+async function splitSpeakers() {
+  if (!currentSession.value?.id) return
+  errorMsg.value = ''
+  const geminiRuns = (currentSession.value.runs || []).filter(
+    (r: any) => r.status === 'success' && models.value.find((m) => m.id === r.model_config_id)?.adapter_id === 'gemini',
+  )
+  let confirmCloud = false
+  if (geminiRuns.length) {
+    confirmCloud = await confirmDialog({
+      title: 'Cho Gemini tự tách người nói?',
+      message: 'Gemini tách lượt nói chính xác hơn theo ngữ cảnh nhưng phải gửi âm thanh tới Google và có thể phát sinh chi phí. ' +
+        'Chọn "Quay lại" để chỉ tách người nói cục bộ trên máy này (miễn phí, không gửi dữ liệu đi) cho mọi mô hình.',
+      details: geminiRuns.map((r: any) => r.solution_label),
+      confirmText: 'Đồng ý, dùng Gemini',
+      cancelText: 'Quay lại, chỉ tách cục bộ',
+      tone: 'warning',
+    })
+  }
+  splittingSpeakers.value = true
+  infoMsg.value = 'Đang tách giọng từng người (lần đầu có thể mất vài chục giây để nạp mô hình)...'
+  try {
+    const res = await v3Api.splitSpeakers(currentSession.value.id, { confirm_cloud: confirmCloud })
+    currentSession.value = res.session
+    const failed = (res.report || []).filter((x: any) => !x.ok)
+    infoMsg.value = failed.length
+      ? `Đã tách người nói, ${failed.length} mô hình lỗi: ${failed.map((x: any) => `${x.label} (${x.error})`).join('; ')}`
+      : 'Đã tách giọng từng người cho tất cả giải pháp.'
+    speakerView.value = true
+  } catch (e: any) {
+    errorMsg.value = e?.message || 'Không tách được người nói.'
+    infoMsg.value = ''
+  } finally {
+    splittingSpeakers.value = false
+  }
+}
 const fullscreenCardId = ref<string | null>(null)
 const transcriptAreaRef = ref<HTMLElement | null>(null)
 
@@ -831,6 +888,20 @@ onUnmounted(() => {
         <label style="display:flex; align-items:center; gap:4px; cursor:pointer;">
           <input type="checkbox" v-model="showChunks" /> Xem từng đoạn
         </label>
+        <label v-if="hasSpeakerResults" style="display:flex; align-items:center; gap:4px; cursor:pointer;">
+          <input type="checkbox" v-model="speakerView" data-testid="speaker-view" /> Theo người nói
+        </label>
+        <button
+          class="v3-btn v3-btn-sm"
+          data-testid="btn-split-speakers"
+          :disabled="!canSplitSpeakers || splittingSpeakers"
+          title="Tách lời nói thành từng người (người nói được gán nhãn ẩn danh)"
+          @click="splitSpeakers"
+        >
+          <Loader2 v-if="splittingSpeakers" :size="13" class="exp-spin" />
+          <Users v-else :size="13" />
+          {{ splittingSpeakers ? 'Đang tách...' : 'Tách giọng từng người' }}
+        </button>
         <button class="v3-btn v3-btn-sm" @click="toggleFullscreen()">
           <Maximize2 :size="13" /> Toàn màn hình
         </button>
@@ -915,8 +986,23 @@ onUnmounted(() => {
               <strong>Lỗi nhận diện:</strong> {{ run.error_message }}
             </div>
             <template v-else>
+              <div v-if="speakerView && run.speakers?.utterances?.length" class="exp-speakers" data-testid="speaker-turns">
+                <div class="exp-spk-legend">
+                  <span
+                    v-for="sp in run.speakers.speakers" :key="sp" class="exp-spk-chip"
+                    :style="{ background: speakerColor(run, sp).bg, color: speakerColor(run, sp).fg }"
+                  >{{ sp }}</span>
+                  <span class="exp-spk-method">{{ run.speakers.method === 'gemini' ? 'Gemini' : 'Sortformer (cục bộ)' }}</span>
+                </div>
+                <div v-for="(u, ui) in run.speakers.utterances" :key="ui" class="exp-spk-row">
+                  <span class="exp-spk-chip" :style="{ background: speakerColor(run, u.speaker).bg, color: speakerColor(run, u.speaker).fg }">{{ u.speaker }}</span>
+                  <span v-if="showTimestamps && u.start != null" class="exp-ts">[{{ fmtClock(u.start) }}]</span>
+                  <span>{{ u.text }}</span>
+                </div>
+                <p v-if="run.speakers.note" class="exp-spk-note">{{ run.speakers.note }}</p>
+              </div>
               <InlineDiffView
-                v-if="run.evaluation?.alignment?.length"
+                v-else-if="run.evaluation?.alignment?.length"
                 :alignment="run.evaluation.alignment"
                 :fallback-text="run.processed_text || run.raw_text"
               />
@@ -1271,7 +1357,24 @@ onUnmounted(() => {
 .exp-aq-poor { color: #991b1b; border-color: #fecaca; background: #fef2f2; }
 .exp-card { display: flex; flex-direction: column; min-height: 180px; }
 .exp-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid #f1f5f9; margin-bottom: 10px; }
+.exp-spk-legend { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.exp-spk-chip { display: inline-block; padding: 1px 7px; border-radius: 4px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.exp-spk-method { margin-left: auto; font-size: 11.5px; color: #64748b; }
+.exp-spk-row { display: flex; gap: 6px; align-items: baseline; padding: 4px 0; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; line-height: 1.5; }
+.exp-spk-row > .exp-spk-chip { flex: none; }
+.exp-spk-note { margin: 8px 0 0; font-size: 11.5px; color: #64748b; }
 .exp-card-body { flex: 1; max-height: 300px; overflow-y: auto; padding-right: 4px; }
+/* Fullscreen: the grid fills the screen and every card stretches to the full height; the text area takes all the
+   room that is left (the 300 px / 320 px caps only apply to the normal page layout). */
+.exp-transcript-grid:fullscreen {
+  box-sizing: border-box; width: 100vw; height: 100vh; padding: 16px; overflow: auto; background: var(--v3-bg);
+  grid-auto-rows: minmax(0, 1fr);
+}
+.exp-transcript-grid:fullscreen .exp-card { min-height: 0; height: 100%; box-sizing: border-box; }
+.exp-transcript-grid:fullscreen .exp-card-body,
+.exp-transcript-grid:fullscreen .exp-live-body { max-height: none; min-height: 0; font-size: 15px; line-height: 1.65; }
+.exp-transcript-grid:fullscreen .exp-chunks,
+.exp-transcript-grid:fullscreen .exp-spk-row { font-size: 15px; }
 .exp-chunks { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
 .exp-chunk-row { display: flex; gap: 8px; }
 .exp-ts { font-family: monospace; font-size: 12px; color: var(--v3-text-muted); white-space: nowrap; }

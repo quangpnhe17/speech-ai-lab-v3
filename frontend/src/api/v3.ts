@@ -146,6 +146,8 @@ export const v3Api = {
 
   listExperiments: (params: Record<string, any> = {}) => api.get<{ items: any[] }>(`/api/v3/experiments${qs(params)}`),
   runExperiment: (body: any) => api.post<any>('/api/v3/experiments/run', body),
+  splitSpeakers: (sessionId: string, body: { confirm_cloud?: boolean; run_id?: string | null } = {}) =>
+    api.post<any>(`/api/v3/experiments/${sessionId}/speakers`, body),
   getExperiment: (id: string) => api.get<any>(`/api/v3/experiments/${id}`),
 
   // ---- Datasets (SCR-03, SCR-04)

@@ -404,8 +404,8 @@ def run_gemini_script(
     cleaned_mp3 = out_dir / "cleaned.mp3"
     chunks = prep_meta["chunks"]
 
-    client = _client()
     chosen_model = (model_id or "").strip() or _resolve_default_gemini_model()
+    client = _client(chosen_model)
     s = get_settings()
 
     all_segments: list[dict[str, Any]] = []
