@@ -6,7 +6,7 @@ import enEl from 'element-plus/es/locale/lang/en'
 import viEl from 'element-plus/es/locale/lang/vi'
 import {
   AudioWaveform, LayoutGrid, Mic, Database, History, Settings, BookOpen,
-  User, RefreshCw, Bell, ChevronRight
+  User, RefreshCw, Bell, ChevronRight, Sparkles
 } from 'lucide-vue-next'
 import { useRouter } from 'vue-router'
 import { navGroups, navOf } from './router'
@@ -26,7 +26,7 @@ const lastUpdated = ref(formatNow())
 let pollTimer: number | null = null
 
 const iconMap: Record<string, any> = {
-  LayoutGrid, Mic, Database, History, Settings, BookOpen,
+  LayoutGrid, Mic, Database, History, Settings, BookOpen, Sparkles,
 }
 
 const currentNav = computed(() => navOf(route.path))
@@ -152,7 +152,7 @@ onUnmounted(() => {
             <button class="v3-icon-btn" title="Làm mới" @click="refreshHealth">
               <RefreshCw :size="15" />
             </button>
-            <div class="v3-topbar-menu">
+            <div v-if="false" class="v3-topbar-menu">
               <button class="v3-icon-btn v3-bell" title="Thông báo Benchmark" @click.stop="notifOpen = !notifOpen; userOpen = false">
                 <Bell :size="19" />
                 <span v-if="activeRunCount" class="v3-bell-badge">{{ activeRunCount }}</span>
@@ -166,7 +166,7 @@ onUnmounted(() => {
                 </button>
               </div>
             </div>
-            <div class="v3-topbar-menu">
+            <div v-if="false" class="v3-topbar-menu">
               <button class="v3-avatar-btn" title="Tài khoản & ngôn ngữ" @click.stop="userOpen = !userOpen; notifOpen = false">
                 <User :size="18" />
               </button>

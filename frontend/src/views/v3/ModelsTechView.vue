@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import {
   Box, KeyRound, SlidersHorizontal, Search, Plus, Play, CheckCircle2,
   AlertCircle, PauseCircle, Info, Settings2, BarChart3, Trash2, RefreshCw, ExternalLink, X
@@ -8,7 +9,20 @@ import { v3Api, type V3Connection, type V3Model, type V3Technique } from '../../
 import { confirmDialog } from '../../composables/useConfirm'
 import ProviderBadgeIcon from '../../components/v3/ProviderBadgeIcon.vue'
 
-const activeTab = ref<'models' | 'connections' | 'techniques'>('models')
+const route = useRoute()
+const activeTab = ref<'models' | 'connections' | 'techniques'>(
+  route.query.tab === 'connections' ? 'connections' : 'models'
+)
+watch(() => route.query.tab, (t) => {
+  if (t === 'connections' || t === 'models') activeTab.value = t
+})
+const showAllModels = ref(false)
+const FOCUSED_IDS = new Set(['gemini', 'parakeet-ctc-0.6b-vi-onnx', 'gipformer1.5-68m-rnnt', 'openai-placeholder'])
+
+// Quick API Key inputs (Gemini + OpenAI Placeholder)
+const quickGeminiKey = ref('')
+const quickOpenAiKey = ref('')
+const savingQuickKey = ref<string>('')
 const loading = ref(false)
 const error = ref('')
 const notice = ref('')
@@ -60,6 +74,7 @@ const selectedTechId = ref<string>('')
 
 const filteredModels = computed(() => {
   return models.value.filter((m) => {
+    if (!showAllModels.value && !FOCUSED_IDS.has(m.id)) return false
     const q = modelSearch.value.trim().toLowerCase()
     if (q && !(m.display_name.toLowerCase().includes(q) || m.model_id.toLowerCase().includes(q))) return false
     if (modelStatusFilter.value !== 'all' && m.status !== modelStatusFilter.value) return false
@@ -277,6 +292,48 @@ async function toggleTech(t: V3Technique) {
   }
 }
 
+async function saveQuickKey(provider: 'google_ai' | 'openai') {
+  const key = (provider === 'google_ai' ? quickGeminiKey.value : quickOpenAiKey.value).trim()
+  if (!key) {
+    error.value = `Vui lòng nhập API Key cho ${provider === 'google_ai' ? 'Gemini' : 'OpenAI'}.`
+    return
+  }
+  savingQuickKey.value = provider
+  error.value = ''
+  notice.value = ''
+  try {
+    const existing = connections.value.find((c) => c.provider === provider)
+    let connId = existing?.id
+    if (existing) {
+      await v3Api.updateConnection(existing.id, { api_key: key, enabled: true })
+    } else {
+      const created = await v3Api.createConnection({
+        provider,
+        name: provider === 'google_ai' ? 'Google Gemini API Key' : 'OpenAI API Key (Placeholder)',
+        auth_mode: 'api_key',
+        api_key: key,
+        enabled: true,
+      })
+      connId = created.id
+    }
+    if (provider === 'google_ai') {
+      quickGeminiKey.value = ''
+      if (connId) {
+        const res = await v3Api.testConnection(connId)
+        notice.value = res.ok ? `Đã lưu & kết nối Gemini thành công!` : `Đã lưu Gemini API Key (${res.message})`
+      }
+    } else {
+      quickOpenAiKey.value = ''
+      notice.value = 'Đã lưu OpenAI API Key (Placeholder).'
+    }
+    await loadAll()
+  } catch (e: any) {
+    error.value = e?.message || 'Không lưu được API Key.'
+  } finally {
+    savingQuickKey.value = ''
+  }
+}
+
 onMounted(loadAll)
 </script>
 
@@ -284,8 +341,8 @@ onMounted(loadAll)
   <div class="v3-page">
     <div class="v3-page-head">
       <div>
-        <h1 class="v3-page-title">Mô hình & kỹ thuật</h1>
-        <p class="v3-page-sub">Quản lý các mô hình nhận diện, kết nối API và kỹ thuật xử lý âm thanh cho hệ thống.</p>
+        <h1 class="v3-page-title">Mô hình &amp; API Key</h1>
+        <p class="v3-page-sub">Quản lý 3 mô hình chính (Gemini, Parakeet ONNX, Gipformer RNN-T) và cấu hình API Key (Gemini / OpenAI Placeholder).</p>
       </div>
       <div style="display:flex; gap:8px;">
         <button v-if="activeTab === 'models'" class="v3-btn v3-btn-primary" @click="openCreateModel">
@@ -297,16 +354,13 @@ onMounted(loadAll)
       </div>
     </div>
 
-    <!-- 3 Tabs matching SCR-07 mockup -->
+    <!-- 2 Focused Tabs: Models & API Keys -->
     <div class="v3-tabs">
       <button class="v3-tab" :class="{ active: activeTab === 'models' }" @click="activeTab = 'models'">
         <Box :size="15" /> Mô hình nhận diện
       </button>
       <button class="v3-tab" :class="{ active: activeTab === 'connections' }" @click="activeTab = 'connections'">
-        <KeyRound :size="15" /> Kết nối & API Key
-      </button>
-      <button class="v3-tab" :class="{ active: activeTab === 'techniques' }" @click="activeTab = 'techniques'">
-        <SlidersHorizontal :size="15" /> Kỹ thuật xử lý
+        <KeyRound :size="15" /> Kết nối &amp; API Key
       </button>
     </div>
 
@@ -363,7 +417,12 @@ onMounted(loadAll)
               </button>
             </div>
           </div>
-          <div class="mt-foot-count">Hiển thị {{ filteredModels.length }} / {{ models.length }}</div>
+          <div class="mt-foot-count" style="display:flex; justify-content:space-between; align-items:center;">
+            <span>Hiển thị {{ filteredModels.length }} / {{ models.length }}</span>
+            <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:12px;">
+              <input type="checkbox" v-model="showAllModels" /> Hiện thêm mô hình khác
+            </label>
+          </div>
         </div>
 
         <!-- Kết nối liên quan -->
@@ -529,13 +588,59 @@ onMounted(loadAll)
     </div>
 
     <!-- ==================== TAB 2: KẾT NỐI & API KEY (SCR-07.2) ==================== -->
-    <div v-else-if="activeTab === 'connections'" class="v3-card">
-      <div class="v3-card-head">
-        <div>
-          <h3 class="v3-card-title">Danh sách kết nối & API Key</h3>
-          <p class="v3-card-sub">API Key được mã hóa bằng Fernet phía Backend, không hiển thị toàn văn và áp dụng ngay lập tức không cần restart.</p>
+    <div v-else-if="activeTab === 'connections'" style="display:flex; flex-direction:column; gap:14px;">
+      <!-- Quick API Key Cards: Gemini + OpenAI Placeholder -->
+      <div class="v3-grid-2">
+        <div class="v3-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <ProviderBadgeIcon provider="google_ai" />
+              <div>
+                <div style="font-weight:700;">Google Gemini API Key</div>
+                <div style="font-size:12px; color:var(--v3-text-muted);">Dùng để gọi nhận diện qua Gemini Cloud API</div>
+              </div>
+            </div>
+            <span class="v3-badge" :class="connections.some(c => c.provider === 'google_ai' && c.has_credentials) ? 'v3-badge-green' : 'v3-badge-amber'">
+              {{ connections.find(c => c.provider === 'google_ai')?.masked_key || 'Chưa cấu hình' }}
+            </span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input v-model="quickGeminiKey" type="password" class="v3-input" style="flex:1;" placeholder="AIza... (Nhập Gemini API Key)" />
+            <button class="v3-btn v3-btn-primary" :disabled="savingQuickKey === 'google_ai'" @click="saveQuickKey('google_ai')">
+              {{ savingQuickKey === 'google_ai' ? 'Đang lưu...' : 'Lưu & Kiểm tra' }}
+            </button>
+          </div>
+        </div>
+
+        <div class="v3-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <ProviderBadgeIcon provider="openai" />
+              <div>
+                <div style="font-weight:700;">OpenAI API Key <span class="v3-badge v3-badge-gray" style="margin-left:4px;">Placeholder</span></div>
+                <div style="font-size:12px; color:var(--v3-text-muted);">Lưu sẵn khóa OpenAI (Whisper / GPT-4o Transcribe) cho giai đoạn tiếp theo</div>
+              </div>
+            </div>
+            <span class="v3-badge" :class="connections.some(c => c.provider === 'openai' && c.has_credentials) ? 'v3-badge-green' : 'v3-badge-gray'">
+              {{ connections.find(c => c.provider === 'openai')?.masked_key || 'Placeholder' }}
+            </span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input v-model="quickOpenAiKey" type="password" class="v3-input" style="flex:1;" placeholder="sk-... (Placeholder cho OpenAI API Key)" />
+            <button class="v3-btn" :disabled="savingQuickKey === 'openai'" @click="saveQuickKey('openai')">
+              {{ savingQuickKey === 'openai' ? 'Đang lưu...' : 'Lưu Key' }}
+            </button>
+          </div>
         </div>
       </div>
+
+      <div class="v3-card">
+        <div class="v3-card-head">
+          <div>
+            <h3 class="v3-card-title">Danh sách kết nối &amp; API Key</h3>
+            <p class="v3-card-sub">API Key được mã hóa bằng Fernet phía Backend, không hiển thị toàn văn và áp dụng ngay lập tức không cần restart.</p>
+          </div>
+        </div>
 
       <table v-if="connections.length" class="v3-table">
         <thead>
@@ -574,8 +679,9 @@ onMounted(loadAll)
       </table>
       <div v-else class="v3-empty">
         <h4>Chưa có kết nối Cloud nào được lưu</h4>
-        <p>Thêm API Key cho Google AI (Gemini), Azure Speech hoặc AWS Transcribe trực tiếp trên web mà không cần sửa file .env.</p>
+        <p>Nhập API Key phía trên hoặc bấm "Thêm kết nối" để cấu hình.</p>
         <button class="v3-btn v3-btn-primary" @click="openCreateConn"><Plus :size="14" /> Thêm kết nối đầu tiên</button>
+      </div>
       </div>
     </div>
 

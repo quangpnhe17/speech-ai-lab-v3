@@ -16,26 +16,24 @@ export interface NavGroup {
   items: NavItem[]
 }
 
-/** Unified V3 Sidebar (MD §1 & §14): 6 items across 2 sections. Benchmark lives inside Datasets. */
+/** Focused Sidebar: streamlined for Live Voice & File Upload testing + Models & API Keys. */
 export const navGroups: NavGroup[] = [
   {
     key: 'experiment',
-    label: 'THỰC NGHIỆM',
+    label: 'THỬ NGHIỆM',
     labelEn: 'EXPERIMENTS',
     items: [
-      { path: '/', name: 'dashboard', key: 'overview', label: 'Tổng quan', labelEn: 'Overview', icon: 'LayoutGrid' },
-      { path: '/experiments', name: 'experiments', key: 'experiments', label: 'Thử nghiệm nhận diện', labelEn: 'Recognition Lab', icon: 'Mic' },
-      { path: '/datasets', name: 'datasets', key: 'datasets', label: 'Bộ dữ liệu', labelEn: 'Datasets', icon: 'Database' },
+      { path: '/experiments', name: 'experiments', key: 'experiments', label: 'Thử nghiệm giọng nói', labelEn: 'Voice & File Lab', icon: 'Mic' },
+      { path: '/gemini-script', name: 'gemini-script', key: 'gemini-script', label: 'Bóc băng kịch bản', labelEn: 'Gemini Script Studio', icon: 'Sparkles' },
       { path: '/history', name: 'history', key: 'history', label: 'Lịch sử thử nghiệm', labelEn: 'History', icon: 'History' },
     ],
   },
   {
     key: 'resources',
-    label: 'TÀI NGUYÊN',
-    labelEn: 'RESOURCES',
+    label: 'CẤU HÌNH',
+    labelEn: 'CONFIGURATION',
     items: [
-      { path: '/models', name: 'models', key: 'models', label: 'Mô hình & kỹ thuật', labelEn: 'Models & Tech', icon: 'Settings' },
-      { path: '/knowledge', name: 'knowledge', key: 'knowledge', label: 'Kiến thức AI', labelEn: 'AI Knowledge', icon: 'BookOpen' },
+      { path: '/models', name: 'models', key: 'models', label: 'Mô hình & API Key', labelEn: 'Models & API Keys', icon: 'Settings' },
     ],
   },
 ]
@@ -59,8 +57,10 @@ export function navOf(path: string): { group: NavGroup; item: NavItem } | null {
 export const router = createRouter({
   history: createWebHistory(),
   routes: [
-    { path: '/', name: 'dashboard', component: () => import('./views/v3/DashboardView.vue') },
+    { path: '/', redirect: '/experiments' },
+    { path: '/dashboard', name: 'dashboard', component: () => import('./views/v3/DashboardView.vue') },
     { path: '/experiments', name: 'experiments', component: () => import('./views/v3/ExperimentsView.vue') },
+    { path: '/gemini-script', name: 'gemini-script', component: () => import('./views/v3/GeminiScriptView.vue') },
     { path: '/datasets', name: 'datasets', component: () => import('./views/v3/DatasetsListView.vue') },
     { path: '/datasets/:id', name: 'dataset-detail', component: () => import('./views/v3/DatasetDetailView.vue') },
     { path: '/datasets/:id/benchmark', name: 'dataset-benchmark', component: () => import('./views/v3/BenchmarkWizardView.vue') },

@@ -29,6 +29,7 @@ def _provider_label(provider: str) -> str:
         "azure": "Microsoft Azure",
         "aws": "Amazon Web Services",
         "vinai_local": "VinAI • Local",
+        "g_group_local": "G-Group AI Lab • Local",
         "openai": "OpenAI",
         "local_custom": "Local / Custom",
     }.get(provider, provider)
@@ -44,6 +45,9 @@ def _compute_model_status(row: Any, adapters: dict[str, Any], conn_row: Any | No
         ok, reason = adapter.is_configured()
         if ok:
             return "ready", "Mô hình sẵn sàng sử dụng trong các tính năng Thử nghiệm và Benchmark."
+        return "unconfigured", reason
+    if row["adapter_id"] == "openai-placeholder":
+        ok, reason = adapter.is_configured()
         return "unconfigured", reason
     # Cloud model: check DB connection first, then adapter fallback
     if conn_row and conn_row["enabled"]:

@@ -176,6 +176,11 @@ export const v3Api = {
   benchmarkExportCsvUrl: (id: string) => apiUrl(`/api/v3/benchmarks/${id}/export.csv`),
   benchmarkExportJsonUrl: (id: string) => apiUrl(`/api/v3/benchmarks/${id}/export.json`),
 
+  // ---- Gemini Script Studio (FFmpeg Clean + Silence Chunking + Structured JSON)
+  preprocessGeminiScript: (body: any) => api.post<any>('/api/v3/gemini-script/preprocess', body),
+  runGeminiScript: (body: any) => api.post<any>('/api/v3/gemini-script/run', body),
+  geminiScriptAudioUrl: (runId: string) => apiUrl(`/api/v3/gemini-script/${runId}/audio`),
+
   // ---- Dashboard (SCR-01)
   getResourceProfile: (params: Record<string, any> = {}) => api.get<any>(`/api/v3/dashboard/resources${qs(params)}`),
   getDashboard: (params: Record<string, any> = {}) => api.get<any>(`/api/v3/dashboard${qs(params)}`),

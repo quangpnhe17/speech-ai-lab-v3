@@ -28,6 +28,7 @@ from app.api import (  # noqa: E402
     v3_dashboard,
     v3_datasets,
     v3_experiments,
+    v3_gemini_script,
     v3_models,
 )
 from app.benchmark.engine_v3 import recover_interrupted_benchmarks  # noqa: E402
@@ -81,6 +82,7 @@ for r in (
     datasets.router,
     v3_models.router,
     v3_experiments.router,
+    v3_gemini_script.router,
     v3_datasets.router,
     v3_benchmarks.router,
     v3_dashboard.router,

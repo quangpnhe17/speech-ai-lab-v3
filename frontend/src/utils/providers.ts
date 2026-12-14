@@ -36,7 +36,10 @@ export function knowledgeArticle(id: string): string {
 export function shortName(id: string, models: ModelEntry[]): string {
   const known: Record<string, string> = {
     'parakeet-ctc-0.6b-vi': 'NVIDIA Parakeet',
+    'parakeet-ctc-0.6b-vi-onnx': 'Parakeet ONNX',
+    'gipformer1.5-68m-rnnt': 'Gipformer 1.5 68M RNN-T',
     gemini: 'Google Gemini',
+    'openai-placeholder': 'OpenAI (Placeholder)',
     'aws-transcribe-batch': 'Amazon Transcribe',
     'aws-transcribe-streaming': 'Amazon Transcribe Streaming',
     phowhisper: 'PhoWhisper',

@@ -81,9 +81,21 @@ watch(() => currentAudioSample.value?.id, async (id) => {
   }
 }, { immediate: true })
 
-// Only models that can actually run are offered for selection.
-const availableModels = computed(() => models.value.filter((m) => m.status === 'ready' && m.enabled !== false))
-const unavailableModels = computed(() => models.value.filter((m) => !(m.status === 'ready' && m.enabled !== false)))
+// Focus on the 3 main models + OpenAI placeholder
+const FOCUSED_MODEL_IDS = new Set([
+  'gemini',
+  'parakeet-ctc-0.6b-vi-onnx',
+  'gipformer1.5-68m-rnnt',
+])
+const PLACEHOLDER_MODEL_IDS = new Set(['openai-placeholder'])
+
+// Only focused models that can actually run are offered for selection.
+const availableModels = computed(() =>
+  models.value.filter((m) => FOCUSED_MODEL_IDS.has(m.id) && m.status === 'ready' && m.enabled !== false)
+)
+const unavailableModels = computed(() =>
+  models.value.filter((m) => (FOCUSED_MODEL_IDS.has(m.id) || PLACEHOLDER_MODEL_IDS.has(m.id)) && !(m.status === 'ready' && m.enabled !== false))
+)
 const totalSolutionsCount = computed(() => selectedModelIds.value.length)
 
 const activeSolutionsSpec = computed(() =>
@@ -197,7 +209,7 @@ function restoreSelection() {
     const raw = localStorage.getItem(SELECTION_KEY)
     if (!raw) return
     const saved = JSON.parse(raw) as { models?: string[]; techs?: Record<string, string[]> }
-    const byId = new Map(models.value.filter((m) => m.status === 'ready').map((m) => [m.id, m]))
+    const byId = new Map(models.value.filter((m) => FOCUSED_MODEL_IDS.has(m.id) && m.status === 'ready').map((m) => [m.id, m]))
     const ids = (saved.models || []).filter((id) => byId.has(id))
     const techMap: Record<string, string[]> = {}
     for (const id of ids) {
@@ -232,11 +244,11 @@ async function loadInitial() {
     datasets.value = dRes.items || []
     existingAudios.value = aRes.items || []
 
-    // Restore the saved model + configuration selection (survives reloads); fall back to the first ready model
+    // Restore the saved model + configuration selection (survives reloads); fall back to all ready focused models
     restoreSelection()
     if (!selectedModelIds.value.length) {
-      const ready = models.value.filter((m) => m.status === 'ready')
-      if (ready.length) selectedModelIds.value = [ready[0].id]
+      const ready = models.value.filter((m) => FOCUSED_MODEL_IDS.has(m.id) && m.status === 'ready')
+      if (ready.length) selectedModelIds.value = ready.map((m) => m.id)
     }
     selectionRestored = true
     if (datasets.value.length && !targetDatasetId.value) {
@@ -401,6 +413,35 @@ async function stopLiveRecording() {
     }
   } catch (e: any) {
     errorMsg.value = e?.message || 'Lỗi khi hoàn tất ghi âm.'
+  }
+}
+
+// Inline reference editor (script chuẩn) shown next to the audio, before any recognition has run.
+const inlineRef = ref('')
+watch(
+  [() => currentAudioSample.value?.id, () => currentSession.value?.active_reference?.text],
+  () => {
+    inlineRef.value = currentSession.value?.active_reference?.text || currentAudioSample.value?.ref_text || ''
+  },
+  { immediate: true },
+)
+
+async function loadRefFile(ev: Event) {
+  const input = ev.target as HTMLInputElement
+  const file = input.files?.[0]
+  if (!file) return
+  try {
+    inlineRef.value = (await file.text()).replace(/^\uFEFF/, '').trim()
+  } finally {
+    input.value = ''
+  }
+}
+
+async function saveInlineRef(status: 'draft' | 'verified') {
+  refDraft.value = inlineRef.value
+  await submitReference(status)
+  if (!errorMsg.value && currentAudioSample.value) {
+    currentAudioSample.value = { ...currentAudioSample.value, ref_text: inlineRef.value.trim(), ref_status: status }
   }
 }
 
@@ -611,12 +652,12 @@ onUnmounted(() => {
     <BackButton v-if="route.query.session" to="/history" label="Quay lại lịch sử thử nghiệm" />
     <div class="v3-page-head">
       <div>
-        <h1 class="v3-page-title">Thử nghiệm nhận diện</h1>
-        <p class="v3-page-sub">Ghi âm trực tiếp, tải file âm thanh và so sánh kết quả giữa các mô hình, kỹ thuật xử lý.</p>
+        <h1 class="v3-page-title">Thử nghiệm nhận diện giọng nói</h1>
+        <p class="v3-page-sub">Thử nghiệm giọng nói trực tiếp hoặc tải file âm thanh với Gemini, Parakeet (ONNX) và Gipformer 1.5 RNN-T.</p>
       </div>
     </div>
 
-    <!-- 3 Source Tabs (SCR-02.1 / 02.2 / 02.3) -->
+    <!-- 3 Focused Source Tabs: Live Voice, File Upload, Sample Files -->
     <div class="v3-tabs">
       <button class="v3-tab" :class="{ active: sourceTab === 'live' }" @click="sourceTab = 'live'">
         <Mic :size="15" /> Ghi âm trực tiếp
@@ -625,19 +666,19 @@ onUnmounted(() => {
         <Upload :size="15" /> Tải file âm thanh
       </button>
       <button class="v3-tab" :class="{ active: sourceTab === 'existing' }" @click="sourceTab = 'existing'">
-        <FileAudio :size="15" /> Âm thanh có sẵn
+        <FileAudio :size="15" /> File mẫu có sẵn
       </button>
     </div>
 
-    <!-- Compact Toolbar matching mockup a29f0e14 -->
+    <!-- Compact Toolbar -->
     <div class="v3-filter-bar" style="justify-content:space-between;">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
         <button class="v3-btn" @click="showModelModal = true">
           <Layers :size="14" /> Mô hình ({{ selectedModelIds.length }}) <ChevronDown :size="13" />
         </button>
-        <button class="v3-btn" @click="openConfigPopup">
-          <Settings2 :size="14" /> Cấu hình ({{ activeSolutionsSpec.every(s => s.config_label === 'RAW') ? 'RAW' : 'Tùy chỉnh' }}) <ChevronDown :size="13" />
-        </button>
+        <router-link to="/models?tab=connections" class="v3-btn" style="text-decoration:none;">
+          <Settings2 :size="14" /> API Key (Gemini / OpenAI)
+        </router-link>
 
         <!-- Live source controls -->
         <template v-if="sourceTab === 'live'">
@@ -678,14 +719,19 @@ onUnmounted(() => {
 
         <!-- Existing audio controls -->
         <template v-else>
-          <select class="v3-select" style="min-width:260px;" @change="(e: any) => { const s = existingAudios.find(x => x.id === e.target.value); if (s) selectExistingAudio(s) }">
-            <option value="">— Chọn âm thanh từ kho / lịch sử —</option>
+          <select
+            class="v3-select"
+            style="min-width:280px; max-width:380px;"
+            :value="currentAudioSample?.id || ''"
+            @change="(e: any) => { const s = existingAudios.find(x => x.id === e.target.value); if (s) selectExistingAudio(s) }"
+          >
+            <option value="">— Chọn file mẫu có sẵn —</option>
             <option v-for="a in existingAudios" :key="a.id" :value="a.id">
-              {{ a.filename }} ({{ a.duration_s?.toFixed(1) }}s) {{ a.ref_status === 'verified' ? '✓ Đã xác minh' : '' }}
+              {{ a.filename }} ({{ a.duration_s?.toFixed(1) }}s){{ a.ref_text ? ' · Có script chuẩn' : '' }}
             </option>
           </select>
           <button class="v3-btn v3-btn-primary" :disabled="running || !currentAudioSample" @click="runRecognitionOnCurrentAudio('existing')">
-            <Play :size="14" /> {{ running ? 'Đang nhận diện...' : 'Nhận diện' }}
+            <Play :size="14" /> {{ running ? 'Đang nhận diện...' : 'Bắt đầu nhận diện' }}
           </button>
         </template>
       </div>
@@ -699,6 +745,57 @@ onUnmounted(() => {
 
     <div v-if="errorMsg" class="v3-card" style="margin-bottom:12px; border-color:#fecaca; background:#fef2f2; color:#991b1b;">{{ errorMsg }}</div>
     <div v-if="infoMsg" class="v3-card" style="margin-bottom:12px; border-color:#bbf7d0; background:#f0fdf4; color:#166534;">{{ infoMsg }}</div>
+
+    <!-- Always-visible Audio Player & Script Chuẩn for current sample/upload/recording -->
+    <div v-if="currentAudioSample && !liveActive" class="v3-card exp-preview-card">
+      <div class="exp-preview-audio">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+          <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+            <AudioLines :size="15" color="#16794c" />
+            <strong style="font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ currentAudioSample.filename }}</strong>
+            <span class="v3-badge v3-badge-gray">{{ currentAudioSample.duration_s?.toFixed(1) }}s</span>
+          </div>
+          <a :href="v3Api.audioStreamUrl(currentAudioSample.id)" download class="v3-btn v3-btn-sm">
+            <Download :size="13" /> Tải WAV
+          </a>
+        </div>
+        <audio controls :src="v3Api.audioStreamUrl(currentAudioSample.id)" style="width:100%; height:36px;"></audio>
+      </div>
+      <div class="exp-preview-ref">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <FileCheck2 :size="15" color="#16794c" />
+            <strong style="font-size:13.5px;">Script chuẩn (Văn bản gốc)</strong>
+            <span
+              v-if="(currentSession?.active_reference?.status || currentAudioSample.ref_status) === 'verified'"
+              class="v3-badge v3-badge-green"
+            >
+              ✓ Đã xác minh
+            </span>
+          </div>
+          <label class="v3-btn v3-btn-sm" style="cursor:pointer;" title="Nạp script chuẩn từ file .txt">
+            <Upload :size="12" /> Nạp file .txt
+            <input type="file" accept=".txt,text/plain" style="display:none;" data-testid="ref-file" @change="loadRefFile" />
+          </label>
+        </div>
+        <textarea
+          v-model="inlineRef"
+          class="exp-inline-ref"
+          rows="3"
+          data-testid="inline-ref"
+          placeholder="Dán script chuẩn (lời nói đúng, do người nghe lại và sửa) để tính WER/CER. Không dùng kết quả của model làm chuẩn."
+        ></textarea>
+        <div style="display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap;">
+          <button class="v3-btn v3-btn-sm v3-btn-primary" :disabled="savingRef || !inlineRef.trim()" data-testid="inline-ref-verify" @click="saveInlineRef('verified')">
+            <FileCheck2 :size="12" /> Lưu chuẩn &amp; tính WER
+          </button>
+          <button class="v3-btn v3-btn-sm" :disabled="savingRef || !inlineRef.trim()" data-testid="inline-ref-draft" @click="saveInlineRef('draft')">Lưu nháp</button>
+          <span class="muted" style="font-size:12px;">
+            {{ currentSession ? 'Lưu xong sẽ tính lại WER cho các giải pháp đã chạy.' : 'Lưu trước, rồi nhận diện: WER được tính tự động.' }}
+          </span>
+        </div>
+      </div>
+    </div>
 
     <!-- Active solutions chips bar -->
     <div class="exp-chips-bar">
@@ -840,28 +937,25 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- Diff Legend Bar (exact match to mockup a29f0e14) -->
-    <div class="exp-legend">
+    <!-- Diff Legend Bar (only when reference evaluation is present) -->
+    <div v-if="currentSession?.runs?.some((r: any) => r.evaluation?.alignment?.length)" class="exp-legend">
       <span><i class="leg-box leg-green"></i> <strong>Chữ xanh:</strong> Từ đúng (theo văn bản chuẩn)</span>
       <span><strong style="color:#dc2626; text-decoration:line-through;">Chữ đỏ gạch:</strong> Từ nhận diện sai</span>
       <span><i class="v3-diff-del" style="font-size:11px;">từ</i> Khung nét đứt: Từ bị thiếu</span>
       <span><i class="v3-diff-ins" style="font-size:11px;">từ</i> Từ thừa</span>
     </div>
 
-    <!-- Bottom 4 Tabs (SCR-02.7) -->
+    <!-- Bottom Focused Tabs: Comparison & Audio Playback -->
     <div class="v3-card" style="margin-top:12px;">
       <div class="v3-tabs" style="margin-bottom:12px;">
         <button class="v3-tab" :class="{ active: bottomTab === 'compare' }" @click="bottomTab = 'compare'">
           <BarChart2 :size="14" /> So sánh kết quả
         </button>
-        <button class="v3-tab" :class="{ active: bottomTab === 'errors' }" @click="bottomTab = 'errors'">
-          <AlertTriangle :size="14" /> Thống kê lỗi
-        </button>
         <button class="v3-tab" :class="{ active: bottomTab === 'audio' }" @click="bottomTab = 'audio'">
           <AudioLines :size="14" /> Bản ghi âm chung
         </button>
         <button class="v3-tab" :class="{ active: bottomTab === 'reference' }" @click="bottomTab = 'reference'">
-          <FileCheck2 :size="14" /> Văn bản chuẩn & đánh giá
+          <FileCheck2 :size="14" /> Script chuẩn &amp; tính WER
         </button>
       </div>
 
@@ -970,8 +1064,8 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- Bottom Collapsible Bars (matching mockup a29f0e14) -->
-    <div class="v3-card exp-collapse-bar" style="margin-top:10px;">
+    <!-- Bottom Collapsible Bars (temporarily hidden in focused UI) -->
+    <div v-if="false" class="v3-card exp-collapse-bar" style="margin-top:10px;">
       <div style="display:flex; align-items:center; gap:10px; cursor:pointer;" @click="bottomTab = 'reference'">
         <ChevronRight :size="15" />
         <strong>Văn bản chuẩn & đánh giá</strong>
@@ -1142,6 +1236,10 @@ onUnmounted(() => {
 
 <style scoped>
 .exp-rec-btn { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+.exp-preview-card { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; margin-bottom: 12px; align-items: start; }
+.exp-inline-ref { width: 100%; box-sizing: border-box; resize: vertical; background: #fff; border: 1px solid var(--v3-border); border-radius: 6px; padding: 8px 10px; font: inherit; font-size: 13.5px; line-height: 1.5; color: var(--v3-text); min-height: 64px; }
+.exp-preview-ref-text { background: #f8fafc; border: 1px solid var(--v3-border); border-radius: 6px; padding: 8px 10px; font-size: 13.5px; line-height: 1.5; color: var(--v3-text); max-height: 84px; overflow-y: auto; }
+@media (max-width: 900px) { .exp-preview-card { grid-template-columns: 1fr; } }
 .exp-rec-dot { width: 10px; height: 10px; border-radius: 50%; background: #dc2626; display: inline-block; }
 .exp-timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; padding: 0 8px; }
 .exp-chips-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }

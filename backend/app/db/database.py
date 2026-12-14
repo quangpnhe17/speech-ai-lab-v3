@@ -310,6 +310,43 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 
 DEFAULT_MODELS: list[dict[str, Any]] = [
     {
+        "id": "gipformer1.5-68m-rnnt",
+        "provider": "g_group_local",
+        "adapter_id": "gipformer1.5-68m-rnnt",
+        "model_id": "g-group-ai-lab/gipformer1.5-68M-rnnt",
+        "version": "1.5-68M",
+        "display_name": "Gipformer 1.5 68M RNN-T",
+        "description": "Mô hình Zipformer RNN-T 68M tối ưu cho tiếng Việt (sherpa-onnx int8), chạy nội bộ nhẹ và nhanh.",
+        "runtime_type": "local",
+        "modes": ["streaming", "batch"],
+        "languages": ["Tiếng Việt"],
+        "timeout_s": 120,
+        "max_concurrency": 1,
+        "compatible_techniques": [
+            "denoise_spectral",
+            "audio_normalize",
+            "vad_chunking",
+            "chunk_overlap",
+            "transcript_postprocess",
+        ],
+    },
+    {
+        "id": "openai-placeholder",
+        "provider": "openai",
+        "adapter_id": "openai-placeholder",
+        "model_id": "gpt-4o-transcribe",
+        "version": "placeholder",
+        "display_name": "OpenAI STT (Placeholder)",
+        "description": "Placeholder cấu hình API Key OpenAI (chưa bật gọi nhận diện trực tiếp).",
+        "runtime_type": "cloud",
+        "modes": ["streaming", "batch"],
+        "languages": ["Tiếng Việt", "English", "Đa ngôn ngữ"],
+        "timeout_s": 120,
+        "max_concurrency": 2,
+        "enabled": 0,
+        "compatible_techniques": [],
+    },
+    {
         # Same checkpoint as "parakeet-ctc-0.6b-vi", run on ONNX Runtime (exported by
         # scripts/export_parakeet_onnx.py; transcripts verified identical to the PyTorch/NeMo path).
         "id": "parakeet-ctc-0.6b-vi-onnx",
@@ -546,7 +583,7 @@ def _seed_default_models(conn: sqlite3.Connection, now: str) -> None:
                 m["max_concurrency"],
                 json.dumps(m.get("params") or {}, ensure_ascii=False),
                 json.dumps(m["compatible_techniques"], ensure_ascii=False),
-                1,
+                int(m.get("enabled", 1)),
                 "ready" if m["runtime_type"] == "local" else "unconfigured",
                 now,
                 now,
