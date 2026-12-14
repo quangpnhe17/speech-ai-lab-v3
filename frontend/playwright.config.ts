@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test'
 import path from 'node:path'
 
 // E2E runs against the REAL backend (http://127.0.0.1:8000) and REAL models through the Vite dev
-// server. Start both first (see docs/TEST_PLAN.md). The microphone is Chromium's fake capture device
+// server. Start both first (see docs/DEVELOPMENT_GUIDE.md). The microphone is Chromium's fake capture device
 // fed with a Vietnamese VIVOS clip (e2e/fixtures/fake_mic_48k.wav, 48 kHz stereo).
 const fakeMic = path.resolve('e2e/fixtures/fake_mic_48k.wav')
 

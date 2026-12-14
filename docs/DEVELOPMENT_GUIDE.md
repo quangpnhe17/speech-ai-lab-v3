@@ -58,7 +58,7 @@ cd frontend; npm run dev
 `--reload` khởi động lại process ⇒ model phải nạp lại (cold start ~17 s).
 
 ## Kiểm tra chất lượng
-`npm run typecheck`, `npm test`, `npm run e2e`, `pytest -q`. Xem TEST_PLAN.md.
+`npm run typecheck`, `npm test`, `npm run e2e`, `pytest -q`.
 
 ## Ghi chú Windows
 - `PYTHONIOENCODING=utf-8` khi in tiếng Việt ra console.

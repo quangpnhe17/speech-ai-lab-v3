@@ -264,7 +264,7 @@ Date of all checks: 2026-12-09. Files written:
 
 ### Project files read
 
-`docs/research/AGENT_BRIEF.md`, `docs/KNOWLEDGE_CENTER_DESIGN.md`, `SPEECH_AI_BENCHMARK_LAB_V2_MASTER_PROMPT.md` (lines 1167–1227, 1421–1530),
+`docs/research/AGENT_BRIEF.md`, `docs/KNOWLEDGE_CENTER_DESIGN.md`, `SPEECH_AI_BENCHMARK_LAB_V2_MASTER_PROMPT.md (đã gỡ khỏi repo)` (lines 1167–1227, 1421–1530),
 `docs/BENCHMARK_REPORT.md` (B1, B2 run `fd902f58`, section 4 cost, 5 blocked, 6 fixes), `docs/AI_MODEL_RESEARCH.md` (sections 2, 8, 9),
 `backend/app/providers/stt/whisper.py`, `backend/app/providers/stt/gemini.py`, `backend/app/providers/summarization/summarizers.py`,
 `backend/app/services/cost.py`, `backend/configs/pricing.json`, `backend/app/core/config.py` (GEMINI_*), `backend/.env.example`,
@@ -469,10 +469,10 @@ Date: 2026-12-09.
 |---|---|
 | docs/research/AGENT_BRIEF.md | UI vocabulary, routes, slugs, config keys |
 | docs/KNOWLEDGE_CENTER_DESIGN.md | Authoring contract |
-| SPEECH_AI_BENCHMARK_LAB_V2_MASTER_PROMPT.md (lines 621–782) | User Guide requirements, FAQ list |
+| SPEECH_AI_BENCHMARK_LAB_V2_MASTER_PROMPT.md (đã gỡ khỏi repo) (lines 621–782) | User Guide requirements, FAQ list |
 | README.md | Start commands, FFmpeg install and lookup order, torch CUDA reinstall, driver requirement, cloud setup keys, data folders, troubleshooting table |
 | docs/BENCHMARK_REPORT.md | All numbers quoted (runs 984090bf, fd902f58, 200595e8, 833a2770, B6 live session 8ee99e68, B7 diarization 8d9ae82b), prices verified 2026-12-09, caveats (VIVOS clean speech, PhoWhisper contamination, cloud untested, fp16 slower) |
-| docs/TEST_PLAN.md | Reconnect logic exists but has no automated E2E test; interrupted-run recovery |
+| docs/TEST_PLAN.md (đã gỡ khỏi repo) | Reconnect logic exists but has no automated E2E test; interrupted-run recovery |
 | frontend/src/views/LiveView.vue, frontend/src/composables/useRecorder.ts | Chunk length range 2–30 s, partials only for local, pause sends no audio, 120 s resend buffer (1200 frames × 0.1 s), up to 20 reconnect attempts, cloud confirmation |
 | frontend/src/views/FileView.vue, frontend/src/components/AudioSourcePicker.vue | Accepted extensions, upload/previous upload/recording sources, chunking strategies, full-file mode has no intermediate progress, cancel, TXT/SRT/JSON export |
 | frontend/src/views/BenchmarkView.vue, BenchmarkDetailView.vue | Repeats, warm-up, modes, cold start, cloud confirmation text (repeats + warm-up × concurrency), result columns, p95 only with ≥ 20 samples, export JSON/CSV/MD/TXT, cost tab |
@@ -497,7 +497,7 @@ Date: 2026-12-09.
   is inferred from the brief and the existing fields; the old view had "Defaults / Benchmark / Cost / Storage / Backend configuration".
 - Re-running a benchmark that contains a cloud target: the old History view calls the re-run endpoint without a new confirmation
   dialog (the saved configuration carries the earlier confirmation). The guide only warns that fees apply again.
-- WebSocket reconnect/resend is implemented but has no automated end-to-end test (TEST_PLAN.md: NOT VERIFIED).
+- WebSocket reconnect/resend is implemented but has no automated end-to-end test (TEST_PLAN.md, đã gỡ khỏi repo: NOT VERIFIED).
 - No claims were placed in `::: unverified` blocks; numbers are only from BENCHMARK_REPORT.md.
 
 ---

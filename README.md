@@ -26,7 +26,7 @@ Dự án **không** sửa và không phụ thuộc source code của Trí Đức
   [PROVIDER_CAPABILITY_MATRIX](docs/PROVIDER_CAPABILITY_MATRIX.md) · [IMPLEMENTATION_PLAN_V3](docs/IMPLEMENTATION_PLAN_V3.md) ·
   [FEATURE_SCOPE_V3](docs/FEATURE_SCOPE_V3.md) · Thiết kế: [audio](docs/AUDIO_PROCESSING_DESIGN.md) ·
   [transcript](docs/TRANSCRIPT_PROCESSING_DESIGN.md) · [live benchmark](docs/LIVE_BENCHMARK_DESIGN.md) ·
-  [datasets](docs/DATASET_GUIDE.md) · [TEST_REPORT](docs/TEST_REPORT.md).
+  [datasets](docs/DATASET_GUIDE.md).
 - Thí nghiệm có kiểm soát: `cd backend; .venv/Scripts/python.exe scripts/run_experiments.py http://127.0.0.1:8000 B D E C S FL`
   (tạo dataset ghép: `scripts/make_concat_dataset.py`).
 - Silero VAD: `.venv/Scripts/python.exe -m pip install --no-deps silero-vad` (dùng torch sẵn có, không nâng cấp gì).
@@ -42,8 +42,7 @@ Dự án **không** sửa và không phụ thuộc source code của Trí Đức
 - **Kiến thức AI** — `/knowledge`: 12 chương Speech AI & Applied AI Engineering, hai mức *Cơ bản / Chuyên sâu*, sơ đồ, công thức,
   code, nguồn tham khảo có ngày kiểm chứng; 6 công cụ tính tại `/knowledge/tools`.
 - Mở tài liệu hay đổi màn hình khi đang ghi âm / đang so sánh không làm mất phiên (header hiện phiên đang chạy để quay lại).
-- Báo cáo: [UX_IMPROVEMENT_REPORT](docs/UX_IMPROVEMENT_REPORT.md) · [TEST_REPORT](docs/TEST_REPORT.md) ·
-  [KNOWLEDGE_CENTER_DESIGN](docs/KNOWLEDGE_CENTER_DESIGN.md) · [AI_KNOWLEDGE_RESEARCH](docs/AI_KNOWLEDGE_RESEARCH.md).
+- Tài liệu: [KNOWLEDGE_CENTER_DESIGN](docs/KNOWLEDGE_CENTER_DESIGN.md) · [AI_KNOWLEDGE_RESEARCH](docs/AI_KNOWLEDGE_RESEARCH.md).
 > Kết quả đo thực tế xem [docs/BENCHMARK_REPORT.md](docs/BENCHMARK_REPORT.md).
 
 ## Kiến trúc tóm tắt
@@ -189,7 +188,7 @@ cd backend;  .venv/Scripts/python.exe -m pytest -q            # unit + integrati
 cd frontend; npm test                                          # Vitest (i18n parity, calculators, docs content, renderer…)
 cd frontend; npx playwright install chromium; npm run e2e      # E2E thật (backend + frontend phải đang chạy)
 ```
-Test cloud có phí chỉ chạy khi `LAB_ALLOW_CLOUD_TESTS=1`. Chi tiết: [docs/TEST_PLAN.md](docs/TEST_PLAN.md), kết quả V2: [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+Test cloud có phí chỉ chạy khi `LAB_ALLOW_CLOUD_TESTS=1`. Cách chạy test: xem [docs/DEVELOPMENT_GUIDE.md](docs/DEVELOPMENT_GUIDE.md).
 
 Tài liệu sinh từ nội dung trong ứng dụng (sau khi sửa `frontend/src/content`): `cd frontend; node scripts/build-docs.mjs`.
 Rà soát giao diện bằng screenshot: `node scripts/visual-review.mjs <thư mục ảnh>` (frontend + backend đang chạy).
@@ -217,13 +216,12 @@ Rà soát giao diện bằng screenshot: `node scripts/visual-review.mjs <thư m
 ## Tài liệu
 
 [REQUIREMENTS](docs/REQUIREMENTS.md) · [TECHNICAL_DESIGN](docs/TECHNICAL_DESIGN.md) · [AI_MODEL_RESEARCH](docs/AI_MODEL_RESEARCH.md) ·
-[API_DESIGN](docs/API_DESIGN.md) · [BENCHMARK_PLAN](docs/BENCHMARK_PLAN.md) · [IMPLEMENTATION_PLAN](docs/IMPLEMENTATION_PLAN.md) ·
-[TEST_PLAN](docs/TEST_PLAN.md) · [DEPLOYMENT_GUIDE](docs/DEPLOYMENT_GUIDE.md) · [DEVELOPMENT_GUIDE](docs/DEVELOPMENT_GUIDE.md) ·
+[API_DESIGN](docs/API_DESIGN.md) · [BENCHMARK_PLAN](docs/BENCHMARK_PLAN.md) ·
+[DEPLOYMENT_GUIDE](docs/DEPLOYMENT_GUIDE.md) · [DEVELOPMENT_GUIDE](docs/DEVELOPMENT_GUIDE.md) ·
 [BENCHMARK_REPORT](docs/BENCHMARK_REPORT.md) ·
 [USER_GUIDE_VI](docs/USER_GUIDE_VI.md) · [USER_GUIDE_EN](docs/USER_GUIDE_EN.md) · [GEMINI_SETUP_GUIDE](docs/GEMINI_SETUP_GUIDE.md) ·
 [AWS_SETUP_GUIDE](docs/AWS_SETUP_GUIDE.md) · [I18N_GUIDE](docs/I18N_GUIDE.md) · [KNOWLEDGE_CENTER_DESIGN](docs/KNOWLEDGE_CENTER_DESIGN.md) ·
-[KNOWLEDGE_CONTENT_INDEX](docs/KNOWLEDGE_CONTENT_INDEX.md) · [AI_KNOWLEDGE_RESEARCH](docs/AI_KNOWLEDGE_RESEARCH.md) ·
-[UX_IMPROVEMENT_REPORT](docs/UX_IMPROVEMENT_REPORT.md) · [TEST_REPORT](docs/TEST_REPORT.md)
+[KNOWLEDGE_CONTENT_INDEX](docs/KNOWLEDGE_CONTENT_INDEX.md) · [AI_KNOWLEDGE_RESEARCH](docs/AI_KNOWLEDGE_RESEARCH.md)
 
 ## Giấy phép dữ liệu & model
 

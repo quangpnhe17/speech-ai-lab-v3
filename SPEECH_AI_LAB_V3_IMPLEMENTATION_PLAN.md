@@ -114,7 +114,7 @@
 | `P7-T1` | `KnowledgeHubView` (`SCR-08`): tích hợp 13 bài Kiến thức AI + 13 bài Hướng dẫn sử dụng VI/EN vào Design System V3 | `P1-T5` | `DONE` |
 | `P7-T2` | Unit & Integration Tests cho toàn bộ tính năng V3 (scoring, alignment, combinations, cache reuse, crypto, APIs, HTML report XSS) | `P6-T3` | `DONE` |
 | `P7-T3` | E2E Tests & Visual Verification cả 11 mockup bằng Playwright → lưu `artifacts/ui-verification/`, sửa sai lệch UI | `P7-T1`, `P7-T2` | `DONE` |
-| `P7-T4` | Viết báo cáo nghiệm thu `SPEECH_AI_LAB_V3_IMPLEMENTATION_REPORT.md` | `P7-T3` | `DONE` |
+| `P7-T4` | Viết báo cáo nghiệm thu `SPEECH_AI_LAB_V3_IMPLEMENTATION_REPORT.md` (đã gỡ khỏi repo) | `P7-T3` | `DONE` |
 
 ---
 
