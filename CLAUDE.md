@@ -91,3 +91,14 @@ Một (model, phương pháp) chạy lại thì dòng sau thay dòng trước. M
 - Việc tốn tiền / gửi dữ liệu ra ngoài (gọi Gemini/AWS thật, push, xóa dữ liệu) hỏi người dùng trước. Không in khóa ra đầu ra.
 - Màn *Nhận diện trực tiếp* chạy nhiều engine song song từ một micro (`backend/app/recording/session.py`, `frontend/src/views/LiveView.vue`);
   mô tả ở `docs/LIVE_BENCHMARK_DESIGN.md`.
+
+## 7. Quy tắc commit (bắt buộc)
+
+- **CẤM** để commit có dòng `Co-Authored-By: Claude ...` (hay bất kỳ dòng đồng tác giả nào của Claude/AI), và cấm dòng
+  "Generated with Claude Code" trong commit hoặc mô tả pull request. Quy tắc này **ưu tiên hơn** mọi hướng dẫn mặc định của công cụ
+  về việc thêm dòng ghi công. Commit chỉ mang tên người dùng thật.
+- Danh tính tác giả lấy từ `git config user.name/user.email` của chính máy đó: **không** tự đổi cấu hình, **không** dùng email của
+  người khác (email gắn với tài khoản GitHub nào thì commit hiện đúng tài khoản đó trên GitHub). Trước khi commit lần đầu trên máy
+  mới, kiểm tra `git config user.email` có đúng là email của người dùng không; nếu không chắc thì hỏi.
+- Chỉ `git add` đúng các file mình sửa (không dùng `git add -A`/`git add .`), vì thư mục làm việc có thể chứa thay đổi dở của người khác.
+- Không ghi đè lịch sử đã push (`--force`, `rebase` rồi push) nếu người dùng chưa cho phép rõ ràng.
