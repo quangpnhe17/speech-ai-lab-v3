@@ -45,15 +45,23 @@ def _resolve_gemini_key() -> str | None:
     return get_settings().gemini_api_key
 
 
-def _client():
+def _api_version(model: str | None) -> str | None:
+    """The dedicated speech models (gemini-3.5-transcribe, gemini-transcribe-1) are served on v1beta only (v1 -> 404);
+    other models keep the SDK default so existing behaviour is unchanged."""
+    return "v1beta" if model and "transcribe" in model else None
+
+
+def _client(model: str | None = None):
     s = get_settings()
     api_key = _resolve_gemini_key()
     if not api_key:
         raise ProviderNotConfiguredError("GEMINI_API_KEY is not set")
     from google import genai
     from google.genai import types
-    return genai.Client(api_key=api_key,
-                        http_options=types.HttpOptions(timeout=int(s.gemini_timeout_seconds * 1000)))
+    opts = {"timeout": int(s.gemini_timeout_seconds * 1000)}
+    if _api_version(model):
+        opts["api_version"] = _api_version(model)
+    return genai.Client(api_key=api_key, http_options=types.HttpOptions(**opts))
 
 
 def call_with_retry(fn, *, retries: int, what: str, cancel: CancelToken | None = None):
@@ -157,8 +165,8 @@ class GeminiProvider(STTProvider):
         return types.GenerateContentConfig(**kwargs)
 
     def _generate(self, parts, options: STTOptions, cancel: CancelToken | None, json_mode: bool):
-        client = _client()
         model = options.model or self.model_name
+        client = _client(model)
         prompt = options.prompt or BASELINE_PROMPT
         if json_mode:
             prompt += (" Trả về JSON gồm danh sách segments, mỗi segment có start, end (giây, ước lượng) "
@@ -189,7 +197,7 @@ class GeminiProvider(STTProvider):
         """Whole-file transcription via the Files API (for audio larger than the inline limit)."""
         import soundfile as sf
         duration = sf.info(str(wav_path)).duration
-        client = _client()
+        client = _client(options.model or self.model_name)
         json_mode = bool(options.extra.get("llm_timestamps"))
         t0 = time.perf_counter()
         uploaded = client.files.upload(file=str(wav_path), config={"mime_type": "audio/wav"})

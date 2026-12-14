@@ -620,7 +620,7 @@ def _execute_single_solution(
         rtf = round(processing_s / max(duration_s, 0.01), 3)
         cpu_pct = round(psutil.cpu_percent(interval=None), 1)
         ram_mb = round(max(proc.memory_info().rss / (1024 * 1024), mem_before), 1)
-        est_cost = _estimate_run_cost(model_cfg["adapter_id"], duration_s)
+        est_cost = _estimate_run_cost(model_cfg["adapter_id"], duration_s, model_cfg["model_id"])
 
         with get_conn() as conn:
             conn.execute(
@@ -717,7 +717,12 @@ def _persist_failed_run(
     }
 
 
-def _estimate_run_cost(adapter_id: str, duration_s: float) -> float:
+_FLAT_RATE_GEMINI_MODELS = {"gemini-3.5-flash-lite"}  # the only Gemini model the flat rate below was set for
+
+
+def _estimate_run_cost(adapter_id: str, duration_s: float, model_id: str | None = None) -> float | None:
+    if adapter_id == "gemini" and model_id and model_id not in _FLAT_RATE_GEMINI_MODELS:
+        return None  # no verified price for this model: unknown, never a made-up number
     rates_per_min = {
         "gemini": 0.0025,
         "azure-speech": 0.0167,
@@ -1164,7 +1169,7 @@ def persist_live_recording_session(
                     ttft_ms, finalization_ms,
                     float(processing_s) if processing_s is not None else None,
                     float(rtf) if rtf is not None else None,
-                    _estimate_run_cost(mcfg["adapter_id"], duration_s),
+                    _estimate_run_cost(mcfg["adapter_id"], duration_s, mcfg["model_id"]),
                     json.dumps(env, ensure_ascii=False), now,
                 ),
             )

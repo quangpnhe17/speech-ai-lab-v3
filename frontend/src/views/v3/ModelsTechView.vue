@@ -17,7 +17,7 @@ watch(() => route.query.tab, (t) => {
   if (t === 'connections' || t === 'models') activeTab.value = t
 })
 const showAllModels = ref(false)
-const FOCUSED_IDS = new Set(['gemini', 'parakeet-ctc-0.6b-vi-onnx', 'gipformer1.5-68m-rnnt', 'openai-placeholder'])
+const FOCUSED_IDS = new Set(['gemini', 'gemini-3.5-transcribe', 'gemini-transcribe-1', 'gemini-3.8-flash', 'parakeet-ctc-0.6b-vi-onnx', 'gipformer1.5-68m-rnnt', 'openai-placeholder'])
 
 // Quick API Key inputs (Gemini + OpenAI Placeholder)
 const quickGeminiKey = ref('')

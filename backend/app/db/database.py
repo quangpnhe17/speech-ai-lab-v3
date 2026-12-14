@@ -435,7 +435,7 @@ DEFAULT_MODELS: list[dict[str, Any]] = [
         "adapter_id": "gemini",
         "model_id": "gemini-3.5-flash-lite",
         "version": "v3.5",
-        "display_name": "Gemini",
+        "display_name": "Gemini 3.5 Flash Lite",
         "description": "Mô hình AI đa phương thức của Google, nhận diện tiếng Việt độ chính xác cao qua API Cloud.",
         "runtime_type": "cloud",
         "modes": ["streaming", "batch"],
@@ -449,6 +449,54 @@ DEFAULT_MODELS: list[dict[str, Any]] = [
             "chunk_overlap",
             "transcript_postprocess",
         ],
+    },
+    {
+        "id": "gemini-3.5-transcribe",
+        "provider": "google_ai",
+        "adapter_id": "gemini",
+        "model_id": "gemini-3.5-transcribe",
+        "version": "v3.5",
+        "display_name": "Gemini 3.5 Transcribe",
+        "description": "Model chuyên nhận diện giọng nói của Google (cùng API Gemini), dùng để so sánh với Gemini 3.5 Flash Lite.",
+        "runtime_type": "cloud",
+        "modes": ["streaming", "batch"],
+        "languages": ["Tiếng Việt", "English", "Đa ngôn ngữ"],
+        "timeout_s": 120,
+        "max_concurrency": 3,
+        "compatible_techniques": ["denoise_spectral", "audio_normalize", "vad_chunking", "chunk_overlap",
+                                  "transcript_postprocess"],
+    },
+    {
+        "id": "gemini-transcribe-1",
+        "provider": "google_ai",
+        "adapter_id": "gemini",
+        "model_id": "gemini-transcribe-1",
+        "version": "v1",
+        "display_name": "Gemini Transcribe 1",
+        "description": "Model chuyên nhận diện giọng nói thế hệ mới của Google (cùng API Gemini).",
+        "runtime_type": "cloud",
+        "modes": ["streaming", "batch"],
+        "languages": ["Tiếng Việt", "English", "Đa ngôn ngữ"],
+        "timeout_s": 120,
+        "max_concurrency": 3,
+        "compatible_techniques": ["denoise_spectral", "audio_normalize", "vad_chunking", "chunk_overlap",
+                                  "transcript_postprocess"],
+    },
+    {
+        "id": "gemini-3.8-flash",
+        "provider": "google_ai",
+        "adapter_id": "gemini",
+        "model_id": "gemini-3.8-flash",
+        "version": "v3.8",
+        "display_name": "Gemini 3.8 Flash",
+        "description": "Gemini 3.8 Flash đa năng của Google (cùng API Gemini), dùng để so sánh với các model chuyên STT.",
+        "runtime_type": "cloud",
+        "modes": ["streaming", "batch"],
+        "languages": ["Tiếng Việt", "English", "Đa ngôn ngữ"],
+        "timeout_s": 120,
+        "max_concurrency": 3,
+        "compatible_techniques": ["denoise_spectral", "audio_normalize", "vad_chunking", "chunk_overlap",
+                                  "transcript_postprocess"],
     },
     {
         "id": "azure-speech",
@@ -549,6 +597,9 @@ def reset_init_cache() -> None:
 def _seed_default_models(conn: sqlite3.Connection, now: str) -> None:
     from app.core.config import get_settings
 
+    # Several Gemini models are compared side by side, so the original one needs a name that says which model it is.
+    conn.execute("UPDATE model_configs SET display_name = 'Gemini 3.5 Flash Lite' "
+                 "WHERE id = 'gemini' AND display_name = 'Gemini' AND model_id = 'gemini-3.5-flash-lite'")
     for m in DEFAULT_MODELS:
         exists = conn.execute("SELECT 1 FROM model_configs WHERE id = ?", (m["id"],)).fetchone()
         if exists:

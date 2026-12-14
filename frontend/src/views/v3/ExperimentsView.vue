@@ -82,8 +82,12 @@ watch(() => currentAudioSample.value?.id, async (id) => {
 }, { immediate: true })
 
 // Focus on the 3 main models + OpenAI placeholder
+// The extra Gemini models exist to be compared against each other (same API, different model).
 const FOCUSED_MODEL_IDS = new Set([
   'gemini',
+  'gemini-3.5-transcribe',
+  'gemini-transcribe-1',
+  'gemini-3.8-flash',
   'parakeet-ctc-0.6b-vi-onnx',
   'gipformer1.5-68m-rnnt',
 ])
